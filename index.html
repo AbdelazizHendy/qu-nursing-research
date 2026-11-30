@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<script src="gate.js"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Unit Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-academic: calm, trustworthy, a service faculty return to
+   IDEA a printed research pathway chart pinned in a nursing faculty office
+   PICTURE the route from idea to publication, stations you click to get help
+   COLOUR white ground, prussian #0b4f8a dominant band, carmine #c1121f accent, ink #10131a
+   TYPE Literata display + Inter text
+   LAYOUT title band then full-width route; below: journal checker, ask form, FAQ, guides, resources */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#4a5263,#a3abba);--pru:light-dark(#0b4f8a,#5aa2e6);--pruBg:light-dark(#0b4f8a,#0d2a47);--car:light-dark(#c1121f,#ff6b74);--line:light-dark(#d9dee7,#2a313d);--panel:light-dark(#f3f6fa,#161b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:600}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600;margin-bottom:10px}
+h3{font-size:19px;font-weight:600}
+a{color:var(--pru)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+.logos{background:var(--bg)}
+.logos .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.plate{background:#fff;border-radius:8px;padding:4px 8px;display:inline-flex;flex:none}
+.plate img{height:clamp(44px,6vw,64px);width:auto;display:block}
+.unit{font-family:Literata,serif;font-size:clamp(16px,2vw,20px);text-align:center;color:var(--pru)}
+@media(max-width:600px){.unit{display:none}.plate img{height:40px}}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 0}
+nav a:hover{color:var(--car)}
+.hero{background:var(--pruBg);color:#fff}
+.hero p{color:#dce8f5;max-width:62ch;font-size:17px;margin:14px 0 0}
+.hero .meta{font-size:14px;color:#b9cde3;margin-bottom:12px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--car);color:#fff;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.cta.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.route{margin-top:clamp(28px,4vw,44px);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5aa2e6,#ff6b74)}
+.st{position:relative;background:none;border:0;color:#fff;text-align:center;cursor:pointer;padding:0 4px 4px;font:inherit}
+.st i{display:block;width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#fff;border:6px solid var(--pruBg);box-shadow:0 0 0 3px #5aa2e6;font:700 15px/36px Literata,serif;color:#0b4f8a;transition:transform .2s}
+.st[aria-selected=true] i{background:#ff6b74;color:#fff;box-shadow:0 0 0 3px #ff6b74}
+.st b{display:block;font-size:14px;line-height:1.25}
+.st span{display:block;font-size:12.5px;color:#b9cde3;line-height:1.3;margin-top:4px}
+.st:hover i,.st:focus-visible i{transform:scale(1.08)}
+.st:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
+.stop{margin-top:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.stop h3{color:#fff}.stop p{margin:6px 0 0;font-size:15px;color:#dce8f5}
+.stop ul{margin:8px 0 0;padding-left:18px;color:#dce8f5;font-size:15px}
+.stop .acts{display:flex;flex-direction:column;gap:10px}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route::before{left:22px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,#5aa2e6,#ff6b74)}.st{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center;padding:2px 0}.st i{margin:0;grid-row:span 2}.st span{margin-top:0}.stop{grid-template-columns:minmax(0,1fr)}.stop .acts{flex-direction:row;flex-wrap:wrap}}
+/* checker */
+.chk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.big{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.big input{flex:1 1 260px;font-size:18px;min-height:52px}
+.hits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.hit{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.hit h3{font-size:17px}
+.hit p{margin:0;font-size:14.5px;color:var(--mute);flex:1}
+.hit .look{font-size:14px;color:var(--ink)}
+.hit .look b{color:var(--car)}
+.hit a.go{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:6px;background:var(--pru);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.hit a.go[aria-disabled=true]{opacity:.45;pointer-events:none}
+.hit .how{font-size:13px;color:var(--mute)}
+.dbar{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}.dbar i{display:block;height:100%;background:#0b4f8a}
+.rf{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0 4px;background:var(--bg)}.rf ol{margin:6px 0 10px;padding-inline-start:20px}.rf textarea{width:100%;min-height:90px;font:13px/1.4 monospace}.rfp{max-height:220px;overflow:auto;font-size:14px}
+.prio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 14px}
+.prio button{all:unset;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.prio button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c) inset}
+.prio b{display:block;font-size:26px}.prio span{font-size:14px;color:var(--mute)}
+.pp{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;color:#fff;white-space:nowrap}
+.jres{display:grid;gap:10px;margin-top:12px}
+.jc{border:1px solid var(--line);border-left:4px solid var(--pru);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.jc h3{font-size:16px;margin:0 0 2px}.jc .is{font-size:13px;color:var(--mute)}
+.jc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:14.5px}
+.jc dt{font-weight:600}.jc dd{margin:0;color:var(--mute)}
+.jc .qb{margin-right:6px}.jc .tb{margin-left:6px}
+.jc.none{border-left-color:var(--line);color:var(--mute);font-size:14.5px}
+/* ask */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.promise{font-family:Literata,serif;font-size:clamp(64px,9vw,104px);font-weight:700;color:var(--car);line-height:1;margin:18px 0 4px}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.svc{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.svc li{padding:10px 0;border-top:1px solid var(--line)}
+.svc li b{display:block}
+.svc li span{color:var(--mute);font-size:14.5px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pru);outline-offset:1px;border-color:var(--pru)}
+.req{color:var(--car)}
+.note{font-size:13.5px;color:var(--mute);margin:0}
+.done{display:none;border:1.5px solid var(--pru);border-radius:10px;padding:16px;background:var(--bg)}
+.done.on{display:block}
+.done pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--panel);padding:12px;border-radius:6px;margin:10px 0;max-height:240px;overflow:auto}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn2{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--pru);background:transparent;color:var(--pru);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:820px){.two,.chk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;align-items:center}
+.tools input{max-width:380px;flex:1 1 240px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pru);border-color:var(--pru);color:#fff}
+.faq{display:grid;gap:0;max-width:900px}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;list-style:none;display:flex;gap:12px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--car);font:600 22px/1 Literata,serif;flex:none}
+details[open] summary::after{content:"–"}
+.ans{padding:0 0 18px;font-size:15.5px}
+.ans p{margin:0 0 10px}
+.ans ol,.ans ul{margin:0 0 12px;padding-left:22px}
+.ans li{margin:5px 0}
+.ans li::marker{color:var(--car);font-weight:700}
+.ans .tip{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--mute)}
+.ans .tip b{color:var(--ink)}
+.tw{overflow-x:auto;margin:0 0 12px}
+.ans table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--bg)}
+.ans th,.ans td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.ans th{background:var(--panel)}
+.tag{font-size:12.5px;color:var(--pru);font-weight:600;display:block}
+.empty{color:var(--mute);display:none}
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:18px}
+.g{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--bg)}
+.g ol{margin:12px 0 0;padding-left:22px}
+.g li{margin:6px 0;font-size:15.5px}
+.g li::marker{color:var(--car);font-weight:700}
+.g .sub{color:var(--mute);font-size:14.5px;margin:6px 0 0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:14px}
+.res h3{margin:18px 0 6px}
+.res ul{list-style:none;padding:0;margin:0}
+.res li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.res li a{font-weight:600}
+.res li span{display:block;color:var(--mute);font-size:14px}
+.pctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:14px 0 18px}
+.pctl label{min-width:180px}
+.chkl{display:flex !important;align-items:center;gap:8px;min-height:44px}
+.chkl input{width:20px;min-height:20px;height:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Literata,serif;font-variant-numeric:tabular-nums}
+.tile span{font-size:13.5px;color:var(--mute)}
+.tile.q1 b{color:var(--car)}.tile.q2 b{color:var(--pru)}
+.qbar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin-top:14px;background:var(--line)}
+.qbar i{display:block;height:100%}
+.pt{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--bg)}
+.pt th,.pt td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pt th{font-weight:600;background:var(--panel);white-space:nowrap}
+.pt td.n,.pt th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt tr.sel td{background:color-mix(in srgb,var(--pru) 10%,transparent)}
+.pt button.lk{background:none;border:0;color:var(--pru);font:600 14.5px Inter,sans-serif;cursor:pointer;padding:0;text-align:left;min-height:32px}
+.tw2{overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.qb{display:inline-block;min-width:34px;text-align:center;border-radius:4px;padding:1px 6px;font-size:13px;font-weight:600;color:#fff;background:#8a93a3}
+.qb.Q1{background:#c1121f}.qb.Q2{background:#0b4f8a}.qb.Q3{background:#3f8fc9}.qb.Q4{background:#7fb3d9;color:#10131a}
+.ptools{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 18px}
+.ptools summary{font-size:17px}
+.ptg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;padding:6px 0 18px}
+.ptg form{background:var(--panel)}
+.jl{max-height:440px;overflow-y:auto}
+.jl select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+@media(max-width:820px){.ptg{grid-template-columns:minmax(0,1fr)}}
+.qrows{display:grid;gap:14px;margin-top:16px}
+.qrow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.qrow>b{display:block;font-family:Literata,serif;font-size:16px;margin-bottom:6px}
+.qrow .qbar{margin-top:0}
+.qleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px;color:var(--mute)}
+.qleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.qleg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pt th.grp{text-align:center;border-bottom:1px solid var(--line)}
+.qb.NI{background:#9aa3b2}
+.tb{display:inline-block;margin-left:4px;border:1.5px solid var(--car);color:var(--car);border-radius:4px;padding:0 5px;font-size:12px;font-weight:700;white-space:nowrap}
+footer{background:var(--pruBg);color:#dce8f5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+footer b{color:#fff;font-family:Literata,serif;font-size:18px;display:block;margin-bottom:4px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st i{transition:none}}
+</style>
+</head>
+<body>
+<div class="logos"><div class="wrap">
+<span class="plate"><img src="img/qu-nursing.png" alt="Qassim University, College of Nursing" width="242" height="101"></span>
+<b class="unit">Scientific Research Unit</b>
+<span class="plate"><img src="img/vision2030.png" alt="Saudi Vision 2030" width="240" height="112"></span>
+</div></div>
+<nav><div class="wrap">
+<a href="#check">Journal checker</a><a href="#ask">Ask the Unit</a><a href="#faq">FAQ</a><a href="#guides">Guides</a><a href="#resources">Resources</a><a href="#pubs">Faculty publications</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+<div class="meta">College of Nursing · Qassim University</div>
+<h1>Research support, from first idea to published paper</h1>
+<p>Check any journal in one step, find detailed answers to the questions faculty ask most, and reach the Unit's team for research and statistical consultations. We reply within 48 hours.</p>
+<div class="ctas"><a class="cta" href="#ask">Request a consultation</a><a class="cta ghost" href="#check">Check a journal</a></div>
+<div class="route" id="route" role="tablist" aria-label="Research pathway"></div>
+<div class="stop" id="stop" aria-live="polite"></div>
+</div></header>
+
+<section class="band" id="check"><div class="wrap chk">
+<div>
+<h2>Journal checker</h2>
+<p class="lead">Type the journal's name or its ISSN. If the journal is in the Unit's list, its Scopus and Web of Science quartiles appear below the box straight away. Each button opens the official database to check it yourself.</p>
+<div class="big"><input id="jn" type="search" aria-label="Journal name or ISSN" value="Journal of Advanced Nursing"></div>
+<div id="jres" class="jres" aria-live="polite"></div>
+<p class="note" style="margin-top:8px">Example journal shown. Use the ISSN from the journal's own website to avoid look-alike titles.</p>
+<p class="note" style="margin-top:14px">Not sure what the results mean? Read <a href="#faq-scopus">Scopus</a>, <a href="#faq-wos">Web of Science</a> and <a href="#faq-predatory">predatory journals</a> in the FAQ, or <a href="#ask">ask the Unit</a>.</p>
+</div>
+<div class="hits" id="hits"></div>
+</div></section>
+
+<section class="band alt" id="ask"><div class="wrap two">
+<div>
+<h2>Ask the Unit</h2>
+<p class="lead">Send any research or statistical question to the Unit's team. Every inquiry gets a reply within</p>
+<div class="promise">48 h</div>
+<p class="note">of receiving it, by email to <b>Nurs.research@qu.edu.sa</b>.</p>
+<ul class="svc">
+<li><b>Journal selection</b><span>Finding a journal whose scope fits your manuscript</span></li>
+<li><b>Indexing and credibility</b><span>Scopus, Web of Science, PubMed, quartile, impact factor, predatory journal checks</span></li>
+<li><b>Author guidelines</b><span>Formatting, word limits, reporting checklists, cover letter</span></li>
+<li><b>Scientific writing</b><span>Structure, abstract, referencing, clarity</span></li>
+<li><b>Statistics</b><span>Study design, sample size, choosing tests, analysis and interpretation</span></li>
+<li><b>Plagiarism and AI checks</b><span>Similarity and AI-content reports before submission</span></li>
+<li><b>Peer review</b><span>Responding to reviewers and preparing revisions</span></li>
+</ul>
+</div>
+<div>
+<form id="f" novalidate>
+<h3>Consultation request</h3>
+<div class="row">
+<label for="nm">Full name <span class="req">*</span><input id="nm" required autocomplete="name"></label>
+<label for="em">University email <span class="req">*</span><input id="em" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
+</div>
+<div class="row">
+<label for="dp">Department<input id="dp"></label>
+<label for="ty">Consultation type <span class="req">*</span>
+<select id="ty" required>
+<option value="">Choose one</option>
+<option>Journal selection</option><option>Journal indexing and credibility</option><option>Journal requirements and author guidelines</option><option>Scientific writing</option><option>Statistical consultation</option><option>Plagiarism and AI check</option><option>Peer review and revisions</option><option>Research proposal and ethics</option><option>Other</option>
+</select></label>
+</div>
+<label for="sg">Where is your work now?
+<select id="sg"><option>Idea or proposal</option><option>Data collection</option><option>Analysis</option><option>Writing the manuscript</option><option>Ready to submit</option><option>Under review or revision</option></select></label>
+<label for="dt">Your question <span class="req">*</span><textarea id="dt" required placeholder="Describe what you need. Include the journal name or link, and your study design if relevant."></textarea></label>
+<p class="note" id="err" role="alert" style="color:var(--car)"></p>
+<div class="btns"><button class="cta" type="submit">Prepare my request</button></div>
+<p class="note">Attach files (manuscript, data, reviewer comments) to the email itself.</p>
+<div class="done" id="done">
+<b>Your request is ready.</b> Send it to <b id="addr"></b>. The Unit replies within 48 hours.
+<pre id="out"></pre>
+<div class="btns"><a class="cta" id="owa" href="#" target="_blank" rel="noopener">Send with university Outlook</a><a class="btn2" id="mail" href="#">Other email app</a><button class="btn2" type="button" id="cp">Copy request</button></div>
+<p class="note" style="margin-top:8px">Outlook opens in a new tab with the email ready. Check it, attach any files, and press Send.</p>
+<p class="note" id="cpn"></p>
+</div>
+</form>
+</div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<p class="lead">Detailed, step-by-step answers to the questions the Unit receives most. Can't find yours? <a href="#ask">Ask the Unit</a>.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Search questions" aria-label="Search questions">
+<div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+<div class="faq" id="fl"></div>
+<p class="empty" id="none">No questions match. Try another word, or send your question to the Unit.</p>
+</div></section>
+
+<section class="band alt" id="guides"><div class="wrap">
+<h2>Step-by-step guides</h2>
+<p class="lead">Short checklists for the tasks that slow papers down.</p>
+<div class="guides" id="gl"></div>
+</div></section>
+
+<section class="band" id="resources"><div class="wrap">
+<h2>Resources and tools</h2>
+<p class="lead">Trusted tools for checking journals, finding literature and reporting studies. Qassim University subscriptions give faculty access to Scopus and ScienceDirect through Elsevier. Templates are available from the Unit on request.</p>
+<div class="res" id="rl"></div>
+</div></section>
+
+<section class="band alt" id="pubs"><div class="wrap">
+<h2>Faculty publications</h2>
+<p class="lead">Publications of College of Nursing faculty, collected from OpenAlex by each member's ORCID and refreshed every day. Each paper shows its journal's quartile in Scopus and in Web of Science, from the Unit's journal list.</p>
+<p class="note" id="pst">Loading publications…</p>
+<div class="btns" style="margin:4px 0 0"><button class="btn2" type="button" id="plr">Update now from OpenAlex</button></div>
+<p class="note" id="plrn" role="status"></p>
+<div class="pctl">
+<label for="py">Year<select id="py"><option value="">All years</option></select></label>
+<label for="pd">Department<select id="pd"><option value="">All departments</option></select></label>
+<label for="pm">Member<select id="pm"><option value="">All members</option></select></label>
+<label for="pp">National priority<select id="pp"><option value="">All priorities</option><option>Health and Wellness</option><option>Sustainable Environment and Supply of Essential Needs</option><option>Economies of the Future</option><option>Energy and Industrial Leadership</option></select></label>
+<label class="chkl" for="pt"><input type="checkbox" id="pt" checked> Journal articles and reviews only</label>
+</div>
+<div class="tiles" id="ptiles"></div>
+<div class="qrows" id="pq"></div>
+<h3 style="margin:26px 0 6px">National research priorities</h3>
+<p class="note">Each paper is matched to one of the four national research, development and innovation priorities from its title. Most nursing research falls under Health and Wellness; papers on climate, environment or food security, on AI, digital health or the economy, and on energy or industry are counted under the other three.</p>
+<div class="prio" id="ppr"></div>
+<div class="scroll"><table class="pt" id="ppy"></table></div>
+<h3 style="margin:26px 0 6px">By department</h3>
+<p class="note">Papers are counted once per department, even when several members of the same department co-author them. Click a department to filter the page.</p>
+<div class="scroll"><table class="pt" id="pdt"></table></div>
+<h3 style="margin:26px 0 10px">By member</h3>
+<div class="scroll"><table class="pt" id="pmt"></table></div>
+<h3 style="margin:26px 0 10px" id="pwh">Publications</h3>
+<div class="tw2"><table class="pt" id="pw"></table></div>
+<p class="note" id="pwn"></p>
+<h3 style="margin:30px 0 6px">Journal registry</h3>
+<p class="note">Every journal faculty have published in, with its Scopus and Web of Science standing. A new paper in a listed journal takes these values automatically. Sources: Scopus CiteScore 2025 and Journal Citation Reports 2025, best category.</p>
+<div class="tools" style="margin:10px 0 12px"><input id="prq" type="search" placeholder="Search journal or ISSN" aria-label="Search journal registry"><label class="chkl" for="prt"><input type="checkbox" id="prt"> Top 10% only</label></div>
+<div class="tw2"><table class="pt" id="preg"></table></div>
+<details class="ptools" id="ptools">
+<summary>Unit tools: export and how to update</summary>
+<div style="padding:6px 0 14px">
+<p class="note">This site refreshes itself every day from OpenAlex. To add a member, change a department or set a journal's quartile, edit <b>data/members.json</b> or <b>data/journals.json</b> in the site's GitHub repository; the site updates within a few minutes.</p>
+<div class="btns" style="margin-top:12px"><button class="btn2" type="button" id="pcsv">Copy summary (CSV)</button><button class="btn2" type="button" id="pcsv2">Copy publication list (CSV)</button></div>
+<p class="note" id="pcsvn"></p>
+</div>
+</details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<div><b>Scientific Research Unit</b>College of Nursing, Qassim University<br>Unit email: <a href="mailto:Nurs.research@qu.edu.sa">Nurs.research@qu.edu.sa</a><br>Reply within 48 hours of receiving your inquiry</div>
+<div><b>Unit Director</b>Dr. Abdelaziz Hendy<br><a href="mailto:a.hendy@qu.edu.sa">a.hendy@qu.edu.sa</a></div>
+</div></footer>
+
+<script>
+{
+const UNIT_EMAIL='Nurs.research@qu.edu.sa';
+const L=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+
+const stations=[
+['Idea','Question and gap','Shaping your idea','Turn a topic into a focused research question and confirm the gap in the literature.',['Use PICO or PEO to frame the question','Search Scopus and PubMed for recent reviews on your topic','Ask the Unit to sense-check feasibility'],'Research proposal and ethics','faq-ethics'],
+['Proposal','Design and ethics','Proposal and ethical approval','Choose a design that answers your question and prepare the ethics application.',['Match design to question: survey, quasi-experimental, qualitative, review','Plan sample size before data collection','Prepare consent forms and a data protection plan'],'Research proposal and ethics','faq-ethics'],
+['Data','Collection and tools','Collecting data','Use validated tools and keep the data clean from day one.',['Check tool validity, reliability and permission to use','Pilot the questionnaire','Build a codebook before entering data'],'Statistical consultation','faq-sample'],
+['Analysis','Statistics','Statistical analysis','Pick the right tests and report them clearly.',['Check variable types and distribution first','Report effect sizes and confidence intervals, not only p-values','Book a statistical consultation for complex models'],'Statistical consultation','faq-test'],
+['Writing','Manuscript','Writing the manuscript','Follow IMRaD and the reporting checklist for your design.',['Use the EQUATOR checklist for your design','Write the abstract last','Run a similarity and AI check before submitting'],'Scientific writing','faq-checklist'],
+['Journal','Selection and indexing','Choosing a journal','Find a journal that fits your scope and is properly indexed.',['Shortlist with Elsevier Journal Finder or JANE','Verify indexing with the journal checker below','Screen for predatory and hijacked journals'],'Journal selection','faq-scopus'],
+['Submit','Guidelines and cover letter','Submitting','Meet every author guideline before you click submit.',['Format to the journal’s guide for authors','Prepare cover letter, title page and declarations','Suggest reviewers if the journal asks'],'Journal requirements and author guidelines','faq-cover'],
+['Review','Peer review','Peer review and revisions','Respond to every reviewer comment, point by point.',['Thank, answer, and show where you changed the text','Disagree politely, with evidence','Ask the Unit to review your response letter'],'Peer review and revisions','faq-reviewers']
+];
+const route=document.getElementById('route'),stop=document.getElementById('stop');
+route.innerHTML=stations.map((s,i)=>`<button class="st" role="tab" id="st${i}" aria-selected="false"><i>${i+1}</i><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
+const pick=i=>{const s=stations[i];
+  route.querySelectorAll('.st').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  stop.innerHTML=`<div><h3>${i+1}. ${s[2]}</h3><p>${s[3]}</p><ul>${s[4].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="acts"><a class="cta" href="#ask" data-t="${s[5]}">Get help with this step</a><a class="cta ghost" href="#${s[6]}" data-open="${s[6]}">Read the FAQ</a></div>`;
+};
+route.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)pick(+b.id.slice(2))});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(a)document.getElementById('ty').value=a.dataset.t;const o=e.target.closest('a[href^="#faq-"]');if(o)openFaq(o.getAttribute('href').slice(1))});
+pick(5);
+
+/* journal checker */
+const jn=document.getElementById('jn'),hits=document.getElementById('hits');
+const dbs=[
+['Scopus Sources','Is it indexed in Scopus, and is coverage still current?','<b>Look for:</b> coverage years up to this year, CiteScore and its percentile rank.',q=>'https://www.scopus.com/sources.uri','Opens Scopus Sources. Your journal is copied: paste it in the search box.',true],
+['Web of Science (MJL)','Which Web of Science collection is it in: SCIE, SSCI or ESCI?','<b>Look for:</b> the collection under “Web of Science Core Collection”.',q=>'https://mjl.clarivate.com/home','Opens the Master Journal List. Your journal is copied: paste it in the search box.',true],
+['SCImago (SJR)','What is its quartile by subject category?','<b>Look for:</b> Q1–Q4 per category and the SJR trend.',q=>'https://www.scimagojr.com/journalsearch.php?q='+encodeURIComponent(q),'Opens the search results directly.'],
+['PubMed / MEDLINE','Is it indexed in MEDLINE or only deposited in PubMed Central?','<b>Look for:</b> “Currently indexed for MEDLINE” in the record.',q=>'https://www.ncbi.nlm.nih.gov/nlmcatalog/?term='+encodeURIComponent(q),'Opens the NLM Catalog results directly.'],
+['DOAJ','For open access journals: is it a vetted OA journal?','<b>Look for:</b> the journal listed, APC amount, and peer review type.',q=>'https://doaj.org/search/journals?source='+encodeURIComponent(JSON.stringify({query:{query_string:{query:q,default_operator:'AND'}}})),'Opens the search results directly.'],
+['Hijacked journal check','Is this a fake copy of a real journal’s website?','<b>Look for:</b> the journal name in the Retraction Watch list.',q=>'https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/','Opens the checker. Your journal is copied: search the list.',true]
+];
+const drawHits=()=>{const q=jn.value.trim();
+  hits.innerHTML=dbs.map((d,i)=>`<div class="hit"><h3>${d[0]}</h3><p>${d[1]}</p><div class="look">${d[2]}</div><a class="go" data-i="${i}" target="_blank" rel="noopener" href="${q?d[3](q):'#'}" aria-disabled="${!q}">Check in ${d[0].split(' ')[0]}</a><span class="how">${d[4]}</span></div>`).join('');
+  hits.querySelectorAll('a.go').forEach(a=>a.href=q?dbs[+a.dataset.i][3](q):'#');
+};
+jn.addEventListener('input',drawHits);
+hits.addEventListener('click',async e=>{const a=e.target.closest('a.go');if(!a)return;if(dbs[+a.dataset.i][5]){try{await navigator.clipboard.writeText(jn.value.trim())}catch(err){}}});
+drawHits();
+
+/* FAQ: [id, category, question, answer html] */
+const faqs=[
+['faq-scopus','Journals','How do I check if a journal is indexed in Scopus?',`
+<p>Scopus is the database the university and most rankings rely on, so check it yourself rather than trusting the journal's website.</p>
+<ol>
+<li>Find the journal's <b>ISSN and eISSN</b> on its official website (usually in the footer or “About” page).</li>
+<li>Open ${L('https://www.scopus.com/sources.uri','Scopus Sources')} (free, no login needed), or use the journal checker above.</li>
+<li>Change the search to <b>ISSN</b>, paste the number and search. Searching by title also works, but similar titles are common.</li>
+<li>Open the journal's page and check:
+<ul><li><b>Coverage</b>: the years should run up to the current year. If coverage stopped, the journal is no longer indexed.</li>
+<li><b>Status</b>: a note saying “discontinued” or “coverage discontinued” means new papers will not be indexed.</li>
+<li><b>CiteScore</b> and <b>CiteScore rank</b>: the percentile in each subject area (e.g. 90th percentile in Nursing).</li>
+<li><b>Publisher</b> and website link: they should match the website you plan to submit to.</li></ul></li>
+<li>For extra certainty, check Elsevier's ${L('https://www.elsevier.com/products/scopus/content/content-policy-and-selection','list of discontinued Scopus titles')}, updated regularly.</li>
+</ol>
+<p class="tip"><b>Watch out:</b> “Scopus indexed” badges on a journal website, or an email saying so, are not proof. Hijacked journals copy real titles and ISSNs on fake websites, so always submit through the link listed in Scopus.</p>`],
+['faq-wos','Journals','How do I check Web of Science indexing and the impact factor?',`
+<ol>
+<li>Open the ${L('https://mjl.clarivate.com/home','Master Journal List (MJL)')} and search by title or ISSN.</li>
+<li>Check the <b>Web of Science Core Collection</b> line:
+<div class="tw"><table><tr><th>Collection</th><th>What it means</th></tr>
+<tr><td>SCIE</td><td>Science Citation Index Expanded: sciences, including nursing and medicine</td></tr>
+<tr><td>SSCI</td><td>Social Sciences Citation Index: many nursing and health journals are here too</td></tr>
+<tr><td>ESCI</td><td>Emerging Sources Citation Index: indexed in Web of Science, often newer journals</td></tr></table></div></li>
+<li>For the <b>Journal Impact Factor (JIF)</b> and quartile, open the journal profile (free MJL account) or ${L('https://jcr.clarivate.com','Journal Citation Reports')} through university access. Journals in all three collections now receive a JIF.</li>
+<li>Write down the JIF <b>year</b> (e.g. JIF 2025) and the category ranking, since they change every June.</li>
+</ol>
+<p class="tip"><b>Note:</b> “Impact factors” from other companies (e.g. “Global Impact Factor”, “Universal Impact Factor”) are not the Clarivate JIF and are a common sign of a predatory journal.</p>`],
+['faq-quartile','Journals','What is a quartile (Q1–Q4) and where do I find it?',`
+<p>Journals in a subject category are ranked by a citation metric and split into four equal groups: <b>Q1</b> is the top 25%, Q4 the bottom 25%.</p>
+<ul>
+<li><b>Web of Science quartile</b>: from Journal Citation Reports, based on the Impact Factor.</li>
+<li><b>Scopus-based quartile</b>: from ${L('https://www.scimagojr.com','SCImago (SJR)')}, or the CiteScore percentile in Scopus Sources.</li>
+</ul>
+<p>The same journal can be Q1 in one category and Q2 in another, and Q1 in SJR but Q2 in JCR. When you report a quartile, state the <b>source, category and year</b>, and check which source the university's research and promotion rules require.</p>`],
+['faq-predatory','Journals','How can I spot a predatory or hijacked journal?',`
+<p><b>Common warning signs:</b></p>
+<ul>
+<li>Unsolicited emails inviting you to submit, often flattering and outside your field</li>
+<li>Promised acceptance or peer review within days</li>
+<li>Fees that appear only after acceptance, or are unusually low or high</li>
+<li>Fake metrics (“Global Impact Factor”, “Index Copernicus value”) or false indexing claims</li>
+<li>An editorial board you cannot verify, or editors from unrelated fields</li>
+<li>Very broad scope (“all fields of science”) and many papers per issue</li>
+<li>Spelling errors, poor website, a Gmail or Yahoo contact address</li>
+</ul>
+<p><b>Hijacked journals</b> clone the website of a real, indexed journal. Always reach the journal from its Scopus or Web of Science record, and search the ${L('https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/','Retraction Watch Hijacked Journal Checker')}.</p>
+<p>Use the ${L('https://thinkchecksubmit.org','Think. Check. Submit.')} checklist, and send the journal link to the Unit before submitting if anything feels wrong.</p>`],
+['faq-find','Journals','How do I find a journal that fits my paper?',`
+<ol>
+<li>Paste your title and abstract into one or more matchers:
+<ul><li>${L('https://journalfinder.elsevier.com','Elsevier Journal Finder')}</li><li>${L('https://journalsuggester.springer.com','Springer Nature Journal Suggester')}</li><li>${L('https://journalfinder.wiley.com','Wiley Journal Finder')}</li><li>${L('https://jane.biosemantics.org','JANE')}: compares your abstract with PubMed articles, good for nursing and health</li></ul></li>
+<li>Look at your own reference list: journals you cite often are likely to accept your topic.</li>
+<li>Build a shortlist of 3–5 journals and compare: scope, indexing and quartile, article processing charge (APC), time to first decision, acceptance rate, word limit.</li>
+<li>Read 2–3 recent articles in each journal to confirm it publishes your type of study.</li>
+<li>Verify each one with the journal checker above.</li>
+</ol>`],
+['faq-oa','Journals','Does the university cover open access fees?',`
+<p>Qassim University has an open access agreement with Elsevier. Under such agreements, the article processing charge can be covered for eligible corresponding authors in eligible journals.</p>
+<ol>
+<li>Submit as <b>corresponding author</b> using your <b>@qu.edu.sa</b> email and Qassim University as your affiliation.</li>
+<li>After acceptance, the system checks your eligibility and shows the open access option.</li>
+<li>Check the journal's page on Elsevier for open access agreement details before you submit.</li>
+</ol>
+<p>Ask the Unit if you are unsure whether a journal is covered.</p>`],
+['faq-checklist','Writing','Which reporting checklist should I use?',`
+<p>Most journals ask you to upload the checklist that matches your design. All are free on the ${L('https://www.equator-network.org','EQUATOR Network')}.</p>
+<div class="tw"><table><tr><th>Study design</th><th>Checklist</th></tr>
+<tr><td>Cross-sectional, cohort, case-control</td><td>STROBE</td></tr>
+<tr><td>Randomised controlled trial</td><td>CONSORT</td></tr>
+<tr><td>Quasi-experimental (non-randomised)</td><td>TREND</td></tr>
+<tr><td>Systematic review and meta-analysis</td><td>PRISMA 2020</td></tr>
+<tr><td>Qualitative (interviews, focus groups)</td><td>COREQ or SRQR</td></tr>
+<tr><td>Online survey</td><td>CHERRIES</td></tr>
+<tr><td>Diagnostic accuracy</td><td>STARD</td></tr>
+<tr><td>Quality improvement</td><td>SQUIRE 2.0</td></tr></table></div>
+<p>Fill in the page number where each item appears in your manuscript.</p>`],
+['faq-similarity','Writing','What similarity percentage is acceptable?',`
+<p>There is no single number; each journal sets its own threshold, and editors look at <b>where</b> the overlap comes from, not only the total.</p>
+<ol>
+<li>Run the report with <b>references and quoted text excluded</b>, and small matches (a few words) filtered out.</li>
+<li>Check single-source matches: a large share from one paper is a bigger concern than many small matches.</li>
+<li>Overlap in Methods (standard tool descriptions) is usually acceptable; overlap in Introduction, Results or Discussion is not.</li>
+<li>Rewrite matching passages in your own words and cite the source.</li>
+<li>Text from your own published papers counts too (self-plagiarism). Your thesis or a preprint may also match: mention it in the cover letter.</li>
+</ol>
+<p>Send your manuscript to the Unit for a similarity and AI check before submitting.</p>`],
+['faq-ai','Writing','Can I use AI tools when writing my paper?',`
+<ul>
+<li><b>Usually allowed:</b> language editing and improving readability, with disclosure.</li>
+<li><b>Not allowed:</b> listing AI as an author; using AI to create data, images or results; references generated by AI without checking (they are often invented).</li>
+<li><b>Disclose it</b>: most publishers ask for a short AI statement before the references, naming the tool and what it was used for.</li>
+<li><b>As a reviewer</b>, do not upload manuscripts to AI tools; they are confidential.</li>
+</ul>
+<p>You remain fully responsible for the content. Check the journal's AI policy in its guide for authors.</p>`],
+['faq-cover','Writing','What should a cover letter include?',`
+<ol>
+<li>Editor's name and journal name</li>
+<li>Manuscript title and article type (original article, review…)</li>
+<li>One or two sentences on what you studied and the main finding</li>
+<li>Why it fits <b>this journal's</b> scope and readers</li>
+<li>Declarations: original work, not under review elsewhere, all authors approved, no conflicts of interest (or state them), ethics approval obtained</li>
+<li>Corresponding author's name, affiliation and email</li>
+</ol>
+<p>Keep it to one page. The Unit can share a cover letter template on request.</p>`],
+['faq-sample','Statistics','How do I calculate sample size?',`
+<p><b>For comparing groups or testing relationships</b>, use the free software ${L('https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower','G*Power')}:</p>
+<ol>
+<li>Choose the test you will use (e.g. t-test, ANOVA, correlation, regression).</li>
+<li>Enter the expected <b>effect size</b> (from a previous study or pilot), <b>α = 0.05</b> and <b>power = 0.80</b>.</li>
+<li>Add 10–20% for expected drop-out or incomplete responses.</li>
+</ol>
+<p><b>For descriptive surveys</b> (estimating a percentage), use n = Z² × p(1 − p) / d², with Z = 1.96, p = expected proportion (0.5 if unknown), d = margin of error (e.g. 0.05). This gives about 385; adjust for a small population.</p>
+<p>State in your Methods how the sample size was calculated, with all values used.</p>`],
+['faq-test','Statistics','Which statistical test should I use?',`
+<div class="tw"><table><tr><th>Your aim</th><th>Normal data</th><th>Not normal / ordinal</th></tr>
+<tr><td>Compare 2 independent groups</td><td>Independent t-test</td><td>Mann-Whitney U</td></tr>
+<tr><td>Compare 3+ groups</td><td>One-way ANOVA</td><td>Kruskal-Wallis</td></tr>
+<tr><td>Before and after, same people</td><td>Paired t-test</td><td>Wilcoxon signed-rank</td></tr>
+<tr><td>Association between categories</td><td colspan="2">Chi-square (Fisher's exact if expected counts &lt; 5)</td></tr>
+<tr><td>Relationship between two scores</td><td>Pearson correlation</td><td>Spearman correlation</td></tr>
+<tr><td>Predictors of a score</td><td colspan="2">Multiple linear regression</td></tr>
+<tr><td>Predictors of a yes/no outcome</td><td colspan="2">Binary logistic regression</td></tr></table></div>
+<p>Check normality (Shapiro-Wilk, histogram) first. For anything beyond this table, book a statistical consultation.</p>`],
+['faq-report','Statistics','How should I report statistical results?',`
+<ul>
+<li>Report the test, the statistic, degrees of freedom and exact p-value: e.g. <i>t(98) = 2.41, p = .018</i>.</li>
+<li>Add an <b>effect size</b> with a 95% confidence interval: Cohen's d, η², r, odds ratio.</li>
+<li>Give means with SD for normal data, medians with IQR otherwise.</li>
+<li>Do not write “p = .000”; write “p &lt; .001”.</li>
+<li>Describe missing data and how it was handled.</li>
+</ul>`],
+['faq-reviewers','Review','How do I respond to reviewer comments?',`
+<ol>
+<li>Read all comments, then wait a day before replying.</li>
+<li>Open your response letter by thanking the editor and reviewers.</li>
+<li>Use a table or numbered list: <b>reviewer comment → your response → change made (page and line)</b>.</li>
+<li>Answer every point, including small ones.</li>
+<li>Mark changes in the manuscript with tracked changes or highlighting.</li>
+<li>If you disagree, explain politely with evidence and references.</li>
+<li>Submit before the deadline; ask the editor for an extension if needed.</li>
+</ol>
+<p>The Unit can review your response letter before you send it.</p>`],
+['faq-rejected','Review','My paper was rejected. What now?',`
+<ul>
+<li><b>Desk rejection</b> (without review): usually scope or fit. Pick a better-matched journal with the journal finders.</li>
+<li><b>Rejection after review</b>: treat the comments as free advice. Revise before submitting elsewhere.</li>
+<li>Reformat for the new journal's guidelines and update the cover letter.</li>
+<li>If the journal offers a <b>transfer</b> to a sister journal, consider it: reviews may carry over.</li>
+</ul>`],
+['faq-ethics','Ethics','Do I need ethical approval for a survey?',`
+<p>Yes. Research with human participants, including surveys of students, staff or patients, needs approval from the university's research ethics committee <b>before</b> data collection starts.</p>
+<ol><li>Prepare the protocol, data collection tool and participant information and consent form.</li>
+<li>Describe how you will protect confidentiality and store data.</li>
+<li>After approval, write the approval number and date in your Methods section.</li></ol>
+<p>Journals will reject papers without a stated ethics approval.</p>`],
+['faq-authorship','Ethics','Who should be listed as an author?',`
+<p>Under the ${L('https://www.icmje.org','ICMJE')} criteria, each author must meet <b>all four</b>:</p>
+<ol><li>Substantial contribution to the idea, design, data or analysis</li><li>Drafting the work or revising it critically</li><li>Approving the final version</li><li>Agreeing to be accountable for the work</li></ol>
+<p>People who helped in other ways belong in the acknowledgements. Many journals ask for a CRediT statement describing each author's role.</p>`],
+['faq-affiliation','Ethics','How do I make sure my papers count for the college?',`
+<ul>
+<li>Use the same affiliation on every paper, including College of Nursing and Qassim University. Ask the Unit for the official format.</li>
+<li>Create an ${L('https://orcid.org','ORCID')} iD and add it at every submission.</li>
+<li>Check your Scopus author profile and request corrections (merged profiles, wrong affiliation) through Scopus.</li>
+<li>Share each new publication with the Unit for the college's research records.</li>
+</ul>`]
+];
+const cats=['All',...new Set(faqs.map(f=>f[1]))];let cat='All';
+const catsEl=document.getElementById('cats'),fl=document.getElementById('fl'),q=document.getElementById('q');
+const plain=h=>h.replace(/<[^>]+>/g,' ');
+const drawCats=()=>catsEl.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join('');
+const drawFaq=()=>{const t=q.value.trim().toLowerCase();
+  const list=faqs.filter(f=>(cat==='All'||f[1]===cat)&&(!t||(f[2]+' '+plain(f[3])).toLowerCase().includes(t)));
+  fl.innerHTML=list.map(f=>`<details id="${f[0]}"><summary><span><span class="tag">${f[1]}</span>${f[2]}</span></summary><div class="ans">${f[3]}</div></details>`).join('');
+  document.getElementById('none').style.display=list.length?'none':'block';
+};
+const openFaq=id=>{cat='All';q.value='';drawCats();drawFaq();const d=document.getElementById(id);if(d){d.open=true;d.scrollIntoView({block:'start'})}};
+catsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;drawCats();drawFaq()});
+q.addEventListener('input',drawFaq);drawCats();drawFaq();
+
+const guides=[
+['Verify a journal in 5 minutes','Before you submit anywhere.',['Find the ISSN on the journal’s official website','Check Scopus coverage is current (journal checker above)','Check the Web of Science collection in the Master Journal List','Search the Hijacked Journal Checker','Confirm the publisher is a COPE member','Compare fees, review time and scope with your paper','Unsure? Send the link to the Unit']],
+['Pre-submission checklist','Run through this the day before submitting.',['Manuscript follows the guide for authors','Reporting checklist completed','Similarity and AI check done','Ethics approval number stated in Methods','All authors approved the final version','Cover letter, title page and declarations ready','Figures and tables at required resolution and format']],
+['Responding to reviewers','For major or minor revisions.',['Read all comments, then wait a day','Build a table: comment, response, change made','Answer every point, even small ones','Mark changes in the manuscript','Keep a respectful tone, especially when you disagree','Ask the Unit to review your response letter']],
+['Preparing for a statistics consultation','Bring these to get the most out of it.',['Research question and hypotheses','Study design and sample','List of variables with their type','Data file (Excel or SPSS) with a codebook','Journal or thesis requirements for reporting']]
+];
+document.getElementById('gl').innerHTML=guides.map(g=>`<div class="g"><h3>${g[0]}</h3><p class="sub">${g[1]}</p><ol>${g[2].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+
+const res=[
+['Check a journal',[['Scopus Sources','https://www.scopus.com/sources.uri','Scopus indexing and CiteScore'],['Master Journal List','https://mjl.clarivate.com/home','Web of Science indexing'],['SCImago Journal Rank','https://www.scimagojr.com','Quartiles by subject'],['NLM Catalog','https://www.ncbi.nlm.nih.gov/nlmcatalog','MEDLINE indexing'],['Think. Check. Submit.','https://thinkchecksubmit.org','Predatory journal checklist']]],
+['Find a journal',[['Elsevier Journal Finder','https://journalfinder.elsevier.com','Match your abstract to journals'],['Springer Nature Journal Suggester','https://journalsuggester.springer.com','Match your abstract to journals'],['JANE','https://jane.biosemantics.org','Match your abstract to PubMed journals'],['ScienceDirect','https://www.sciencedirect.com','Full text through university subscription']]],
+['Write and report',[['EQUATOR Network','https://www.equator-network.org','Reporting guidelines for every design'],['ICMJE Recommendations','https://www.icmje.org','Authorship and manuscript standards'],['COPE','https://publicationethics.org','Publication ethics guidance'],['ORCID','https://orcid.org','Your researcher ID']]]
+];
+document.getElementById('rl').innerHTML=res.map(c=>`<div><h3>${c[0]}</h3><ul>${c[1].map(r=>`<li>${L(r[1],r[0])}<span>${r[2]}</span></li>`).join('')}</ul></div>`).join('');
+
+document.getElementById('addr').textContent=UNIT_EMAIL;
+const ids=['nm','em','dp','ty','sg','dt'];
+try{const d=JSON.parse(localStorage.getItem('sru-draft')||'{}');ids.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]})}catch(e){}
+document.getElementById('f').addEventListener('input',()=>{try{const d={};ids.forEach(k=>d[k]=document.getElementById(k).value);localStorage.setItem('sru-draft',JSON.stringify(d))}catch(e){}});
+let text='',subj='';
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const v=k=>document.getElementById(k).value.trim();
+  const miss=[['nm','name'],['em','email'],['ty','consultation type'],['dt','question']].filter(x=>!v(x[0])).map(x=>x[1]);
+  const err=document.getElementById('err');
+  if(miss.length){err.textContent='Please add your '+miss.join(', ')+'.';return}
+  err.textContent='';
+  subj='Consultation request: '+v('ty');
+  text=`Dear Scientific Research Unit,\n\nName: ${v('nm')}\nEmail: ${v('em')}\nDepartment: ${v('dp')||'-'}\nConsultation type: ${v('ty')}\nStage: ${v('sg')}\n\nQuestion:\n${v('dt')}\n\nBest regards,\n${v('nm')}`;
+  document.getElementById('out').textContent=text;
+  document.getElementById('owa').href='https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(UNIT_EMAIL)+'&subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(text);
+  document.getElementById('mail').href='mailto:'+UNIT_EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(text);
+  document.getElementById('done').classList.add('on');
+  document.getElementById('done').scrollIntoView({block:'nearest'});
+});
+document.getElementById('cp').addEventListener('click',async()=>{const n=document.getElementById('cpn');
+  try{await navigator.clipboard.writeText('To: '+UNIT_EMAIL+'\nSubject: '+subj+'\n\n'+text);n.textContent='Copied. Paste it into a new email to the Unit.'}
+  catch(e){n.textContent='Copy was blocked. Select the text above and copy it manually.'}});
+}
+</script>
+<script>{
+/* members/{orcid} {name,dept,orcid,updatedAt,works:[[id,title,year,doi,cited,type,journal,issn]]}; journals/{issn} {name,scopus,wos} each 'Q1'..'Q4' | 'NI' | '' */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const QS=['Q1','Q2','Q3','Q4'];
+const QC={Q1:'#c1121f',Q2:'#0b4f8a',Q3:'#3f8fc9',Q4:'#7fb3d9',NI:'#9aa3b2','':'#dde2ea'};
+const MAIN=new Set(['article','review']);
+const IDX=[['scopus','Scopus'],['wos','Web of Science']];
+let members=[],journals={};
+const st=$('pst');
+const qv=(w,k)=>{const j=journals[w[7]];return j&&j[k]?j[k]:''};
+const badge=q=>q?`<span class="qb ${q}">${q}</span>`:'<span class="qb">—</span>';
+const jf=(w,k)=>{const j=journals[w[7]];return j&&j[k]!=null?j[k]:''};
+const tb=t=>t?`<span class="tb">${esc(t)}</span>`:'';
+const PRI=[['Sustainable Environment and Supply of Essential Needs','Environment','#2e7d32',t=>/climate change|climate anxiety|climate-|changing climate|climate capab|climate activism|climate (literacy|knowledge|education)|eco-?anxiety|eco-?capab|environmental (literacy|education)|pro-environmental|sustainable environment|green culture|green hospital|global boiling|sustainability consciousness|sustainable transformation|for sustainability|air pollution|heat ?wave|flood|food (security|insecurity|utili[sz]ation)|nutrition security|organic products|leftover|water (supply|security|scarcity)|coral reef|bioerosion/i.test(t)],
+ ['Energy and Industrial Leadership','Energy & industry','#b26a00',t=>/\benergy\b|industr(y|ial)|construction (industry|worker|site)|factory|manufactur|\bmining\b|occupational safety|petroleum/i.test(t)],
+ ['Economies of the Future','Future economy','#6a1b9a',t=>/\bAI\b|\bAI-/.test(t)||/artificial intelligence|machine learning|deep (neural|learning)|chatgpt|chatbot|large language|digital|metaverse|telehealth|telemedicine|tele-?nursing|e-health|e-learning|virtual|gamification|informatics|electronic health record|predictive analytics|algorithm|econom|financ|cost-effective|entrepreneur|smartphone|social media|cyber|nomophobia|screen time/i.test(t)],
+ ['Health and Wellness','Health','#c1121f',null]];
+const prioOf=w=>{if(w.p)return w.p;const t=w[1]||'';for(const p of PRI)if(!p[3]||p[3](t))return w.p=p[0]};
+const PC=Object.fromEntries(PRI.map(p=>[p[0],p]));
+const keep=w=>{const y=$('py').value,only=$('pt').checked,pr=$('pp').value;return !(y&&String(w[2])!==y)&&!(only&&!MAIN.has(w[5]))&&!(pr&&prioOf(w)!==pr)};
+const blank=()=>({scopus:{Q1:0,Q2:0,Q3:0,Q4:0,NI:0,'':0},wos:{Q1:0,Q2:0,Q3:0,Q4:0,NI:0,'':0},none:0,unset:0,n:0,ci:0});
+const add=(c,w)=>{const s=qv(w,'scopus'),o=qv(w,'wos');c.scopus[s]++;c.wos[o]++;c.n++;c.ci+=+w[4]||0;if(s==='NI'&&o==='NI')c.none++;if(!s||!o)c.unset++};
+
+const inD=mb=>{const d=$('pd').value;return !d||(mb.dept||'Department not set')===d};
+const rowsAll=()=>{const m=$('pm').value,seen=new Map();
+  for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(!keep(w))continue;const e=seen.get(w[0]);if(e)e.by.push(mb.name);else seen.set(w[0],{w,by:[mb.name]})}}
+  return [...seen.values()]};
+
+const citesRecv=()=>{const y=$('py').value,m=$('pm').value;return members.filter(x=>(!m||x.orcid===m)&&inD(x)).reduce((a,x)=>a+(y?((x.citesByYear||{})[y]||0):(x.citesTotal||0)),0)};
+const render=()=>{
+  const years=new Set();members.forEach(m=>(m.works||[]).forEach(w=>w[2]&&years.add(w[2])));
+  const py=$('py'),pv=py.value;py.innerHTML='<option value="">All years</option>'+[...years].sort((a,b)=>b-a).map(y=>`<option${String(y)===pv?' selected':''}>${esc(y)}</option>`).join('');
+  const depts=[...new Set(members.map(m=>m.dept||'Department not set'))].sort(),pdv=$('pd').value;$('pd').innerHTML='<option value="">All departments</option>'+depts.map(d=>`<option${d===pdv?' selected':''}>${esc(d)}</option>`).join('');
+  const pm=$('pm'),mv=pm.value;pm.innerHTML='<option value="">All members</option>'+members.filter(inD).map(m=>`<option value="${esc(m.orcid)}"${m.orcid===mv?' selected':''}>${esc(m.name)}</option>`).join('');
+  const rows=rowsAll(),c=blank();rows.forEach(r=>add(c,r.w));
+  const inS=c.n-c.scopus.NI-c.scopus[''],inW=c.n-c.wos.NI-c.wos[''];const TR={'Top 1%':1,'Top 5%':5,'Top 10%':10},best=w=>Math.min(TR[jf(w,'wosTop')]||99,TR[jf(w,'scopusTop')]||99),inTop=p=>rows.filter(r=>best(r.w)<=p).length;
+  $('ptiles').innerHTML=[['Publications',c.n,''],['Indexed in Scopus',inS,'q2'],['Indexed in Web of Science',inW,'q2'],['In Top 10% journals (WoS or Scopus)',inTop(10),'q1'],['In Top 5% journals',inTop(5),'q1'],['In Top 1% journals',inTop(1),'q1'],['Not indexed in either',c.none,''],['Quartile not set yet',c.unset,''],[$('py').value?`Citations received in ${$('py').value}`:'Citations received (all years)',citesRecv(),'']].map(x=>`<div class="tile ${x[2]}"><b>${x[1].toLocaleString()}</b><span>${x[0]}</span></div>`).join('');
+  $('pq').innerHTML=IDX.map(([k,l])=>{const t=c.n||1;return `<div class="qrow"><b>${l}</b><div class="qbar">${[...QS,'NI',''].filter(q=>c[k][q]).map(q=>`<i style="width:${c[k][q]/t*100}%;background:${QC[q]}"></i>`).join('')}</div><div class="qleg">${QS.map(q=>`<span><i style="background:${QC[q]}"></i>${q} <b>${c[k][q]}</b></span>`).join('')}<span><i style="background:${QC.NI}"></i>Not indexed <b>${c[k].NI}</b></span><span><i style="background:${QC['']}"></i>Not set <b>${c[k]['']}</b></span></div></div>`}).join('');
+  {const pr=$('pp').value,base=(()=>{const m=$('pm').value,y=$('py').value,only=$('pt').checked,seen=new Map();for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(only&&!MAIN.has(w[5]))continue;if(!seen.has(w[0]))seen.set(w[0],w)}}return [...seen.values()]})();
+   const y=$('py').value,cnt=Object.fromEntries(PRI.map(p=>[p[0],0]));base.filter(w=>!y||String(w[2])===y).forEach(w=>cnt[prioOf(w)]++);const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1;
+   $('ppr').innerHTML=PRI.map(p=>`<button type="button" style="--c:${p[2]}" data-p="${esc(p[0])}" aria-pressed="${pr===p[0]}"><b>${cnt[p[0]]}</b><span>${esc(p[0])} · ${Math.round(cnt[p[0]]/tot*100)}%</span></button>`).join('');
+   const ys=[...new Set(base.map(w=>w[2]).filter(Boolean))].sort((a,b)=>b-a).slice(0,8);
+   $('ppy').innerHTML='<thead><tr><th>Priority</th>'+ys.map(v=>`<th class="n">${esc(v)}</th>`).join('')+'</tr></thead><tbody>'+PRI.map(p=>`<tr><td><span class="pp" style="background:${p[2]}">${esc(p[1])}</span> ${esc(p[0])}</td>`+ys.map(v=>`<td class="n">${base.filter(w=>w[2]===v&&prioOf(w)===p[0]).length}</td>`).join('')+'</tr>').join('')+'</tbody>';}
+  {const y=$('py').value,TR={'Top 1%':1,'Top 5%':5,'Top 10%':10};const D=new Map();
+   members.forEach(mb=>{const d=mb.dept||'Department not set';const e=D.get(d)||{d,m:0,seen:new Set(),c:blank(),top:0,cr:0};e.m++;e.cr+=y?((mb.citesByYear||{})[y]||0):(mb.citesTotal||0);
+     (mb.works||[]).forEach(w=>{if(!keep(w)||e.seen.has(w[0]))return;e.seen.add(w[0]);add(e.c,w);if(Math.min(TR[jf(w,'wosTop')]||99,TR[jf(w,'scopusTop')]||99)<=10)e.top++});D.set(d,e)});
+   const L=[...D.values()].sort((a,b)=>b.c.n-a.c.n),mx=Math.max(1,...L.map(e=>e.c.n)),pdv=$('pd').value;
+   $('pdt').innerHTML=`<thead><tr><th>Department</th><th class="n">Members</th><th class="n">Papers</th><th class="n">Papers per member</th><th class="n">Scopus Q1</th><th class="n">WoS Q1</th><th class="n">Top 10%</th><th class="n">${y?'Cited in '+esc(y):'Citations (all years)'}</th></tr></thead><tbody>`+
+    L.map(e=>`<tr class="${e.d===pdv?'sel':''}"><td><button class="lk" data-d="${esc(e.d)}">${esc(e.d)}</button><span class="dbar"><i style="width:${e.c.n/mx*100}%"></i></span></td><td class="n">${e.m}</td><td class="n">${e.c.n}</td><td class="n">${(e.c.n/e.m).toFixed(1)}</td><td class="n">${e.c.scopus.Q1}</td><td class="n">${e.c.wos.Q1}</td><td class="n">${e.top}</td><td class="n">${e.cr.toLocaleString()}</td></tr>`).join('')+'</tbody>';}
+  const mrows=members.filter(inD).map(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});return {m,x}}).sort((a,b)=>b.x.n-a.x.n);
+  const qcells=(x,k)=>QS.map(q=>`<td class="n">${x[k][q]}</td>`).join('');
+  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th><th rowspan="2" class="n">Not indexed</th><th rowspan="2" class="n">Not set</th><th rowspan="2" class="n">${$('py').value?'Cited in '+esc($('py').value):'Cited (all years)'}</th><th rowspan="2" class="n">Citations to listed papers</th><th rowspan="2">Updated</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
+    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td>${esc(r.m.dept||'')}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}<td class="n">${r.x.none}</td><td class="n">${r.x.unset}</td><td class="n">${$('py').value?((r.m.citesByYear||{})[$('py').value]||0):(r.m.citesTotal||0)}</td><td class="n">${r.x.ci}</td><td style="white-space:nowrap">${r.m.updatedAt?esc(String(r.m.updatedAt).slice(0,10)):'Waiting'}</td></tr>`).join(''):'<tr><td colspan="16">No members yet.</td></tr>')+'</tbody>';
+  const sorted=rows.sort((a,b)=>(b.w[2]||0)-(a.w[2]||0)||(b.w[4]||0)-(a.w[4]||0)),shown=sorted.slice(0,400);
+  const mname=$('pm').value?(members.find(m=>m.orcid===$('pm').value)||{}).name:'';
+  $('pwh').textContent=(mname?mname+' · ':'')+'Publications ('+c.n+')';
+  $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th class="n">Cited</th><th>Faculty authors</th></tr></thead><tbody>'+
+    shown.map(r=>{const w=r.w,doi=String(w[3]||''),href=/^10\.\S+$/.test(doi)?'https://doi.org/'+encodeURI(doi):'';
+      return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td></tr>`}).join('')+'</tbody>';
+  $('pwn').textContent=(c.n>shown.length?`Showing the ${shown.length} most recent of ${c.n}. Filter by year or member to see the rest. `:'')+'NI = not indexed. — = not set yet. “Cited in a year” counts citations received that year by all of a member’s papers; “Citations to listed papers” is the all-time count for the papers shown. College totals count a co-authored paper once per author.';
+  renderRegistry();
+};
+
+
+const renderRegistry=()=>{const q=($('prq').value||'').trim().toLowerCase(),only=$('prt').checked;
+  const n=new Map();members.forEach(m=>(m.works||[]).forEach(w=>{if(w[7]&&MAIN.has(w[5]))n.set(w[7],(n.get(w[7])||0)+1)}));
+  const idx=s=>{const m=String(s||'').match(/(SCIE\/SSCI|SCIE|SSCI|ESCI|AHCI)/);return m?m[1]:''};
+  const list=Object.entries(journals).map(([i,j])=>({i,j,n:n.get(i)||0})).filter(x=>(!q||(x.i+' '+(x.j.name||'')).toLowerCase().includes(q))&&(!only||x.j.wosTop||x.j.scopusTop)).sort((a,b)=>b.n-a.n||String(a.j.name).localeCompare(String(b.j.name)));
+  const pct=v=>v===''||v==null?'':esc(v)+'%';
+  $('preg').innerHTML='<thead><tr><th>Journal</th><th>ISSN</th><th class="n">Papers</th><th>Scopus</th><th class="n">CiteScore %ile</th><th>WoS</th><th>Index</th><th>WoS category</th><th class="n">Rank</th><th class="n">JIF %ile</th></tr></thead><tbody>'+
+   (list.length?list.map(({i,j,n})=>`<tr><td>${esc(j.name)}</td><td style="white-space:nowrap">${esc(i)}</td><td class="n">${n}</td><td style="white-space:nowrap">${badge(j.scopus||'')}${tb(j.scopusTop)}</td><td class="n">${pct(j.scopusPct)}</td><td style="white-space:nowrap">${badge(j.wos||'')}${tb(j.wosTop)}</td><td>${esc(idx(j.wosSrc))}</td><td>${esc(j.wosCat||'')}</td><td class="n">${esc(j.wosRank||'')}</td><td class="n">${pct(j.wosPct)}</td></tr>`).join(''):'<tr><td colspan="10">No journals match.</td></tr>')+'</tbody>';
+};
+$('prq').addEventListener('input',renderRegistry);$('prt').addEventListener('change',renderRegistry);
+const refJ=issn=>(REF||[]).find(e=>(e.i||[]).includes(issn));
+const tier=p=>p>=99?'Top 1%':p>=95?'Top 5%':p>=90?'Top 10%':'';
+const journalName=i=>{for(const m of members)for(const w of (m.works||[]))if(w[7]===i)return w[6];return ''};
+
+
+$('py').addEventListener('change',render);$('pd').addEventListener('change',()=>{$('pm').value='';render()});
+$('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pm').addEventListener('change',render);$('pp').addEventListener('change',render);
+$('ppr').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;$('pp').value=$('pp').value===b.dataset.p?'':b.dataset.p;render()});
+$('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('pm').value=$('pm').value===b.dataset.o?'':b.dataset.o;render();$('pwh').scrollIntoView({block:'start'})});
+
+
+
+
+const csv=a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',');
+const copy=async t=>{try{await navigator.clipboard.writeText(t);$('pcsvn').textContent='Copied. Paste into Excel.'}catch(err){$('pcsvn').textContent='Copy was blocked by the browser.'}};
+$('pcsv').addEventListener('click',()=>{const L=[csv(['Member','Department','ORCID','Total','Scopus Q1','Scopus Q2','Scopus Q3','Scopus Q4','Scopus not indexed','WoS Q1','WoS Q2','WoS Q3','WoS Q4','WoS not indexed','Not indexed in either','Not set','Citations'])];
+  members.forEach(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});L.push(csv([m.name,m.dept,m.orcid,x.n,...QS.map(q=>x.scopus[q]),x.scopus.NI,...QS.map(q=>x.wos[q]),x.wos.NI,x.none,x.unset,x.ci]))});copy(L.join('\n'))});
+$('pcsv2').addEventListener('click',()=>{const L=[csv(['Year','Title','Journal','ISSN','Scopus','Scopus top','WoS','WoS top','Citations','DOI','Faculty authors'])];
+  rowsAll().forEach(r=>{const w=r.w;L.push(csv([w[2],w[1],w[6],w[7],qv(w,'scopus')||'Not set',jf(w,'scopusTop'),qv(w,'wos')||'Not set',jf(w,'wosTop'),w[4],w[3],r.by.join('; ')]))});copy(L.join('\n'))});
+
+/* instant quartile lookup in the journal checker, from the Unit's journal list */
+const jin=$('jn'),jbox=$('jres');
+const norm=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
+const qTxt=(j,k)=>{const q=j[k]||'';
+  if(k==='scopus'){if(q==='NI')return `<span class="qb NI">Not indexed</span>${esc(j.scopusSrc||'')}`;if(!q)return `<span class="qb">—</span>Not confirmed yet${j.scopusSrc?' ('+esc(j.scopusSrc)+')':''}`;return `${badge(q)}CiteScore 2025 percentile ${esc(j.scopusPct)}%${tb(j.scopusTop)}`}
+  if(q==='NI')return `<span class="qb NI">Not indexed</span>${esc(j.wosSrc||'')}`;if(!q)return `<span class="qb">—</span>Not confirmed yet${j.wosSrc?' ('+esc(j.wosSrc)+')':''}`;
+  return `${badge(q)}${esc((j.wosSrc||'').replace('JCR 2025, ','JCR 2025 · '))}${j.wosCat?' · '+esc(j.wosCat):''}${j.wosRank?' · rank '+esc(j.wosRank):''}${tb(j.wosTop)}`};
+const jLookup=()=>{if(!jin||!jbox)return;const q=jin.value.trim();if(!q||(!Object.keys(journals).length&&!(REF&&REF.length))){jbox.innerHTML='';return}
+  const iq=q.replace(/[^0-9xX]/g,'').toUpperCase(),isI=/^\d{7}[\dX]$/.test(iq),nq=norm(q);
+  let list=Object.entries(journals).filter(([k,j])=>isI?k.replace('-','').toUpperCase()===iq:nq.length>=3&&norm(j.name).includes(nq));
+  list.sort((a,b)=>(norm(b[1].name)===nq)-(norm(a[1].name)===nq)||norm(a[1].name).length-norm(b[1].name).length);
+  const seenN=new Set(list.map(([k,j])=>norm(j.name)));
+  const ref=(REF||[]).filter(e=>!seenN.has(norm(e.n))&&(isI?(e.i||[]).some(x=>x.replace('-','').toUpperCase()===iq):nq.length>=3&&norm(e.n).includes(nq)));
+  ref.sort((a,b)=>(norm(b.n)===nq)-(norm(a.n)===nq)||norm(a.n).length-norm(b.n).length);
+  const cards=[...list.map(([k,j])=>`<div class="jc"><h3>${esc(j.name)}</h3><span class="is">ISSN ${esc(k)}</span><dl><dt>Scopus</dt><dd>${qTxt(j,'scopus')}</dd><dt>Web of Science</dt><dd>${qTxt(j,'wos')}</dd></dl></div>`),
+    ...ref.map(e=>`<div class="jc"><h3>${esc(e.n)}</h3><span class="is">${e.i&&e.i.length?'ISSN '+esc(e.i.join(' · ')):'Reference list'}</span><dl><dt>Scopus</dt><dd>${e.s?`${badge(e.s[0])}CiteScore 2025 ${esc(e.s[4])} · percentile ${esc(e.s[1])}% · ${e.s[3]?esc(e.s[3])+" ":""}rank ${esc(e.s[2])}${tb(e.s[1]>=99?'Top 1%':e.s[1]>=95?'Top 5%':e.s[1]>=90?'Top 10%':'')}`:'<span class="qb">—</span>Not in the Scopus lists the Unit loaded (Nursing, General Medicine, Public Health, Health Policy). Check with the button below.'}</dd><dt>Web of Science</dt><dd>${e.w?`${badge(e.w[0])}JCR 2025 · ${esc(e.w[4])} · ${esc(e.w[3])} · rank ${esc(e.w[2])} · JIF ${esc(e.w[5])}${tb(e.w[1]>=99?'Top 1%':e.w[1]>=95?'Top 5%':e.w[1]>=90?'Top 10%':'')}`:'<span class="qb">—</span>Not in the JCR categories the Unit loaded. It may be indexed in another category: check with the button below.'}</dd></dl></div>`)];
+  if(!cards.length){jbox.innerHTML=`<div class="jc none">Not found in the Unit's journal lists. Use the buttons to check it, or <a href="#ask">ask the Unit</a> to classify it.</div>`;return}
+  jbox.innerHTML=cards.slice(0,3).join('')+(cards.length>3?`<p class="note">${cards.length-3} more match${cards.length-3>1?'es':''}. Type more of the name or the ISSN.</p>`:'');
+};
+let REF=null;
+fetch('refjournals.json').then(r=>r.ok?r.json():null).then(d=>{REF=d&&d.j||[];jLookup()}).catch(()=>{REF=[]});
+if(jin)jin.addEventListener('input',jLookup);
+
+/* Data: data/members.json (edited by the Unit), data/journals.json (edited by the Unit), data/works.json (written daily by the GitHub refresh). */
+const MAIL='Nurs.research@qu.edu.sa',API='https://api.openalex.org/';
+let META=[],WORKS={authors:{}};
+const merge=()=>{members=META.map(m=>{const a=(WORKS.authors||{})[m.orcid]||{};return {...m,works:a.works||[],citesTotal:a.citesTotal||0,citesByYear:a.citesByYear||{},updatedAt:a.works?WORKS.updated:null}});
+  const n=members.length,last=WORKS.updated;
+  st.textContent=n?`${n} members · Source: OpenAlex · Last updated ${last?String(last).slice(0,16).replace('T',' '):'—'}${WORKS.live?' (live, this browser)':''}`:'No members yet.';
+  render()};
+const getJ=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const oa=async u=>{for(let k=0;k<4;k++){try{const r=await fetch(u);if(r.ok)return r.json();if(r.status!==429&&r.status<500)throw new Error('HTTP '+r.status)}catch(e){if(k===3)throw e}await sleep(1500*(k+1))}throw new Error('OpenAlex busy')};
+const sid=u=>String(u||'').split('/').pop();
+const liveRefresh=async()=>{const b=$('plr'),n=$('plrn');b.disabled=true;const out={updated:new Date().toISOString(),live:true,authors:{}};let done=0,bad=0;
+  try{
+    for(let i=0;i<META.length;i+=40){const part=META.slice(i,i+40);const d=await oa(`${API}authors?filter=orcid:${part.map(m=>m.orcid).join('|')}&per-page=200&select=orcid,cited_by_count,counts_by_year&mailto=${MAIL}`);
+      for(const a of d.results||[]){const o=sid(a.orcid).toUpperCase(),x=out.authors[o]||(out.authors[o]={citesTotal:0,citesByYear:{},works:[]});x.citesTotal+=a.cited_by_count||0;for(const c of a.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}}
+    for(const m of META){try{const all=[];let cur='*';
+        while(cur){const d=await oa(`${API}works?filter=author.orcid:${m.orcid}&per-page=200&cursor=${encodeURIComponent(cur)}&select=id,display_name,publication_year,doi,cited_by_count,type,primary_location&mailto=${MAIL}`);
+          for(const w of d.results||[]){const s=(w.primary_location||{}).source||{};all.push([sid(w.id),w.display_name||'',w.publication_year||null,String(w.doi||'').replace(/^https?:\/\/doi\.org\//i,'').toLowerCase(),w.cited_by_count||0,w.type||'',s.display_name||'',s.issn_l||''])}
+          cur=(d.meta||{}).next_cursor;if(!(d.results||[]).length)cur=null}
+        (out.authors[m.orcid]||(out.authors[m.orcid]={citesTotal:0,citesByYear:{},works:[]})).works=all.sort((a,b)=>b[4]-a[4])}
+      catch(e){bad++;const old=(WORKS.authors||{})[m.orcid];if(old)out.authors[m.orcid]=old}
+      n.textContent=`Updating… ${++done} of ${META.length}`}
+    for(const a of Object.values(out.authors))for(const w of a.works){const i=w[7];if(!i||journals[i]||!MAIN.has(w[5]))continue;const e=refJ(i);if(!e)continue;
+      const d={name:e.n,scopus:'',wos:''};if(e.s)Object.assign(d,{scopus:e.s[0],scopusPct:e.s[1],scopusSrc:'CiteScore 2025 (reference list)',scopusTop:tier(e.s[1])});
+      if(e.w)Object.assign(d,{wos:e.w[0],wosCat:e.w[3],wosRank:e.w[2],wosPct:e.w[1],wosSrc:'JCR 2025, '+e.w[4]+' (reference list)',wosTop:tier(e.w[1])});journals[i]=d}
+    WORKS=out;merge();n.textContent=`Updated from OpenAlex just now${bad?` (${bad} members could not be reached and kept their last data)`:''}. This update shows in your browser; the site's saved copy refreshes daily.`}
+  catch(e){n.textContent='OpenAlex could not be reached. Showing the last saved data.'}
+  b.disabled=false};
+$('plr').addEventListener('click',liveRefresh);
+(async()=>{
+  try{const [m,j,w]=await Promise.all([getJ('data/members.json'),getJ('data/journals.json'),getJ('data/works.json').catch(()=>({authors:{}}))]);
+    META=(Array.isArray(m)?m:[]).filter(x=>x&&/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(x.orcid));journals=j&&typeof j==='object'?j:{};WORKS=w&&w.authors?w:{authors:{}};
+    merge();jLookup();
+    if(!Object.keys(WORKS.authors).length&&META.length)liveRefresh()}
+  catch(e){st.textContent='Publications could not be loaded. Check your connection and reload the page.'}
+})();
+}
+</script>
+</body>
+</html>
+<script src="community.js"></script>

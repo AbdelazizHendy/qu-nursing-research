@@ -1,0 +1,21 @@
+name: Remove old history (one time)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Replace history with a single commit of the current files
+        run: |
+          test -f data/site.enc || { echo "data/site.enc missing; run the daily refresh first"; exit 1; }
+          test ! -f data/works.json || { echo "plain data still present"; exit 1; }
+          git config user.name "refresh-bot"
+          git config user.email "refresh-bot@users.noreply.github.com"
+          git checkout --orphan clean
+          git commit -q -m "Research Unit Hub (encrypted data)"
+          git push -f origin clean:main

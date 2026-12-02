@@ -33,7 +33,7 @@
 
   const host = document.getElementById('pdt');
   if (!host) return;
-  const anchor = host.closest('.scroll').previousElementSibling.previousElementSibling; // the "By department" h3
+  const anchor = [...document.querySelectorAll('#pubs h3')].find(h => /^Journal registry/.test(h.textContent)) || host.closest('.scroll').previousElementSibling.previousElementSibling; // before the Journal registry
   const sec = document.createElement('div');
   sec.id = 'community';
   sec.innerHTML = `

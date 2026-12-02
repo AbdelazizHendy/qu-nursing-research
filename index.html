@@ -99,6 +99,15 @@ textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--pru);outline-offset:1px;border-color:var(--pru)}
 .req{color:var(--car)}
 .note{font-size:13.5px;color:var(--mute);margin:0}
+.ith{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.ith{grid-template-columns:minmax(0,1fr)}}
+.ith ol{margin:14px 0 0;padding-left:20px}.ith ol li{margin:6px 0}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;background:var(--bg);cursor:pointer}
+.drop.on{border-color:var(--pru);background:color-mix(in srgb,var(--pru) 6%,var(--bg))}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop b{display:block;font-size:16px}.drop span{color:var(--mute);font-size:14px}
+.ck{display:flex;flex-wrap:wrap;gap:8px 18px}.ck label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:36px}.ck input{width:18px;height:18px;min-height:0}
+.okbox{border:1.5px solid #2e7d32;border-radius:10px;padding:14px 16px;background:var(--bg);margin-bottom:14px}
 .done{display:none;border:1.5px solid var(--pru);border-radius:10px;padding:16px;background:var(--bg)}
 .done.on{display:block}
 .done pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--panel);padding:12px;border-radius:6px;margin:10px 0;max-height:240px;overflow:auto}
@@ -195,7 +204,7 @@ footer a{color:#fff}
 <span class="plate"><img src="img/vision2030.png" alt="Saudi Vision 2030" width="240" height="112"></span>
 </div></div>
 <nav><div class="wrap">
-<a href="#check">Journal checker</a><a href="#ask">Ask the Unit</a><a href="#faq">FAQ</a><a href="#guides">Guides</a><a href="#resources">Resources</a><a href="#pubs">Faculty publications</a>
+<a href="#check">Journal checker</a><a href="#ask">Ask the Unit</a><a href="#ithenticate">iThenticate check</a><a href="#faq">FAQ</a><a href="#guides">Guides</a><a href="#resources">Resources</a><a href="#pubs">Faculty publications</a>
 </div></nav>
 
 <header class="hero band"><div class="wrap">
@@ -267,6 +276,47 @@ footer a{color:#fff}
 </div>
 </div></section>
 
+<section class="band" id="ithenticate"><div class="wrap ith">
+<div>
+<h2>Ask the Unit to check plagiarism and AI writing</h2>
+<p class="lead">The Unit has access to <b>iThenticate</b>. Upload your manuscript here and the Unit runs the similarity check and AI-writing detection for you, then emails you the full report.</p>
+<ol>
+<li>Fill in your details and upload the manuscript (Word or PDF).</li>
+<li>The file reaches the Unit's email straight away.</li>
+<li>The Unit runs iThenticate and sends you the similarity and AI-writing reports within 48 hours.</li>
+</ol>
+<p class="note" style="margin-top:14px">Most journals accept an overall similarity below 15–20%, with no single source above 5%. Check your target journal's own limit and add it in the notes.</p>
+</div>
+<div>
+<form id="ithf" action="https://formsubmit.co/Nurs.research@qu.edu.sa" method="POST" enctype="multipart/form-data">
+<h3>Upload for an iThenticate check</h3>
+<div class="okbox" id="ithok" hidden><b>Your file was sent to the Unit.</b> You will receive the similarity and AI-writing report by email within 48 hours.</div>
+<input type="hidden" name="_subject" id="ithsub" value="iThenticate check request">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="ithnext" value="">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="row">
+<label for="inm">Full name <span class="req">*</span><input id="inm" name="Name" required autocomplete="name"></label>
+<label for="iem">University email <span class="req">*</span><input id="iem" name="email" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
+</div>
+<div class="row">
+<label for="idp">Department<select id="idp" name="Department"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Pediatric Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
+<label for="ist">Stage<select id="ist" name="Stage"><option>Before submission</option><option>Revision after peer review</option><option>Thesis or proposal</option><option>Other</option></select></label>
+</div>
+<label for="iti">Manuscript title <span class="req">*</span><input id="iti" name="Manuscript title" required></label>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:4px">Reports needed <span class="req">*</span></legend>
+<div class="ck"><label><input type="checkbox" name="Similarity report" value="Yes" checked> Similarity (plagiarism)</label><label><input type="checkbox" name="AI writing report" value="Yes" checked> AI writing detection</label><label><input type="checkbox" name="Exclude references and quotes" value="Yes" checked> Exclude references and quotes</label></div></fieldset>
+<label class="drop" id="idrop" for="ifile"><input id="ifile" name="attachment" type="file" accept=".doc,.docx,.pdf,.rtf,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><b id="ifn">Choose the manuscript file</b><span>Word or PDF, up to 10 MB. You can also drag it here.</span></label>
+<label for="ino">Notes for the Unit<textarea id="ino" name="Notes" style="min-height:80px" placeholder="Target journal, its similarity limit, or anything to exclude"></textarea></label>
+<label class="chkl" for="icf" style="font-weight:400"><input id="icf" type="checkbox" required> I am an author of this manuscript and agree to it being checked in iThenticate.</label>
+<p class="note" id="ierr" role="alert" style="color:var(--car)"></p>
+<div class="btns"><button class="cta" type="submit" id="isend">Send for checking</button></div>
+<p class="note">The file goes by email to <b>Nurs.research@qu.edu.sa</b> through the FormSubmit email service, which forwards it and does not keep a copy. The Unit runs the check without saving your file to the iThenticate repository, so your later journal submission is not flagged against itself.</p>
+</form>
+</div>
+</div></section>
+
 <section class="band" id="faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <p class="lead">Detailed, step-by-step answers to the questions the Unit receives most. Can't find yours? <a href="#ask">Ask the Unit</a>.</p>
@@ -303,6 +353,7 @@ footer a{color:#fff}
 <label for="pp">National priority<select id="pp"><option value="">All priorities</option><option>Health and Wellness</option><option>Sustainable Environment and Supply of Essential Needs</option><option>Economies of the Future</option><option>Energy and Industrial Leadership</option></select></label>
 <label class="chkl" for="pt"><input type="checkbox" id="pt" checked> Journal articles and reviews only</label>
 </div>
+<p class="note" id="pscope" style="margin:0 0 12px"></p>
 <div class="tiles" id="ptiles"></div>
 <div class="qrows" id="pq"></div>
 <h3 style="margin:26px 0 6px">National research priorities</h3>
@@ -315,6 +366,7 @@ footer a{color:#fff}
 <h3 style="margin:26px 0 10px">By member</h3>
 <div class="scroll"><table class="pt" id="pmt"></table></div>
 <h3 style="margin:26px 0 10px" id="pwh">Publications</h3>
+<p class="note" id="pscope2" style="margin:0 0 10px"></p>
 <div class="tw2"><table class="pt" id="pw"></table></div>
 <p class="note" id="pwn"></p>
 <h3 style="margin:30px 0 6px">Journal registry</h3>
@@ -580,6 +632,21 @@ const ids=['nm','em','dp','ty','sg','dt'];
 try{const d=JSON.parse(localStorage.getItem('sru-draft')||'{}');ids.forEach(k=>{if(d[k])document.getElementById(k).value=d[k]})}catch(e){}
 document.getElementById('f').addEventListener('input',()=>{try{const d={};ids.forEach(k=>d[k]=document.getElementById(k).value);localStorage.setItem('sru-draft',JSON.stringify(d))}catch(e){}});
 let text='',subj='';
+{const $=id=>document.getElementById(id);const f=$('ithf');if(f){
+  const fi=$('ifile'),dr=$('idrop'),fn=$('ifn'),er=$('ierr');
+  const show=()=>{const x=fi.files[0];fn.textContent=x?x.name+' ('+(x.size/1048576).toFixed(1)+' MB)':'Choose the manuscript file'};
+  fi.addEventListener('change',show);
+  ['dragenter','dragover'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.add('on')}));
+  ['dragleave','drop'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.remove('on')}));
+  dr.addEventListener('drop',e=>{if(e.dataTransfer.files.length){fi.files=e.dataTransfer.files;show()}});
+  if(/[?&]sent=1/.test(location.search)){$('ithok').hidden=false;setTimeout(()=>document.getElementById('ithenticate').scrollIntoView(),300)}
+  f.addEventListener('submit',e=>{er.textContent='';const x=fi.files[0],
+    bad=!$('inm').value.trim()?'Enter your name.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('iem').value.trim())?'Enter a valid email address.':!$('iti').value.trim()?'Enter the manuscript title.':!x?'Choose the manuscript file.':x.size>10*1048576?'The file is larger than 10 MB. Send it by email to Nurs.research@qu.edu.sa instead.':!f.querySelector('[name="Similarity report"]').checked&&!f.querySelector('[name="AI writing report"]').checked?'Choose at least one report.':!$('icf').checked?'Tick the confirmation box.':'';
+    if(bad){e.preventDefault();er.textContent=bad;return}
+    $('ithsub').value='iThenticate check request: '+$('iti').value.trim().slice(0,90)+' ('+$('inm').value.trim()+')';
+    $('ithnext').value=location.origin+location.pathname+'?sent=1#ithenticate';
+    $('isend').disabled=true;$('isend').textContent='Sending…'});
+}}
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
   const v=k=>document.getElementById(k).value.trim();
   const miss=[['nm','name'],['em','email'],['ty','consultation type'],['dt','question']].filter(x=>!v(x[0])).map(x=>x[1]);
@@ -656,6 +723,11 @@ const render=()=>{
   const sorted=rows.sort((a,b)=>(b.w[2]||0)-(a.w[2]||0)||(b.w[4]||0)-(a.w[4]||0)),shown=sorted.slice(0,400);
   const mname=$('pm').value?(members.find(m=>m.orcid===$('pm').value)||{}).name:'';
   $('pwh').textContent=(mname?mname+' · ':'')+'Publications ('+c.n+')';
+  {const y=$('py').value,d=$('pd').value,pr=$('pp').value,only=$('pt').checked,nm=members.filter(inD).length;
+   const who=mname?mname:(d?`the ${nm} members of the ${d}`:`all ${nm} faculty members`);
+   const what=only?'journal articles and reviews':'all types of output (journal articles, reviews, conference papers, book chapters, letters, preprints and others)';
+   const s=`What “publications” means here: ${c.n.toLocaleString()} ${what} by ${who}, ${y?'published in '+y:'from all years'}${pr?', under '+pr:''}. A paper written by several members is counted once. The list includes everything on each member's ORCID and OpenAlex record, including papers published before joining Qassim University. Change the filters above to change what is counted.`;
+   $('pscope').textContent=s;$('pscope2').textContent=`These are the ${c.n.toLocaleString()} papers counted in the totals above, newest first. Click a title to open the paper.`;}
   $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th class="n">Cited</th><th>Faculty authors</th></tr></thead><tbody>'+
     shown.map(r=>{const w=r.w,doi=String(w[3]||''),href=/^10\.\S+$/.test(doi)?'https://doi.org/'+encodeURI(doi):'';
       return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td></tr>`}).join('')+'</tbody>';

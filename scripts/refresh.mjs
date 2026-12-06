@@ -49,6 +49,9 @@ const journals = SITE ? SITE.journals : await readJSON('data/journals.json', {})
 const refObj = SITE ? SITE.ref : await readJSON('refjournals.json', { j: [] });
 if (!SITE && !Object.keys(journals).length) { console.log('No journal data found (plain or encrypted); nothing written.'); process.exit(1); }
 const ref = (refObj && refObj.j) || [];
+// Journals the Unit classified by hand (from JCR and Scopus): merged once, then the plain file is deleted.
+const additions = await readJSON('data/journal-additions.json', null);
+if (additions) { Object.assign(journals, additions); console.log(`Merged ${Object.keys(additions).length} journals classified by the Unit.`); }
 const out = { updated: new Date().toISOString(), authors: {} };
 const blank = () => ({ citesTotal: 0, citesByYear: {}, works: [] });
 
@@ -162,5 +165,5 @@ for (const a of Object.values(out.authors)) for (const w of a.works) {
 
 if (members.length && Object.keys(out.authors).length === 0) { console.log('Nothing fetched; leaving files unchanged.'); process.exit(1); }
 await writeFile('data/site.enc', JSON.stringify(encrypt({ works: out, journals, ref: refObj })));
-for (const f of ['data/works.json', 'data/journals.json', 'refjournals.json']) { try { await unlink(f); } catch {} } // no plain copies in the repository
+for (const f of ['data/works.json', 'data/journals.json', 'refjournals.json', 'data/journal-additions.json']) { try { await unlink(f); } catch {} } // no plain copies in the repository
 console.log(`Done: ${Object.keys(out.authors).length} members, ${failed} failed, ${added} new journals classified.`);

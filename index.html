@@ -33,7 +33,7 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10
 .plate{background:#fff;border-radius:8px;padding:4px 8px;display:inline-flex;flex:none}
 .plate img{height:clamp(44px,6vw,64px);width:auto;display:block}
 .unit{font-family:Literata,serif;font-size:clamp(16px,2vw,20px);text-align:center;color:var(--pru)}
-@media(max-width:600px){.unit{display:none}.plate img{height:40px}}
+@media(max-width:600px){.unit{display:none}.plate img{height:40px}nav .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}}
 nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 0}
 nav a:hover{color:var(--car)}
 .hero{background:var(--pruBg);color:#fff}
@@ -55,7 +55,7 @@ nav a:hover{color:var(--car)}
 .stop h3{color:#fff}.stop p{margin:6px 0 0;font-size:15px;color:#dce8f5}
 .stop ul{margin:8px 0 0;padding-left:18px;color:#dce8f5;font-size:15px}
 .stop .acts{display:flex;flex-direction:column;gap:10px}
-@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route::before{left:22px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,#5aa2e6,#ff6b74)}.st{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center;padding:2px 0}.st i{margin:0;grid-row:span 2}.st span{margin-top:0}.stop{grid-template-columns:minmax(0,1fr)}.stop .acts{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route::before{left:22px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,#5aa2e6,#ff6b74)}.st{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center;padding:2px 0}.st i{margin:0;grid-row:span 2;text-align:center}.st span{margin-top:0}.stop{grid-template-columns:minmax(0,1fr)}.stop .acts{flex-direction:row;flex-wrap:wrap}}
 /* checker */
 .chk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
 .big{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -72,7 +72,7 @@ nav a:hover{color:var(--car)}
 .dbar{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}.dbar i{display:block;height:100%;background:#0b4f8a}
 .rf{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0 4px;background:var(--bg)}.rf ol{margin:6px 0 10px;padding-inline-start:20px}.rf textarea{width:100%;min-height:90px;font:13px/1.4 monospace}.rfp{max-height:220px;overflow:auto;font-size:14px}
 .prio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 14px}
-.prio button{all:unset;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.prio button{all:unset;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
 .prio button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c) inset}
 .prio b{display:block;font-size:26px}.prio span{font-size:14px;color:var(--mute)}
 .pp{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;color:#fff;white-space:nowrap}
@@ -157,7 +157,7 @@ details[open] summary::after{content:"–"}
 .pctl label{min-width:180px}
 .chkl{display:flex !important;align-items:center;gap:8px;min-height:44px}
 .chkl input{width:20px;min-height:20px;height:20px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:12px}
 .tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .tile b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Literata,serif;font-variant-numeric:tabular-nums}
 .tile span{font-size:13.5px;color:var(--mute)}
@@ -212,7 +212,7 @@ footer .credit span{color:#fff;font-weight:600}
 <header class="hero band"><div class="wrap">
 <div class="meta">College of Nursing · Qassim University</div>
 <h1>Research support, from first idea to published paper</h1>
-<p>Check any journal in one step, find detailed answers to the questions faculty ask most, and reach the Unit's team for research and statistical consultations. We reply within 48 hours.</p>
+<p>Check any journal in one step, find detailed answers to the questions faculty ask most, and reach the Unit's team for research and statistical consultations. We reply within 72 hours on business days (Sunday to Thursday).</p>
 <div class="ctas"><a class="cta" href="#ask">Request a consultation</a><a class="cta ghost" href="#check">Check a journal</a></div>
 <div class="route" id="route" role="tablist" aria-label="Research pathway"></div>
 <div class="stop" id="stop" aria-live="polite"></div>
@@ -234,15 +234,15 @@ footer .credit span{color:#fff;font-weight:600}
 <div>
 <h2>Ask the Unit</h2>
 <p class="lead">Send any research or statistical question to the Unit's team. Every inquiry gets a reply within</p>
-<div class="promise">48 h</div>
-<p class="note">of receiving it, by email to <b>Nurs.research@qu.edu.sa</b>.</p>
+<div class="promise">72 h</div>
+<p class="note">on business days (Sunday to Thursday) from receiving it, by email to <b>Nurs.research@qu.edu.sa</b>.</p>
 <ul class="svc">
 <li><b>Journal selection</b><span>Finding a journal whose scope fits your manuscript</span></li>
 <li><b>Indexing and credibility</b><span>Scopus, Web of Science, PubMed, quartile, impact factor, predatory journal checks</span></li>
 <li><b>Author guidelines</b><span>Formatting, word limits, reporting checklists, cover letter</span></li>
 <li><b>Scientific writing</b><span>Structure, abstract, referencing, clarity</span></li>
 <li><b>Statistics</b><span>Study design, sample size, choosing tests, analysis and interpretation</span></li>
-<li><b>Plagiarism and AI checks</b><span>Similarity and AI-content reports before submission</span></li>
+<li><b><a href="#ithenticate">Plagiarism and AI checks</a></b><span>Similarity and AI-content reports before submission. Upload your manuscript in the iThenticate check section.</span></li>
 <li><b>Peer review</b><span>Responding to reviewers and preparing revisions</span></li>
 </ul>
 </div>
@@ -250,12 +250,12 @@ footer .credit span{color:#fff;font-weight:600}
 <form id="f" novalidate>
 <h3>Consultation request</h3>
 <div class="row">
-<label for="nm">Full name <span class="req">*</span><input id="nm" required autocomplete="name"></label>
-<label for="em">University email <span class="req">*</span><input id="em" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
+<label for="nm"><span>Full name <span class="req">*</span></span><input id="nm" required autocomplete="name"></label>
+<label for="em"><span>University email <span class="req">*</span></span><input id="em" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
 </div>
 <div class="row">
-<label for="dp">Department<input id="dp"></label>
-<label for="ty">Consultation type <span class="req">*</span>
+<label for="dp">Department<select id="dp"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Pediatric Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
+<label for="ty"><span>Consultation type <span class="req">*</span></span>
 <select id="ty" required>
 <option value="">Choose one</option>
 <option>Journal selection</option><option>Journal indexing and credibility</option><option>Journal requirements and author guidelines</option><option>Scientific writing</option><option>Statistical consultation</option><option>Plagiarism and AI check</option><option>Peer review and revisions</option><option>Research proposal and ethics</option><option>Other</option>
@@ -263,12 +263,12 @@ footer .credit span{color:#fff;font-weight:600}
 </div>
 <label for="sg">Where is your work now?
 <select id="sg"><option>Idea or proposal</option><option>Data collection</option><option>Analysis</option><option>Writing the manuscript</option><option>Ready to submit</option><option>Under review or revision</option></select></label>
-<label for="dt">Your question <span class="req">*</span><textarea id="dt" required placeholder="Describe what you need. Include the journal name or link, and your study design if relevant."></textarea></label>
+<label for="dt"><span>Your question <span class="req">*</span></span><textarea id="dt" required placeholder="Describe what you need. Include the journal name or link, and your study design if relevant."></textarea></label>
 <p class="note" id="err" role="alert" style="color:var(--car)"></p>
 <div class="btns"><button class="cta" type="submit">Prepare my request</button></div>
 <p class="note">Attach files (manuscript, data, reviewer comments) to the email itself.</p>
 <div class="done" id="done">
-<b>Your request is ready.</b> Send it to <b id="addr"></b>. The Unit replies within 48 hours.
+<b>Your request is ready.</b> Send it to <b id="addr"></b>. The Unit replies within 72 hours on business days.
 <pre id="out"></pre>
 <div class="btns"><a class="cta" id="owa" href="#" target="_blank" rel="noopener">Send with university Outlook</a><a class="btn2" id="mail" href="#">Other email app</a><button class="btn2" type="button" id="cp">Copy request</button></div>
 <p class="note" style="margin-top:8px">Outlook opens in a new tab with the email ready. Check it, attach any files, and press Send.</p>
@@ -285,28 +285,27 @@ footer .credit span{color:#fff;font-weight:600}
 <ol>
 <li>Fill in your details and upload the manuscript (Word or PDF).</li>
 <li>The file reaches the Unit's email straight away.</li>
-<li>The Unit runs iThenticate and sends you the similarity and AI-writing reports within 48 hours.</li>
+<li>The Unit runs iThenticate and sends you the similarity and AI-writing reports within 72 hours on business days.</li>
 </ol>
-<p class="note" style="margin-top:14px">Most journals accept an overall similarity below 15–20%, with no single source above 5%. Check your target journal's own limit and add it in the notes.</p>
 </div>
 <div>
 <form id="ithf" action="https://formsubmit.co/Nurs.research@qu.edu.sa" method="POST" enctype="multipart/form-data">
 <h3>Upload for an iThenticate check</h3>
-<div class="okbox" id="ithok" hidden><b>Your file was sent to the Unit.</b> You will receive the similarity and AI-writing report by email within 48 hours.</div>
+<div class="okbox" id="ithok" hidden><b>Your file was sent to the Unit.</b> You will receive the similarity and AI-writing report by email within 72 hours on business days.</div>
 <input type="hidden" name="_subject" id="ithsub" value="iThenticate check request">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" id="ithnext" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="row">
-<label for="inm">Full name <span class="req">*</span><input id="inm" name="Name" required autocomplete="name"></label>
-<label for="iem">University email <span class="req">*</span><input id="iem" name="email" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
+<label for="inm"><span>Full name <span class="req">*</span></span><input id="inm" name="Name" required autocomplete="name"></label>
+<label for="iem"><span>University email <span class="req">*</span></span><input id="iem" name="email" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
 </div>
 <div class="row">
 <label for="idp">Department<select id="idp" name="Department"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Pediatric Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
 <label for="ist">Stage<select id="ist" name="Stage"><option>Before submission</option><option>Revision after peer review</option><option>Thesis or proposal</option><option>Other</option></select></label>
 </div>
-<label for="iti">Manuscript title <span class="req">*</span><input id="iti" name="Manuscript title" required></label>
+<label for="iti"><span>Manuscript title <span class="req">*</span></span><input id="iti" name="Manuscript title" required></label>
 <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:15px;margin-bottom:4px">Reports needed <span class="req">*</span></legend>
 <div class="ck"><label><input type="checkbox" name="Similarity report" value="Yes" checked> Similarity (plagiarism)</label><label><input type="checkbox" name="AI writing report" value="Yes" checked> AI writing detection</label><label><input type="checkbox" name="Exclude references and quotes" value="Yes" checked> Exclude references and quotes</label></div></fieldset>
 <label class="drop" id="idrop" for="ifile"><input id="ifile" name="attachment" type="file" accept=".doc,.docx,.pdf,.rtf,.txt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><b id="ifn">Choose the manuscript file</b><span>Word or PDF, up to 10 MB. You can also drag it here.</span></label>
@@ -386,7 +385,7 @@ footer .credit span{color:#fff;font-weight:600}
 </div></section>
 
 <footer class="band"><div class="wrap">
-<div><b>Scientific Research Unit</b>College of Nursing, Qassim University<br>Unit email: <a href="mailto:Nurs.research@qu.edu.sa">Nurs.research@qu.edu.sa</a><br>Reply within 48 hours of receiving your inquiry</div>
+<div><b>Scientific Research Unit</b>College of Nursing, Qassim University<br>Unit email: <a href="mailto:Nurs.research@qu.edu.sa">Nurs.research@qu.edu.sa</a><br>Reply within 72 hours on business days (Sunday to Thursday)</div>
 <div><b>Unit Director</b>Dr. Abdelaziz Hendy<br><a href="mailto:a.hendy@qu.edu.sa">a.hendy@qu.edu.sa</a></div>
 <p class="credit">This website was designed and developed by <span>Dr. Abdelaziz Hendy</span>, Director of the Scientific Research Unit, College of Nursing, Qassim University, Saudi Arabia. © 2026 Scientific Research Unit, College of Nursing, Qassim University.</p>
 </div></footer>
@@ -402,7 +401,7 @@ const stations=[
 ['Data','Collection and tools','Collecting data','Use validated tools and keep the data clean from day one.',['Check tool validity, reliability and permission to use','Pilot the questionnaire','Build a codebook before entering data'],'Statistical consultation','faq-sample'],
 ['Analysis','Statistics','Statistical analysis','Pick the right tests and report them clearly.',['Check variable types and distribution first','Report effect sizes and confidence intervals, not only p-values','Book a statistical consultation for complex models'],'Statistical consultation','faq-test'],
 ['Writing','Manuscript','Writing the manuscript','Follow IMRaD and the reporting checklist for your design.',['Use the EQUATOR checklist for your design','Write the abstract last','Run a similarity and AI check before submitting'],'Scientific writing','faq-checklist'],
-['Journal','Selection and indexing','Choosing a journal','Find a journal that fits your scope and is properly indexed.',['Shortlist with Elsevier Journal Finder or JANE','Verify indexing with the journal checker below','Screen for predatory and hijacked journals'],'Journal selection','faq-scopus'],
+['Journal','Selection and indexing','Choosing a journal','Find a journal that fits your scope and is properly indexed.',['Shortlist with the publishers\' journal finders (see Resources)','Verify indexing with the journal checker below','Screen for predatory and hijacked journals'],'Journal selection','faq-scopus'],
 ['Submit','Guidelines and cover letter','Submitting','Meet every author guideline before you click submit.',['Format to the journal’s guide for authors','Prepare cover letter, title page and declarations','Suggest reviewers if the journal asks'],'Journal requirements and author guidelines','faq-cover'],
 ['Review','Peer review','Peer review and revisions','Respond to every reviewer comment, point by point.',['Thank, answer, and show where you changed the text','Disagree politely, with evidence','Ask the Unit to review your response letter'],'Peer review and revisions','faq-reviewers']
 ];
@@ -427,7 +426,7 @@ const dbs=[
 ['Hijacked journal check','Is this a fake copy of a real journal’s website?','<b>Look for:</b> the journal name in the Retraction Watch list.',q=>'https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/','Opens the checker. Your journal is copied: search the list.',true]
 ];
 const drawHits=()=>{const q=jn.value.trim();
-  hits.innerHTML=dbs.map((d,i)=>`<div class="hit"><h3>${d[0]}</h3><p>${d[1]}</p><div class="look">${d[2]}</div><a class="go" data-i="${i}" target="_blank" rel="noopener" href="${q?d[3](q):'#'}" aria-disabled="${!q}">Check in ${d[0].split(' ')[0]}</a><span class="how">${d[4]}</span></div>`).join('');
+  hits.innerHTML=dbs.map((d,i)=>`<div class="hit"><h3>${d[0]}</h3><p>${d[1]}</p><div class="look">${d[2]}</div><a class="go" data-i="${i}" target="_blank" rel="noopener" href="${q?d[3](q):'#'}" aria-disabled="${!q}">${({'Web of Science (MJL)':'Check in Web of Science','Hijacked journal check':'Search the hijacked list'})[d[0]]||'Check in '+d[0].split(' ')[0]}</a><span class="how">${d[4]}</span></div>`).join('');
   hits.querySelectorAll('a.go').forEach(a=>a.href=q?dbs[+a.dataset.i][3](q):'#');
 };
 jn.addEventListener('input',drawHits);
@@ -485,7 +484,7 @@ const faqs=[
 ['faq-find','Journals','How do I find a journal that fits my paper?',`
 <ol>
 <li>Paste your title and abstract into one or more matchers:
-<ul><li>${L('https://journalfinder.elsevier.com','Elsevier Journal Finder')}</li><li>${L('https://journalsuggester.springer.com','Springer Nature Journal Suggester')}</li><li>${L('https://journalfinder.wiley.com','Wiley Journal Finder')}</li><li>${L('https://jane.biosemantics.org','JANE')}: compares your abstract with PubMed articles, good for nursing and health</li></ul></li>
+<ul><li>${L('https://journalfinder.elsevier.com','Elsevier Journal Finder')}</li><li>${L('https://journalsuggester.springer.com','Springer Nature Journal Suggester')}</li><li>${L('https://journalfinder.wiley.com','Wiley Journal Finder')}</li><li>${L('https://authorservices.taylorandfrancis.com/publishing-your-research/choosing-a-journal/journal-suggester/','Taylor & Francis Journal Suggester')}</li><li>${L('https://www.sagepub.com/journals/information-for-authors/choosing-a-journal','Sage Journal Recommender')}</li><li>${L('https://www.mdpi.com/about/journalfinder','MDPI Journal Finder')}</li><li>${L('https://jane.biosemantics.org','JANE')}: compares your abstract with PubMed articles, good for nursing and health</li></ul>The full list is under Resources and tools.</li>
 <li>Look at your own reference list: journals you cite often are likely to accept your topic.</li>
 <li>Build a shortlist of 3–5 journals and compare: scope, indexing and quartile, article processing charge (APC), time to first decision, acceptance rate, word limit.</li>
 <li>Read 2–3 recent articles in each journal to confirm it publishes your type of study.</li>
@@ -724,8 +723,9 @@ const render=()=>{
     L.map(e=>`<tr class="${e.d===pdv?'sel':''}"><td><button class="lk" data-d="${esc(e.d)}">${esc(e.d)}</button><span class="dbar"><i style="width:${e.c.n/mx*100}%"></i></span></td><td class="n">${e.m}</td><td class="n">${e.c.n}</td><td class="n">${(e.c.n/e.m).toFixed(1)}</td><td class="n">${e.c.scopus.Q1}</td><td class="n">${e.c.wos.Q1}</td><td class="n">${e.top}</td><td class="n">${e.cr.toLocaleString()}</td></tr>`).join('')+'</tbody>';}
   const mrows=members.filter(inD).map(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});return {m,x}}).sort((a,b)=>b.x.n-a.x.n);
   const qcells=(x,k)=>QS.map(q=>`<td class="n">${x[k][q]}</td>`).join('');
-  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th><th rowspan="2" class="n">Not indexed</th><th rowspan="2" class="n">Not set</th><th rowspan="2" class="n">${$('py').value?'Cited in '+esc($('py').value):'Cited (all years)'}</th><th rowspan="2" class="n">Citations to listed papers</th><th rowspan="2">Updated</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
-    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td>${esc(r.m.dept||'')}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}<td class="n">${r.x.none}</td><td class="n">${r.x.unset}</td><td class="n">${$('py').value?((r.m.citesByYear||{})[$('py').value]||0):(r.m.citesTotal||0)}</td><td class="n">${r.x.ci}</td><td style="white-space:nowrap">${r.m.updatedAt?esc(String(r.m.updatedAt).slice(0,10)):'Waiting'}</td></tr>`).join(''):'<tr><td colspan="16">No members yet.</td></tr>')+'</tbody>';
+  const shortDept=d=>({'Department of Community, Psychiatric and Mental Health Nursing':'Community & Psychiatric','Department of Medical Surgical Nursing':'Medical Surgical','Department of Maternity and Pediatric Nursing':'Maternity & Pediatric','Department of Nursing Education':'Nursing Education'})[d]||String(d||'').replace(/^Department of /,'');
+  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th><th rowspan="2" class="n">Not indexed</th><th rowspan="2" class="n">Not set</th><th rowspan="2" class="n">${$('py').value?'Cited in '+esc($('py').value):'Cited (all years)'}</th><th rowspan="2" class="n">Citations to<br>listed papers</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
+    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td title="${esc(r.m.dept||'')}" style="white-space:nowrap">${esc(shortDept(r.m.dept))}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}<td class="n">${r.x.none}</td><td class="n">${r.x.unset}</td><td class="n">${$('py').value?((r.m.citesByYear||{})[$('py').value]||0):(r.m.citesTotal||0)}</td><td class="n">${r.x.ci}</td></tr>`).join(''):'<tr><td colspan="15">No members yet.</td></tr>')+'</tbody>';
   const sorted=rows.sort((a,b)=>(b.w[2]||0)-(a.w[2]||0)||(b.w[4]||0)-(a.w[4]||0)),shown=sorted.slice(0,400);
   const mname=$('pm').value?(members.find(m=>m.orcid===$('pm').value)||{}).name:'';
   $('pwh').textContent=(mname?mname+' · ':'')+'Publications ('+c.n+')';

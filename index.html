@@ -108,6 +108,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pru);outline-off
 .drop b{display:block;font-size:16px}.drop span{color:var(--mute);font-size:14px}
 .ck{display:flex;flex-wrap:wrap;gap:8px 18px}.ck label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:36px}.ck input{width:18px;height:18px;min-height:0}
 .okbox{border:1.5px solid #2e7d32;border-radius:10px;padding:14px 16px;background:var(--bg);margin-bottom:14px}
+.okbox[hidden]{display:none!important}
 .done{display:none;border:1.5px solid var(--pru);border-radius:10px;padding:16px;background:var(--bg)}
 .done.on{display:block}
 .done pre{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:var(--panel);padding:12px;border-radius:6px;margin:10px 0;max-height:240px;overflow:auto}
@@ -644,7 +645,7 @@ let text='',subj='';
   ['dragenter','dragover'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.add('on')}));
   ['dragleave','drop'].forEach(k=>dr.addEventListener(k,e=>{e.preventDefault();dr.classList.remove('on')}));
   dr.addEventListener('drop',e=>{if(e.dataTransfer.files.length){fi.files=e.dataTransfer.files;show()}});
-  if(/[?&]sent=1/.test(location.search)){$('ithok').hidden=false;setTimeout(()=>document.getElementById('ithenticate').scrollIntoView(),300)}
+  if(/[?&]sent=1/.test(location.search)){$('ithok').hidden=false;setTimeout(()=>document.getElementById('ithenticate').scrollIntoView(),300);try{history.replaceState(null,'',location.pathname+location.hash)}catch{}} // shown once, right after sending
   f.addEventListener('submit',e=>{er.textContent='';const x=fi.files[0],
     bad=!$('inm').value.trim()?'Enter your name.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('iem').value.trim())?'Enter a valid email address.':!$('iti').value.trim()?'Enter the manuscript title.':!x?'Choose the manuscript file.':x.size>10*1048576?'The file is larger than 10 MB. Send it by email to Nurs.research@qu.edu.sa instead.':!f.querySelector('[name="Similarity report"]').checked&&!f.querySelector('[name="AI writing report"]').checked?'Choose at least one report.':!$('icf').checked?'Tick the confirmation box.':'';
     if(bad){e.preventDefault();er.textContent=bad;return}

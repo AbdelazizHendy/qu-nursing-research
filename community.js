@@ -26,7 +26,7 @@
     if (GUIDE.test(t)) why.push('guide');
     if (!why.length) return null;
     const th = T.filter(x => x[4] && x[4].test(t)).map(x => x[0]);
-    if (partners.some(p => p[0] === 'government' || p[0] === 'company' || p[0] === 'nonprofit') && !th.includes('part')) th.push('part');
+    if (partners.length && !th.includes('part')) th.push('part');
     if (!th.length) th.push('care');
     return { why, th, partners };
   };
@@ -39,23 +39,27 @@
   sec.innerHTML = `
 <style>
 #community .cmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0 14px}
-#community .cmt button{all:unset;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
+#community .cmt button{all:unset;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
 #community .cmt button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c) inset}
+#community .cmt button.zero{opacity:.55}
+@media(max-width:600px){#community .cmt{grid-template-columns:repeat(2,minmax(0,1fr))}#community .cmt b{font-size:22px}#community .cmt span{font-size:13px}#community .cmt span[lang]{font-size:12.5px}}
 #community .cmt b{display:block;font-size:26px}#community .cmt span{display:block;font-size:14px;color:var(--mute)}#community .cmt span[lang]{font-size:13.5px}
 #community .cbig{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:6px 0 4px}#community .cbig b{font-size:40px;line-height:1}
 #community .chip{display:inline-block;font-size:12px;line-height:1.4;padding:1px 7px;border-radius:9px;color:#fff;margin:1px 3px 1px 0;white-space:nowrap}
 #community .why{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:9px;padding:0 6px;margin:1px 3px 1px 0;white-space:nowrap}
 </style>
-<h3 style="margin:26px 0 6px">Community partnership and social responsibility <span lang="ar" dir="rtl" style="font-weight:400">· الشراكة المجتمعية والمسؤولية المجتمعية</span></h3>
-<p class="note">Research that addresses community issues or offers solutions and recommendations that serve society. A paper is counted when at least one applies: a co-author works at a hospital, government body, company or non-profit (from OpenAlex affiliations); the study is set in a hospital, school, workplace or community, or samples people from the community; or it produces guidelines, a programme, an intervention or a tool. Each paper is then grouped under the themes its title matches, so a paper can count under more than one theme.</p>
+<h3 style="margin:26px 0 6px">Community partnership and social responsibility <bdi lang="ar" dir="rtl" style="font-weight:400;display:block;text-align:left;font-size:.92em;margin-top:2px">الشراكة المجتمعية والمسؤولية المجتمعية</bdi></h3>
+<p class="note">Research that serves the community. A paper counts if it has a co-author from a hospital, government body, company or non-profit; is set in or samples the community; or produces a guideline, programme, intervention or tool. A paper can fall under more than one theme.</p>
 <div class="pctl"><label for="cy">Year<select id="cy"><option value="">All years</option></select></label><label for="cd">Department<select id="cd"><option value="">All departments</option></select></label></div>
 <div class="cbig"><b id="cn">0</b><span id="cnl">community-engaged papers</span></div>
 <p class="note" id="cwhy"></p>
 <div class="cmt" id="cth"></div>
 <div class="scroll"><table class="pt" id="cyt"></table></div>
 <h3 style="margin:18px 0 6px" id="clh">Papers</h3>
+<details class="lst" id="cld"><summary><span class="so">Show the list</span><span class="sc">Hide the list</span></summary>
 <div class="tw2"><table class="pt" id="cl"></table></div>
-<p class="note" id="cln"></p>`;
+<p class="note" id="cln"></p>
+</details>`;
   anchor.parentNode.insertBefore(sec, anchor);
   const $ = id => document.getElementById(id);
   let M = [], W = {}, sel = '';
@@ -85,7 +89,7 @@
     $('cnl').textContent = `community-engaged papers${y ? ' in ' + y : ' (all years)'}`;
     const wp = R.filter(r => r.c.why.includes('partner')).length, wc = R.filter(r => r.c.why.includes('community')).length, wg = R.filter(r => r.c.why.includes('guide')).length;
     $('cwhy').textContent = `${wp} with a co-author from a hospital, government body, company or non-profit · ${wc} set in or sampling the community · ${wg} producing guidelines, programmes, interventions or tools.`;
-    $('cth').innerHTML = T.map(x => `<button type="button" style="--c:${x[3]}" data-k="${x[0]}" aria-pressed="${sel === x[0]}"><b>${cnt(x[0])}</b><span>${esc(x[1])}</span><span lang="ar" dir="rtl">${esc(x[2])}</span></button>`).join('');
+    $('cth').innerHTML = T.map(x => `<button type="button"${cnt(x[0]) ? '' : ' class="zero"'} style="--c:${x[3]}" data-k="${x[0]}" aria-pressed="${sel === x[0]}"><b>${cnt(x[0])}</b><span>${esc(x[1])}</span><span lang="ar" dir="rtl">${esc(x[2])}</span></button>`).join('');
     const ys = years.slice(0, 8);
     const inY = (v, k) => all.filter(r => r.w[2] === v && (!k || r.c.th.includes(k))).length;
     $('cyt').innerHTML = '<thead><tr><th>Theme</th>' + ys.map(v => `<th class="n">${esc(v)}</th>`).join('') + '</tr></thead><tbody>' +
@@ -105,7 +109,7 @@
     $('cln').textContent = (L.length > 300 ? `Showing the 300 most recent of ${L.length}. ` : '') + 'Themes are matched from paper titles; partner organisations come from the co-authors’ affiliations in OpenAlex. Click a theme to list its papers.';
   };
 
-  $('cth').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; sel = sel === b.dataset.k ? '' : b.dataset.k; render(); });
+  $('cth').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; sel = sel === b.dataset.k ? '' : b.dataset.k; if (sel) $('cld').open = true; render(); });
   $('cy').addEventListener('change', render);
   $('cd').addEventListener('change', render);
   Promise.all([fetch('data/members.json', { cache: 'no-cache' }).then(r => r.json()), fetch('data/works.json', { cache: 'no-cache' }).then(r => r.json())])

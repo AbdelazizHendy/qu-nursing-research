@@ -44,7 +44,7 @@ nav a:hover{color:var(--car)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .route{margin-top:clamp(28px,4vw,44px);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 .route::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5aa2e6,#ff6b74)}
-.st{position:relative;background:none;border:0;color:#fff;text-align:center;cursor:pointer;padding:0 4px 4px;font:inherit}
+.st{position:relative;align-self:start;background:none;border:0;color:#fff;text-align:center;cursor:pointer;padding:0 4px 4px;font:inherit}
 .st i{display:block;width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#fff;border:6px solid var(--pruBg);box-shadow:0 0 0 3px #5aa2e6;font:700 15px/36px Literata,serif;color:#0b4f8a;transition:transform .2s}
 .st[aria-selected=true] i{background:#ff6b74;color:#fff;box-shadow:0 0 0 3px #ff6b74}
 .st b{display:block;font-size:14px;line-height:1.25}
@@ -75,6 +75,14 @@ nav a:hover{color:var(--car)}
 .prio button{all:unset;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
 .prio button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c) inset}
 .prio b{display:block;font-size:26px}.prio span{font-size:14px;color:var(--mute)}
+.prio button.zero,.tile.zero{opacity:.55}
+details.lst{border-top:0;padding:0}
+details.lst>summary{cursor:pointer;display:inline-block;list-style:none;border:1px solid var(--pru);color:var(--pru);border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px;margin:2px 0 8px}
+details.lst>summary::-webkit-details-marker{display:none}
+details.lst>summary::after{display:none!important;content:none!important}
+details.lst[open]>summary{background:var(--pru);color:#fff}
+details.lst .sc,details.lst[open] .so{display:none}details.lst[open] .sc{display:inline}
+@media(max-width:600px){.prio{grid-template-columns:repeat(2,minmax(0,1fr))}.prio b{font-size:22px}.prio span{font-size:13px}}
 .pp{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;color:#fff;white-space:nowrap}
 .jres{display:grid;gap:10px;margin-top:12px}
 .jc{border:1px solid var(--line);border-left:4px solid var(--pru);border-radius:10px;padding:12px 14px;background:var(--bg)}
@@ -122,13 +130,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pru);outline-off
 .tools input{max-width:380px;flex:1 1 240px}
 .chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--pru);border-color:var(--pru);color:#fff}
-.faq{display:grid;gap:0;max-width:900px}
+.faq{display:grid;gap:0;max-width:none}
 details{border-top:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;list-style:none;display:flex;gap:12px;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--car);font:600 22px/1 Literata,serif;flex:none}
 details[open] summary::after{content:"–"}
-.ans{padding:0 0 18px;font-size:15.5px}
+.ans{padding:0 0 18px;font-size:15.5px;max-width:860px}
 .ans p{margin:0 0 10px}
 .ans ol,.ans ul{margin:0 0 12px;padding-left:22px}
 .ans li{margin:5px 0}
@@ -158,6 +166,7 @@ details[open] summary::after{content:"–"}
 .pctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:14px 0 18px}
 .pctl label{min-width:180px}
 .chkl{display:flex !important;align-items:center;gap:8px;min-height:44px}
+label.chkl[for=prt]{white-space:nowrap;flex:none}
 .chkl input{width:20px;min-height:20px;height:20px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:12px}
 .tile{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -315,7 +324,7 @@ footer .credit span{color:#fff;font-weight:600}
 <label class="chkl" for="icf" style="font-weight:400"><input id="icf" type="checkbox" required> I am an author of this manuscript and agree to it being checked in iThenticate.</label>
 <p class="note" id="ierr" role="alert" style="color:var(--car)"></p>
 <div class="btns"><button class="cta" type="submit" id="isend">Send for checking</button></div>
-<p class="note">The file goes by email to <b>Nurs.research@qu.edu.sa</b> through the FormSubmit email service, which forwards it and does not keep a copy. The Unit runs the check without saving your file to the iThenticate repository, so your later journal submission is not flagged against itself.</p>
+<p class="note">The file is emailed to <b>Nurs.research@qu.edu.sa</b> and is not saved to the iThenticate repository, so your journal submission will not be flagged against it.</p>
 </form>
 </div>
 </div></section>
@@ -369,9 +378,11 @@ footer .credit span{color:#fff;font-weight:600}
 <h3 style="margin:26px 0 10px">By member</h3>
 <div class="scroll"><table class="pt" id="pmt"></table></div>
 <h3 style="margin:26px 0 10px" id="pwh">Publications</h3>
-<p class="note" id="pscope2" style="margin:0 0 10px"></p>
+<details class="lst" id="pwd"><summary><span class="so">Show the list</span><span class="sc">Hide the list</span></summary>
+<p class="note" id="pscope2" style="margin:8px 0 10px"></p>
 <div class="tw2"><table class="pt" id="pw"></table></div>
 <p class="note" id="pwn"></p>
+</details>
 <h3 style="margin:30px 0 6px">Journal registry</h3>
 <p class="note">Every journal faculty have published in, with its Scopus and Web of Science standing. A new paper in a listed journal takes these values automatically. Sources: Scopus CiteScore 2025 and Journal Citation Reports 2025, best category.</p>
 <div class="tools" style="margin:10px 0 12px"><input id="prq" type="search" placeholder="Search journal or ISSN" aria-label="Search journal registry"><label class="chkl" for="prt"><input type="checkbox" id="prt"> Top 10% only</label></div>
@@ -710,11 +721,11 @@ const render=()=>{
   const pm=$('pm'),mv=pm.value;pm.innerHTML='<option value="">All members</option>'+members.filter(inD).map(m=>`<option value="${esc(m.orcid)}"${m.orcid===mv?' selected':''}>${esc(m.name)}</option>`).join('');
   const rows=rowsAll(),c=blank();rows.forEach(r=>add(c,r.w));
   const inS=c.n-c.scopus.NI-c.scopus[''],inW=c.n-c.wos.NI-c.wos[''];const TR={'Top 1%':1,'Top 5%':5,'Top 10%':10},best=w=>Math.min(TR[jf(w,'wosTop')]||99,TR[jf(w,'scopusTop')]||99),inTop=p=>rows.filter(r=>best(r.w)<=p).length;
-  $('ptiles').innerHTML=[['Publications',c.n,''],['Indexed in Scopus',inS,'q2'],['Indexed in Web of Science',inW,'q2'],['In Top 10% journals (WoS or Scopus)',inTop(10),'q1'],['In Top 5% journals',inTop(5),'q1'],['In Top 1% journals',inTop(1),'q1'],['Not indexed in either',c.none,''],['Quartile not set yet',c.unset,''],[$('py').value?`Citations received in ${$('py').value}`:'Citations received (all years)',citesRecv(),'']].map(x=>`<div class="tile ${x[2]}"><b>${x[1].toLocaleString()}</b><span>${x[0]}</span></div>`).join('');
+  $('ptiles').innerHTML=[['Publications',c.n,''],['Indexed in Scopus',inS,'q2'],['Indexed in Web of Science',inW,'q2'],['In Top 10% journals (WoS or Scopus)',inTop(10),'q1'],['In Top 5% journals',inTop(5),'q1'],['In Top 1% journals',inTop(1),'q1'],['Not indexed in either',c.none,''],...(c.unset?[['Quartile not set yet',c.unset,'']]:[]),[$('py').value?`Citations received in ${$('py').value}`:'Citations received (all years)',citesRecv(),'']].map(x=>`<div class="tile ${x[2]}"><b>${x[1].toLocaleString()}</b><span>${x[0]}</span></div>`).join('');
   $('pq').innerHTML=IDX.map(([k,l])=>{const t=c.n||1;return `<div class="qrow"><b>${l}</b><div class="qbar">${[...QS,'NI',''].filter(q=>c[k][q]).map(q=>`<i style="width:${c[k][q]/t*100}%;background:${QC[q]}"></i>`).join('')}</div><div class="qleg">${QS.map(q=>`<span><i style="background:${QC[q]}"></i>${q} <b>${c[k][q]}</b></span>`).join('')}<span><i style="background:${QC.NI}"></i>Not indexed <b>${c[k].NI}</b></span><span><i style="background:${QC['']}"></i>Not set <b>${c[k]['']}</b></span></div></div>`}).join('');
   {const pr=$('pp').value,base=(()=>{const m=$('pm').value,y=$('py').value,only=$('pt').checked,seen=new Map();for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(only&&!MAIN.has(w[5]))continue;if(!seen.has(w[0]))seen.set(w[0],w)}}return [...seen.values()]})();
    const y=$('py').value,cnt=Object.fromEntries(PRI.map(p=>[p[0],0]));base.filter(w=>!y||String(w[2])===y).forEach(w=>cnt[prioOf(w)]++);const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1;
-   $('ppr').innerHTML=PRI.map(p=>`<button type="button" style="--c:${p[2]}" data-p="${esc(p[0])}" aria-pressed="${pr===p[0]}"><b>${cnt[p[0]]}</b><span>${esc(p[0])} · ${Math.round(cnt[p[0]]/tot*100)}%</span></button>`).join('');
+   $('ppr').innerHTML=PRI.map(p=>`<button type="button"${cnt[p[0]]?'':' class="zero"'} style="--c:${p[2]}" data-p="${esc(p[0])}" aria-pressed="${pr===p[0]}"><b>${cnt[p[0]]}</b><span>${esc(p[0])} · ${Math.round(cnt[p[0]]/tot*100)}%</span></button>`).join('');
    const ys=[...new Set(base.map(w=>w[2]).filter(Boolean))].sort((a,b)=>b-a).slice(0,8);
    $('ppy').innerHTML='<thead><tr><th>Priority</th>'+ys.map(v=>`<th class="n">${esc(v)}</th>`).join('')+'</tr></thead><tbody>'+PRI.map(p=>`<tr><td><span class="pp" style="background:${p[2]}">${esc(p[1])}</span> ${esc(p[0])}</td>`+ys.map(v=>`<td class="n">${base.filter(w=>w[2]===v&&prioOf(w)===p[0]).length}</td>`).join('')+'</tr>').join('')+'</tbody>';}
   {const y=$('py').value,TR={'Top 1%':1,'Top 5%':5,'Top 10%':10};const D=new Map();
@@ -734,7 +745,7 @@ const render=()=>{
   {const y=$('py').value,d=$('pd').value,pr=$('pp').value,only=$('pt').checked,nm=members.filter(inD).length;
    const who=mname?mname:(d?`the ${nm} members of the ${d}`:`all ${nm} faculty members`);
    const what=only?'journal articles and reviews':'all types of output (journal articles, reviews, conference papers, book chapters, letters, preprints and others)';
-   const s=`What “publications” means here: ${c.n.toLocaleString()} ${what} by ${who}, ${y?'published in '+y:'from all years'}${pr?', under '+pr:''}. A paper written by several members is counted once. The list includes everything on each member's ORCID and OpenAlex record, including papers published before joining Qassim University. Change the filters above to change what is counted.`;
+   const s=`What “publications” means here: ${c.n.toLocaleString()} ${what} by ${who}, ${y?'published in '+y:'from all years'}${pr?', under '+pr:''}. Co-authored papers count once. Includes papers from before joining Qassim University.`;
    $('pscope').textContent=s;$('pscope2').textContent=`These are the ${c.n.toLocaleString()} papers counted in the totals above, newest first. Click a title to open the paper.`;}
   $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th class="n">Cited</th><th>Faculty authors</th></tr></thead><tbody>'+
     shown.map(r=>{const w=r.w,doi=String(w[3]||''),href=/^10\.\S+$/.test(doi)?'https://doi.org/'+encodeURI(doi):'';
@@ -759,9 +770,9 @@ const journalName=i=>{for(const m of members)for(const w of (m.works||[]))if(w[7
 
 
 $('py').addEventListener('change',render);$('pd').addEventListener('change',()=>{$('pm').value='';render()});
-$('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pm').addEventListener('change',render);$('pp').addEventListener('change',render);
+$('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pm').addEventListener('change',()=>{if($('pm').value)$('pwd').open=true;render()});$('pp').addEventListener('change',render);
 $('ppr').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;$('pp').value=$('pp').value===b.dataset.p?'':b.dataset.p;render()});
-$('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('pm').value=$('pm').value===b.dataset.o?'':b.dataset.o;render();$('pwh').scrollIntoView({block:'start'})});
+$('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('pm').value=$('pm').value===b.dataset.o?'':b.dataset.o;if($('pm').value)$('pwd').open=true;render();$('pwh').scrollIntoView({block:'start'})});
 
 
 

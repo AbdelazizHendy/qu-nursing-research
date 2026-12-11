@@ -831,11 +831,11 @@ const liveRefresh=async()=>{const b=$('plr'),n=$('plrn');b.disabled=true;const o
         for(const g of j.group||[])for(const x of ((g['external-ids']||{})['external-id']||[]))if(String(x['external-id-type']).toLowerCase()==='doi'&&x['external-id-value'])s.add(String(x['external-id-value']).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').toLowerCase());
         return [...s].filter(d=>/^10\.\S+$/.test(d))}catch{return []}};
     for(const m of META){try{const all=[],ids=new Set(),x=out.authors[m.orcid]||(out.authors[m.orcid]={citesTotal:0,citesByYear:{},works:[]});
-        if(m.orcidOnly){x.citesTotal=0;x.citesByYear={}}else{
-          await pull(`author.orcid:${m.orcid}`,ids,all);
-          for(const id of (Array.isArray(m.openalex)?m.openalex:[]).filter(v=>/^A\d+$/.test(v))){await pull(`author.id:${id}`,ids,all);
-            try{const a=await oa(`${API}authors/${id}?select=cited_by_count,counts_by_year&mailto=${MAIL}`);x.citesTotal+=a.cited_by_count||0;for(const c of a.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}catch{}}}
-        const have=new Set(all.map(w=>w[3]).filter(Boolean)),extra=(await orcidDois(m.orcid)).filter(d=>!have.has(d));
+        if(m.orcidOnly){x.citesTotal=0;x.citesByYear={}}else await pull(`author.orcid:${m.orcid}`,ids,all);
+        for(const id of (Array.isArray(m.openalex)?m.openalex:[]).filter(v=>/^A\d+$/.test(v))){await pull(`author.id:${id}`,ids,all);
+          try{const a=await oa(`${API}authors/${id}?select=cited_by_count,counts_by_year&mailto=${MAIL}`);x.citesTotal+=a.cited_by_count||0;for(const c of a.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}catch{}}
+        const man=(Array.isArray(m.dois)?m.dois:[]).map(d=>String(d).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').toLowerCase()).filter(d=>/^10\.\S+$/.test(d));
+        const have=new Set(all.map(w=>w[3]).filter(Boolean)),extra=[...new Set([...(await orcidDois(m.orcid)),...man])].filter(d=>!have.has(d));
         for(let i=0;i<extra.length;i+=40){const d=await oa(`${API}works?filter=doi:${extra.slice(i,i+40).map(encodeURIComponent).join('|')}&per-page=50&select=${SEL}&mailto=${MAIL}`);
           for(const w of d.results||[]){const r=rowOf(w);if(ids.has(r[0]))continue;ids.add(r[0]);all.push(r);
             if(m.orcidOnly){x.citesTotal+=w.cited_by_count||0;for(const c of w.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}}}

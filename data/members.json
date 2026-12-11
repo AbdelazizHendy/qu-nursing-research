@@ -164,7 +164,18 @@
   "dept": "Department of Community, Psychiatric and Mental Health Nursing",
   "title": "Assistant Professor",
   "specialty": "Psychiatric and Mental Health Nursing",
-  "orcidOnly": true
+  "orcidOnly": true,
+  "openalex": [
+   "A5049821435",
+   "A5159238464"
+  ],
+  "dois": [
+   "10.3389/fpubh.2026.1754026",
+   "10.2147/rmhp.s540199",
+   "10.21608/znj.2024.350985",
+   "10.69606/jps.v4i03.564",
+   "10.1155/nuf/1656510"
+  ]
  },
  {
   "orcid": "0009-0002-3141-6757",

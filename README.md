@@ -19,6 +19,13 @@ Open `data/members.json` on GitHub, press the pencil (Edit), add a line like thi
 
 Their papers appear after the next daily refresh, or straight away if you run it from **Actions → Daily refresh from OpenAlex → Run workflow**.
 
+## Members whose OpenAlex profile is mixed with other people
+In `data/members.json`, set `"orcidOnly": true` so the ORCID search is skipped, list the member's own clean OpenAlex profiles in `"openalex"`, and list any other papers of theirs by DOI in `"dois"`:
+
+```json
+"orcidOnly": true, "openalex": ["A5049821435"], "dois": ["10.1155/nuf/1656510"]
+```
+
 ## Classify a journal
 In `data/journals.json`, each journal is keyed by its ISSN-L:
 

@@ -822,11 +822,25 @@ const liveRefresh=async()=>{const b=$('plr'),n=$('plrn');b.disabled=true;const o
   try{
     for(let i=0;i<META.length;i+=40){const part=META.slice(i,i+40);const d=await oa(`${API}authors?filter=orcid:${part.map(m=>m.orcid).join('|')}&per-page=200&select=orcid,cited_by_count,counts_by_year&mailto=${MAIL}`);
       for(const a of d.results||[]){const o=sid(a.orcid).toUpperCase(),x=out.authors[o]||(out.authors[o]={citesTotal:0,citesByYear:{},works:[]});x.citesTotal+=a.cited_by_count||0;for(const c of a.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}}
-    for(const m of META){try{const all=[];let cur='*';
-        while(cur){const d=await oa(`${API}works?filter=author.orcid:${m.orcid}&per-page=200&cursor=${encodeURIComponent(cur)}&select=id,display_name,publication_year,doi,cited_by_count,type,primary_location&mailto=${MAIL}`);
-          for(const w of d.results||[]){const s=(w.primary_location||{}).source||{};all.push([sid(w.id),w.display_name||'',w.publication_year||null,String(w.doi||'').replace(/^https?:\/\/doi\.org\//i,'').toLowerCase(),w.cited_by_count||0,w.type||'',s.display_name||'',s.issn_l||''])}
-          cur=(d.meta||{}).next_cursor;if(!(d.results||[]).length)cur=null}
-        (out.authors[m.orcid]||(out.authors[m.orcid]={citesTotal:0,citesByYear:{},works:[]})).works=all.sort((a,b)=>b[4]-a[4])}
+    const SEL='id,display_name,publication_year,doi,cited_by_count,type,primary_location,counts_by_year';
+    const rowOf=w=>{const s=(w.primary_location||{}).source||{};return [sid(w.id),w.display_name||'',w.publication_year||null,String(w.doi||'').replace(/^https?:\/\/doi\.org\//i,'').toLowerCase(),w.cited_by_count||0,w.type||'',s.display_name||'',s.issn_l||'']};
+    const pull=async(filter,ids,all)=>{let cur='*';while(cur){const d=await oa(`${API}works?filter=${filter}&per-page=200&cursor=${encodeURIComponent(cur)}&select=${SEL}&mailto=${MAIL}`);
+        for(const w of d.results||[]){const r=rowOf(w);if(!ids.has(r[0])){ids.add(r[0]);all.push(r)}}
+        cur=(d.meta||{}).next_cursor;if(!(d.results||[]).length)cur=null}};
+    const orcidDois=async o=>{try{const r=await fetch(`https://pub.orcid.org/v3.0/${o}/works`,{headers:{Accept:'application/json'}});if(!r.ok)return [];const j=await r.json(),s=new Set();
+        for(const g of j.group||[])for(const x of ((g['external-ids']||{})['external-id']||[]))if(String(x['external-id-type']).toLowerCase()==='doi'&&x['external-id-value'])s.add(String(x['external-id-value']).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').toLowerCase());
+        return [...s].filter(d=>/^10\.\S+$/.test(d))}catch{return []}};
+    for(const m of META){try{const all=[],ids=new Set(),x=out.authors[m.orcid]||(out.authors[m.orcid]={citesTotal:0,citesByYear:{},works:[]});
+        if(m.orcidOnly){x.citesTotal=0;x.citesByYear={}}else{
+          await pull(`author.orcid:${m.orcid}`,ids,all);
+          for(const id of (Array.isArray(m.openalex)?m.openalex:[]).filter(v=>/^A\d+$/.test(v))){await pull(`author.id:${id}`,ids,all);
+            try{const a=await oa(`${API}authors/${id}?select=cited_by_count,counts_by_year&mailto=${MAIL}`);x.citesTotal+=a.cited_by_count||0;for(const c of a.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}catch{}}}
+        const have=new Set(all.map(w=>w[3]).filter(Boolean)),extra=(await orcidDois(m.orcid)).filter(d=>!have.has(d));
+        for(let i=0;i<extra.length;i+=40){const d=await oa(`${API}works?filter=doi:${extra.slice(i,i+40).map(encodeURIComponent).join('|')}&per-page=50&select=${SEL}&mailto=${MAIL}`);
+          for(const w of d.results||[]){const r=rowOf(w);if(ids.has(r[0]))continue;ids.add(r[0]);all.push(r);
+            if(m.orcidOnly){x.citesTotal+=w.cited_by_count||0;for(const c of w.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}}}
+        const old=(WORKS.authors||{})[m.orcid];
+        if(!all.length&&old&&old.works&&old.works.length)out.authors[m.orcid]=old;else x.works=all.sort((a,b)=>b[4]-a[4])}
       catch(e){bad++;const old=(WORKS.authors||{})[m.orcid];if(old)out.authors[m.orcid]=old}
       n.textContent=`Updating… ${++done} of ${META.length}`}
     for(const a of Object.values(out.authors))for(const w of a.works){const i=w[7];if(!i||journals[i]||!MAIN.has(w[5]))continue;const e=refJ(i);if(!e)continue;

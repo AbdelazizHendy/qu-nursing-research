@@ -41,6 +41,9 @@ async function get(url) {
 }
 
 const members = (await readJSON('data/members.json', [])).filter(m => /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(m.orcid || ''));
+// Papers the Unit removed from a member's list (written by the site's admin mode): { "<orcid>": ["<doi or OpenAlex W id>", ...] }.
+const EXCL = await readJSON('data/excluded.json', {});
+const isEx = (o, w) => (Array.isArray(EXCL[o]) ? EXCL[o] : []).some(x => { x = String(x).trim().toLowerCase(); return x === String(w[0]).toLowerCase() || (!!w[3] && x === w[3]); });
 const encFile = await readJSON('data/site.enc', null);
 let SITE = null;
 if (encFile) { try { SITE = decrypt(encFile); } catch { console.log('data/site.enc could not be opened with SITE_PASSWORD (password changed?). Rebuilding from plain files if present.'); } }
@@ -140,6 +143,7 @@ for (const m of members) {
       } catch (e) { console.log(`${m.name}: ORCID DOI lookup failed (${e.message})`); }
       await sleep(150);
     }
+    for (let i = all.length - 1; i >= 0; i--) if (isEx(m.orcid, all[i])) all.splice(i, 1);
     const prev = (old.authors || {})[m.orcid];
     if (!all.length && prev && prev.works && prev.works.length) { out.authors[m.orcid] = prev; continue; } // keep data if OpenAlex returned nothing
     (out.authors[m.orcid] ||= blank()).works = all.sort((a, b) => b[4] - a[4]);

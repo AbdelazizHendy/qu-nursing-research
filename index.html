@@ -824,9 +824,9 @@ const liveRefresh=async()=>{const b=$('plr'),n=$('plrn');b.disabled=true;const o
       for(const a of d.results||[]){const o=sid(a.orcid).toUpperCase(),x=out.authors[o]||(out.authors[o]={citesTotal:0,citesByYear:{},works:[]});x.citesTotal+=a.cited_by_count||0;for(const c of a.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}}
     const SEL='id,display_name,publication_year,doi,cited_by_count,type,primary_location,counts_by_year';
     const rowOf=w=>{const s=(w.primary_location||{}).source||{};return [sid(w.id),w.display_name||'',w.publication_year||null,String(w.doi||'').replace(/^https?:\/\/doi\.org\//i,'').toLowerCase(),w.cited_by_count||0,w.type||'',s.display_name||'',s.issn_l||'']};
-    const pull=async(filter,ids,all)=>{let cur='*';while(cur){const d=await oa(`${API}works?filter=${filter}&per-page=200&cursor=${encodeURIComponent(cur)}&select=${SEL}&mailto=${MAIL}`);
+    const pull=async(filter,ids,all)=>{for(let page=1;page<=50;page++){const d=await oa(`${API}works?filter=${filter}&per-page=200&page=${page}&select=${SEL}&mailto=${MAIL}`);
         for(const w of d.results||[]){const r=rowOf(w);if(!ids.has(r[0])){ids.add(r[0]);all.push(r)}}
-        cur=(d.meta||{}).next_cursor;if(!(d.results||[]).length)cur=null}};
+        if((d.results||[]).length<200)break}};
     const orcidDois=async o=>{try{const r=await fetch(`https://pub.orcid.org/v3.0/${o}/works`,{headers:{Accept:'application/json'}});if(!r.ok)return [];const j=await r.json(),s=new Set();
         for(const g of j.group||[])for(const x of ((g['external-ids']||{})['external-id']||[]))if(String(x['external-id-type']).toLowerCase()==='doi'&&x['external-id-value'])s.add(String(x['external-id-value']).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').toLowerCase());
         return [...s].filter(d=>/^10\.\S+$/.test(d))}catch{return []}};

@@ -71,9 +71,11 @@ for (let i = 0; i < members.length; i += 40) {
 
 // "orcidOnly": true uses only the DOIs listed on the member's ORCID record (for OpenAlex profiles mixed with other people).
 // Members whose papers sit on an OpenAlex profile not linked to their ORCID: list its ids in "openalex".
+// "dois": DOIs the Unit lists by hand for a member (papers sitting on an OpenAlex profile mixed with other people).
+const manualDois = m => (Array.isArray(m.dois) ? m.dois : []).map(d => String(d).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').toLowerCase()).filter(d => /^10\.\S+$/.test(d));
 const oaIds = m => (Array.isArray(m.openalex) ? m.openalex : []).map(x => String(x).trim()).filter(x => /^A\d+$/.test(x));
 for (const m of members) for (const id of oaIds(m)) {
-  if (seenAuthor.has(id)) continue;
+  if (seenAuthor.has(id) && !m.orcidOnly) continue;
   try {
     const a = await get(`${API}authors/${id}?select=id,cited_by_count,counts_by_year`);
     const x = out.authors[m.orcid] ||= blank();
@@ -114,7 +116,7 @@ for (const m of members) {
       if ((d.results || []).length < 200) break;
     }
     const ids = new Set(all.map(w => w[0]));
-    for (const id of (m.orcidOnly ? [] : oaIds(m))) {
+    for (const id of oaIds(m)) {
       for (let page = 1; page <= 50; page++) {
         const d = await get(`${API}works?filter=author.id:${id}&per-page=200&page=${page}&select=${SEL}`);
         for (const w of d.results || []) { const r = row(w); if (!ids.has(r[0])) { ids.add(r[0]); all.push(r); } }
@@ -123,7 +125,7 @@ for (const m of members) {
       }
     }
     const have = new Set(all.map(w => w[3]).filter(Boolean));
-    const extra = (await orcidDois(m.orcid)).filter(d => !have.has(d));
+    const extra = [...new Set([...(await orcidDois(m.orcid)), ...manualDois(m)])].filter(d => !have.has(d));
     for (let i = 0; i < extra.length; i += 40) {
       const part = extra.slice(i, i + 40).map(d => encodeURIComponent(d)).join('|');
       try {

@@ -1,6 +1,6 @@
 [
  {
-  "orcid": "0000-0001-6284-6202",
+  "orcid": "0000-0003-3679-8029",
   "name": "Samah Alawady Bassam",
   "dept": "Department of Maternity and Pediatric Nursing",
   "title": "Professor",
@@ -18,7 +18,10 @@
   "name": "Noof Eid Saud Al Shammari",
   "dept": "Department of Medical Surgical Nursing",
   "title": "Lecturer",
-  "specialty": "Medical Surgical Nursing"
+  "specialty": "Medical Surgical Nursing",
+  "openalex": [
+   "A5003260191"
+  ]
  },
  {
   "orcid": "0000-0001-8651-7323",
@@ -67,7 +70,10 @@
   "name": "Muneera Aiad Alharbi",
   "dept": "Department of Medical Surgical Nursing",
   "title": "Assistant Professor",
-  "specialty": "Critical Care Nursing"
+  "specialty": "Critical Care Nursing",
+  "openalex": [
+   "A5138384514"
+  ]
  },
  {
   "orcid": "0000-0002-6050-2841",
@@ -123,7 +129,10 @@
   "name": "Ashwaq Hamad Alshmimry",
   "dept": "Department of Medical Surgical Nursing",
   "title": "Demonstrator",
-  "specialty": "Medical-Surgical Nursing"
+  "specialty": "Medical-Surgical Nursing",
+  "openalex": [
+   "A5140980370"
+  ]
  },
  {
   "orcid": "0000-0003-2960-3465",
@@ -144,14 +153,18 @@
   "name": "Meead Abdulaziz Alsohibani",
   "dept": "Department of Medical Surgical Nursing",
   "title": "Lecturer",
-  "specialty": "Adult Nursing"
+  "specialty": "Adult Nursing",
+  "openalex": [
+   "A5115622407"
+  ]
  },
  {
-  "orcid": "0009-0001-8429-176X",
+  "orcid": "0009-0000-1205-9219",
   "name": "Azza Elsayed Abdelfatah Arafat",
   "dept": "Department of Community, Psychiatric and Mental Health Nursing",
   "title": "Assistant Professor",
-  "specialty": "Psychiatric and Mental Health Nursing"
+  "specialty": "Psychiatric and Mental Health Nursing",
+  "orcidOnly": true
  },
  {
   "orcid": "0009-0002-3141-6757",
@@ -242,7 +255,10 @@
   "name": "Mona Abdullah Mohamed Ali",
   "dept": "Department of Medical Surgical Nursing",
   "title": "",
-  "specialty": ""
+  "specialty": "",
+  "openalex": [
+   "A5102607822"
+  ]
  },
  {
   "orcid": "0009-0001-2873-4255",

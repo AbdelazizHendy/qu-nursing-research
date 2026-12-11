@@ -710,7 +710,7 @@ const add=(c,w)=>{const s=qv(w,'scopus'),o=qv(w,'wos');c.scopus[s]++;c.wos[o]++;
 
 const inD=mb=>{const d=$('pd').value;return !d||(mb.dept||'Department not set')===d};
 const rowsAll=()=>{const m=$('pm').value,seen=new Map();
-  for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(!keep(w))continue;const e=seen.get(w[0]);if(e)e.by.push(mb.name);else seen.set(w[0],{w,by:[mb.name]})}}
+  for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(!keep(w))continue;const e=seen.get(w[0]);if(e){e.by.push(mb.name);e.o.push(mb.orcid)}else seen.set(w[0],{w,by:[mb.name],o:[mb.orcid]})}}
   return [...seen.values()]};
 
 const citesRecv=()=>{const y=$('py').value,m=$('pm').value;return members.filter(x=>(!m||x.orcid===m)&&inD(x)).reduce((a,x)=>a+(y?((x.citesByYear||{})[y]||0):(x.citesTotal||0)),0)};
@@ -747,9 +747,9 @@ const render=()=>{
    const what=only?'journal articles and reviews':'all types of output (journal articles, reviews, conference papers, book chapters, letters, preprints and others)';
    const s=`What “publications” means here: ${c.n.toLocaleString()} ${what} by ${who}, ${y?'published in '+y:'from all years'}${pr?', under '+pr:''}. Co-authored papers count once. Includes papers from before joining Qassim University.`;
    $('pscope').textContent=s;$('pscope2').textContent=`These are the ${c.n.toLocaleString()} papers counted in the totals above, newest first. Click a title to open the paper.`;}
-  $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th class="n">Cited</th><th>Faculty authors</th></tr></thead><tbody>'+
+  $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th class="n">Cited</th><th>Faculty authors</th>'+(window.SRU_ADMIN?'<th>Admin</th>':'')+'</tr></thead><tbody>'+
     shown.map(r=>{const w=r.w,doi=String(w[3]||''),href=/^10\.\S+$/.test(doi)?'https://doi.org/'+encodeURI(doi):'';
-      return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td></tr>`}).join('')+'</tbody>';
+      return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td>${window.SRU_ADMIN?`<td><button type="button" class="rmw" data-id="${esc(w[0])}" data-doi="${esc(doi)}" data-o="${esc(r.o.join(' '))}" data-t="${esc(w[1])}">Remove</button></td>`:''}</tr>`}).join('')+'</tbody>';
   $('pwn').textContent=(c.n>shown.length?`Showing the ${shown.length} most recent of ${c.n}. Filter by year or member to see the rest. `:'')+'NI = not indexed. — = not set yet. “Cited in a year” counts citations received that year by all of a member’s papers; “Citations to listed papers” is the all-time count for the papers shown. College totals count a co-authored paper once per author.';
   renderRegistry();
 };
@@ -809,8 +809,10 @@ if(jin)jin.addEventListener('input',jLookup);
 
 /* Data: data/members.json (edited by the Unit), data/journals.json (edited by the Unit), data/works.json (written daily by the GitHub refresh). */
 const MAIL='Nurs.research@qu.edu.sa',API='https://api.openalex.org/';
-let META=[],WORKS={authors:{}};
-const merge=()=>{members=META.map(m=>{const a=(WORKS.authors||{})[m.orcid]||{};return {...m,works:a.works||[],citesTotal:a.citesTotal||0,citesByYear:a.citesByYear||{},updatedAt:a.works?WORKS.updated:null}});
+let META=[],WORKS={authors:{}},EXCL={};
+const isEx=(o,w)=>(Array.isArray(EXCL[o])?EXCL[o]:[]).some(x=>{x=String(x).trim().toLowerCase();return x===String(w[0]).toLowerCase()||(!!w[3]&&x===w[3])});
+window.SRU={members:()=>members,excl:()=>EXCL,setExcl:e=>{EXCL=e&&typeof e==='object'?e:{};merge()},rerender:()=>{if(members.length)render()}};
+const merge=()=>{members=META.map(m=>{const a=(WORKS.authors||{})[m.orcid]||{};return {...m,works:(a.works||[]).filter(w=>!isEx(m.orcid,w)),citesTotal:a.citesTotal||0,citesByYear:a.citesByYear||{},updatedAt:a.works?WORKS.updated:null}});
   const n=members.length,last=WORKS.updated;
   st.textContent=n?`${n} members · Source: OpenAlex · Last updated ${last?String(last).slice(0,16).replace('T',' '):'—'}${WORKS.live?' (live, this browser)':''}`:'No members yet.';
   render()};
@@ -851,7 +853,7 @@ const liveRefresh=async()=>{const b=$('plr'),n=$('plrn');b.disabled=true;const o
   b.disabled=false};
 $('plr').addEventListener('click',liveRefresh);
 (async()=>{
-  try{const [m,j,w]=await Promise.all([getJ('data/members.json'),getJ('data/journals.json'),getJ('data/works.json').catch(()=>({authors:{}}))]);
+  try{const [m,j,w,x]=await Promise.all([getJ('data/members.json'),getJ('data/journals.json'),getJ('data/works.json').catch(()=>({authors:{}})),getJ('data/excluded.json').catch(()=>({}))]);EXCL=x&&typeof x==='object'?x:{};
     META=(Array.isArray(m)?m:[]).filter(x=>x&&/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(x.orcid));journals=j&&typeof j==='object'?j:{};WORKS=w&&w.authors?w:{authors:{}};
     merge();jLookup();
     if(!Object.keys(WORKS.authors).length&&META.length)liveRefresh()}
@@ -862,3 +864,4 @@ $('plr').addEventListener('click',liveRefresh);
 </body>
 </html>
 <script src="community.js"></script>
+<script src="admin.js"></script>

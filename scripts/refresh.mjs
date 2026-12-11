@@ -105,23 +105,21 @@ async function orcidDois(o) {
 let failed = 0;
 for (const m of members) {
   try {
-    const all = []; let cursor = m.orcidOnly ? null : '*';
-    while (cursor) {
-      const d = await get(`${API}works?filter=author.orcid:${m.orcid}&per-page=100&cursor=${encodeURIComponent(cursor)}&select=${SEL}`);
+    const all = [];
+    // Page numbers, not cursor: OpenAlex refuses cursor paging past page 1 without an API key (HTTP 401).
+    for (let page = 1; !m.orcidOnly && page <= 50; page++) {
+      const d = await get(`${API}works?filter=author.orcid:${m.orcid}&per-page=200&page=${page}&select=${SEL}`);
       for (const w of d.results || []) all.push(row(w));
-      cursor = (d.meta || {}).next_cursor;
-      if (!(d.results || []).length) cursor = null;
       await sleep(150);
+      if ((d.results || []).length < 200) break;
     }
     const ids = new Set(all.map(w => w[0]));
     for (const id of (m.orcidOnly ? [] : oaIds(m))) {
-      let cur = '*';
-      while (cur) {
-        const d = await get(`${API}works?filter=author.id:${id}&per-page=100&cursor=${encodeURIComponent(cur)}&select=${SEL}`);
+      for (let page = 1; page <= 50; page++) {
+        const d = await get(`${API}works?filter=author.id:${id}&per-page=200&page=${page}&select=${SEL}`);
         for (const w of d.results || []) { const r = row(w); if (!ids.has(r[0])) { ids.add(r[0]); all.push(r); } }
-        cur = (d.meta || {}).next_cursor;
-        if (!(d.results || []).length) cur = null;
         await sleep(150);
+        if ((d.results || []).length < 200) break;
       }
     }
     const have = new Set(all.map(w => w[3]).filter(Boolean));

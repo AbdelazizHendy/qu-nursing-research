@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <script src="gate.js"></script>
+<script src="i18n.js"></script>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -21,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday-academic: calm, trustworthy, a service faculty return to
    IDEA a printed research pathway chart pinned in a nursing faculty office
@@ -50,9 +51,23 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10
 .unit{font-family:Literata,serif;font-size:clamp(16px,2vw,21px);text-align:center;color:var(--pru);line-height:1.25}
 .unit .ar{display:block;font:600 clamp(14px,1.6vw,17px)/1.4 "Noto Kufi Arabic",Tahoma,sans-serif;color:var(--mute);margin-bottom:2px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--pru);color:#fff;padding:10px 14px;border-radius:6px}.skip:focus{left:8px}
-.navl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.navl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;flex:1}
+nav .wrap{flex-wrap:nowrap;gap:12px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tabs a.tab{padding:7px 14px;border-radius:7px;font-weight:600;font-size:14.5px;color:var(--ink)}
+.tabs a.tab[aria-current=page]{background:var(--pru);color:#fff}
+.tabs a.tab:not([aria-current=page]):hover{background:color-mix(in srgb,var(--pru) 10%,transparent);color:var(--ink)}
+.subl{display:flex;flex-wrap:wrap;gap:4px 18px}
+.subl a{color:var(--mute)}
+.subl a:not(.on){display:none}
+.langb{flex:none;min-height:38px;padding:0 14px;border:1.5px solid var(--pru);border-radius:8px;background:transparent;color:var(--pru);font:600 14.5px "IBM Plex Sans Arabic","Noto Kufi Arabic",Inter,sans-serif;cursor:pointer}
+.langb:hover{background:var(--pru);color:#fff}
 .mnu{display:none}
-@media(max-width:600px){.unit{display:none}.plate img{height:40px}.mnu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.navl{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:6px 0 4px}nav.open .navl{display:flex}.navl a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}}
+[data-tab]{display:none}
+body[data-view=services] [data-tab=services],body[data-view=help] [data-tab=help],body[data-view=pubs] [data-tab=pubs]{display:block}
+.hero.mini{padding-block:clamp(26px,3.6vw,48px)}
+.hero.mini h1{font-size:clamp(30px,4.4vw,44px)}
+@media(max-width:600px){.navl{flex-direction:column}.unit{display:none}.plate img{height:40px}.mnu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.navl{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:6px 0 4px}nav.open .navl{display:flex}nav .wrap{flex-wrap:wrap}.mnu{order:0}.langb{order:1;margin-inline-start:auto}.navl{order:2;flex-basis:100%}.tabs{flex-direction:column;background:none;border:0;padding:0}.tabs a.tab{padding:12px 10px;font-size:16px}.subl{flex-direction:column;gap:0;padding-inline-start:12px;border-inline-start:3px solid var(--line);margin:4px 0 8px}.subl a{padding:10px 4px;font-size:15px}}
 nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 0}
 nav a:hover{color:var(--acc)}
 .hero{background:var(--heroBg);color:#fff}
@@ -250,6 +265,29 @@ footer .credit span{color:#fff;font-weight:600}
 .pt .sh{display:none}
 #pmt th:first-child,#pmt td:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}#pmt thead th:first-child{background:var(--panel)}#pmt tr.sel td:first-child{background:color-mix(in srgb,var(--pru) 10%,var(--bg))}
 @media(max-width:700px){.pt .lg{display:none}.pt .sh{display:inline}#pmt tbody td:nth-child(2),#pmt thead tr:first-child th:nth-child(2){display:none}.pt{font-size:13.5px}.pt th,.pt td{padding:7px 8px}#pmt td:first-child{min-width:132px}}
+/* Arabic, right to left */
+html.i18n-wait body{visibility:hidden}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;line-height:1.75}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .unit,[dir=rtl] .promise,[dir=rtl] .tile b,[dir=rtl] .hstats b,[dir=rtl] footer b,[dir=rtl] .qrow>b{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.4}
+[dir=rtl] .cta,[dir=rtl] .btn2,[dir=rtl] .chip,[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea,[dir=rtl] .hit a.go,[dir=rtl] .pt button.lk,[dir=rtl] .mnu,[dir=rtl] .ptools summary,[dir=rtl] details.lst>summary{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+[dir=rtl] .unit .ar{display:none}
+[dir=rtl] #community span[lang=ar],[dir=rtl] #community h3 bdi{display:none}
+[dir=rtl] #community .chip,[dir=rtl] #community .why{margin:1px 0 1px 3px}
+[dir=rtl] .route::before{background:linear-gradient(270deg,#9fd8db,#f2b544)}
+[dir=rtl] .stop ul,[dir=rtl] .ith ol,[dir=rtl] .g ol,[dir=rtl] .ans ol,[dir=rtl] .ans ul{padding-left:0;padding-right:20px}
+[dir=rtl] .ans th,[dir=rtl] .ans td,[dir=rtl] .pt th,[dir=rtl] .pt td,[dir=rtl] .pt button.lk{text-align:right}
+[dir=rtl] .pt td.n,[dir=rtl] .pt th.n{text-align:left}
+[dir=rtl] .pt th.grp{text-align:center}
+[dir=rtl] .jc{border-left:1px solid var(--line);border-right:4px solid var(--pru)}
+[dir=rtl] .jc.none{border-right-color:var(--line)}
+[dir=rtl] .jc .qb{margin-right:0;margin-left:6px}[dir=rtl] .jc .tb,[dir=rtl] .tb{margin-left:0;margin-right:4px}
+[dir=rtl] .qleg i,[dir=rtl] .yleg i{margin-right:0;margin-left:6px}
+[dir=rtl] #pmt th:first-child,[dir=rtl] #pmt td:first-child{left:auto;right:0}
+[dir=rtl] .skip{left:auto;right:-9999px}[dir=rtl] .skip:focus{right:8px}
+[dir=rtl] .st{text-align:center}
+@media(max-width:820px){[dir=rtl] .route::before{left:auto;right:22px;background:linear-gradient(180deg,#9fd8db,#f2b544)}[dir=rtl] .st{text-align:right}}
+[dir=rtl] .ychart{direction:ltr}
+[dir=rtl] .is,[dir=rtl] input[type=email],[dir=rtl] #em,[dir=rtl] #iem{direction:ltr;text-align:right}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st i{transition:none}}
 </style>
 </head>
@@ -260,12 +298,16 @@ footer .credit span{color:#fff;font-weight:600}
 <b class="unit"><span class="ar" lang="ar" dir="rtl">وحدة البحث العلمي · كلية التمريض</span>Scientific Research Unit</b>
 <span class="plate"><img src="img/vision2030.png" alt="Saudi Vision 2030" width="240" height="112"></span>
 </div></div>
-<nav aria-label="Sections"><div class="wrap">
-<button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Sections</button>
-<div class="navl" id="navl"><a href="#check">Journal checker</a><a href="#ask">Ask the Unit</a><a href="#ithenticate">iThenticate check</a><a href="#faq">FAQ</a><a href="#guides">Guides</a><a href="#resources">Resources</a><a href="#pubs">Faculty publications</a></div>
+<nav aria-label="Main"><div class="wrap">
+<button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<div class="navl" id="navl">
+<div class="tabs"><a class="tab" href="#services" data-v="services">Services</a><a class="tab" href="#help" data-v="help">Help and guides</a><a class="tab" href="#publications" data-v="pubs">Faculty publications</a></div>
+<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a></div>
+</div>
+<button type="button" class="langb" id="langb" lang="ar">العربية</button>
 </div></nav>
 
-<header class="hero band"><div class="wrap">
+<header class="hero band" data-tab="services"><div class="wrap">
 <div class="meta">College of Nursing · Qassim University</div>
 <h1>Research support, from first idea to published paper</h1>
 <p>Check any journal in one step, find detailed answers to the questions faculty ask most, and reach the Unit's team for research and statistical consultations. We reply within 72 hours on business days (Sunday to Thursday).</p>
@@ -276,7 +318,18 @@ footer .credit span{color:#fff;font-weight:600}
 </div></header>
 
 <main id="main">
-<section class="band" id="check"><div class="wrap chk">
+<header class="hero mini band" data-tab="help"><div class="wrap">
+<div class="meta">College of Nursing · Qassim University</div>
+<h1>Help and guides</h1>
+<p>Detailed answers to the questions faculty ask most, short checklists for the tasks that slow papers down, and the trusted tools for every step of a study.</p>
+<div class="ctas"><a class="cta ghost" href="#faq">Frequently asked questions</a><a class="cta ghost" href="#guides">Step-by-step guides</a><a class="cta ghost" href="#resources">Resources and tools</a></div>
+</div></header>
+<header class="hero mini band" data-tab="pubs"><div class="wrap">
+<div class="meta">College of Nursing · Qassim University</div>
+<h1>Faculty publications</h1>
+<p>Publications of College of Nursing faculty, collected from OpenAlex by each member's ORCID and refreshed every day. Each paper shows its journal's quartile in Scopus and in Web of Science, from the Unit's journal list.</p>
+</div></header>
+<section data-tab="services" class="band" id="check"><div class="wrap chk">
 <div>
 <h2>Journal checker</h2>
 <p class="lead">Type the journal's name or its ISSN. If the journal is in the Unit's list, its Scopus and Web of Science quartiles appear below the box straight away. Each button opens the official database to check it yourself.</p>
@@ -288,7 +341,7 @@ footer .credit span{color:#fff;font-weight:600}
 <div class="hits" id="hits"></div>
 </div></section>
 
-<section class="band alt" id="ask"><div class="wrap two">
+<section data-tab="services" class="band alt" id="ask"><div class="wrap two">
 <div>
 <h2>Ask the Unit</h2>
 <p class="lead">Send any research or statistical question to the Unit's team. Every inquiry gets a reply within</p>
@@ -336,7 +389,7 @@ footer .credit span{color:#fff;font-weight:600}
 </div>
 </div></section>
 
-<section class="band" id="ithenticate"><div class="wrap ith">
+<section data-tab="services" class="band" id="ithenticate"><div class="wrap ith">
 <div>
 <h2>Ask the Unit to check plagiarism and AI writing</h2>
 <p class="lead">The Unit has access to <b>iThenticate</b>. Upload your manuscript here and the Unit runs the similarity check and AI-writing detection for you, then emails you the full report.</p>
@@ -376,7 +429,7 @@ footer .credit span{color:#fff;font-weight:600}
 </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap">
+<section data-tab="help" class="band" id="faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <p class="lead">Detailed, step-by-step answers to the questions the Unit receives most. Can't find yours? <a href="#ask">Ask the Unit</a>.</p>
 <div class="tools">
@@ -387,21 +440,19 @@ footer .credit span{color:#fff;font-weight:600}
 <p class="empty" id="none">No questions match. Try another word, or send your question to the Unit.</p>
 </div></section>
 
-<section class="band alt" id="guides"><div class="wrap">
+<section data-tab="help" class="band alt" id="guides"><div class="wrap">
 <h2>Step-by-step guides</h2>
 <p class="lead">Short checklists for the tasks that slow papers down.</p>
 <div class="guides" id="gl"></div>
 </div></section>
 
-<section class="band" id="resources"><div class="wrap">
+<section data-tab="help" class="band" id="resources"><div class="wrap">
 <h2>Resources and tools</h2>
 <p class="lead">Trusted tools for choosing and checking journals, finding literature, running reviews and statistics, and reporting studies. Each publisher's finder suggests only that publisher's journals, so try several. Qassim University subscriptions give faculty access to Scopus and ScienceDirect through Elsevier. Templates are available from the Unit on request.</p>
 <div class="res" id="rl"></div>
 </div></section>
 
-<section class="band alt" id="pubs"><div class="wrap">
-<h2>Faculty publications</h2>
-<p class="lead">Publications of College of Nursing faculty, collected from OpenAlex by each member's ORCID and refreshed every day. Each paper shows its journal's quartile in Scopus and in Web of Science, from the Unit's journal list.</p>
+<section data-tab="pubs" class="band alt" id="pubs"><div class="wrap">
 <p class="note" id="pst">Loading publications…</p>
 <div class="btns" style="margin:4px 0 0"><button class="btn2" type="button" id="plr">Update now from OpenAlex</button></div>
 <p class="note" id="plrn" role="status"></p>
@@ -669,14 +720,14 @@ const faqs=[
 const cats=['All',...new Set(faqs.map(f=>f[1]))];let cat='All';
 const catsEl=document.getElementById('cats'),fl=document.getElementById('fl'),q=document.getElementById('q');
 const plain=h=>h.replace(/<[^>]+>/g,' ');
-const drawCats=()=>catsEl.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}">${c}</button>`).join('');
+const drawCats=()=>catsEl.innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const drawFaq=()=>{const t=q.value.trim().toLowerCase();
-  const list=faqs.filter(f=>(cat==='All'||f[1]===cat)&&(!t||(f[2]+' '+plain(f[3])).toLowerCase().includes(t)));
+  const I=window.I18N,list=faqs.filter(f=>(cat==='All'||f[1]===cat)&&(!t||(f[2]+' '+plain(f[3])+(I&&I.on?' '+I.text(f[2])+' '+plain(I.html(f[3])):'')).toLowerCase().includes(t)));
   fl.innerHTML=list.map(f=>`<details id="${f[0]}"><summary><span><span class="tag">${f[1]}</span>${f[2]}</span></summary><div class="ans">${f[3]}</div></details>`).join('');
   document.getElementById('none').style.display=list.length?'none':'block';
 };
 const openFaq=id=>{cat='All';q.value='';drawCats();drawFaq();const d=document.getElementById(id);if(d){d.open=true;d.scrollIntoView({block:'start'})}};
-catsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;drawCats();drawFaq()});
+catsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;drawCats();drawFaq()});
 q.addEventListener('input',drawFaq);drawCats();drawFaq();
 
 const guides=[
@@ -835,7 +886,7 @@ const journalName=i=>{for(const m of members)for(const w of (m.works||[]))if(w[7
 
 $('py').addEventListener('change',render);
 $('pyc').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;$('py').value=$('py').value===b.dataset.y?'':b.dataset.y;render()});
-{const nv=document.querySelector('nav'),mb=nv.querySelector('.mnu');mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});nv.querySelectorAll('.navl a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}))}$('pd').addEventListener('change',()=>{$('pm').value='';render()});
+$('pd').addEventListener('change',()=>{$('pm').value='';render()});
 $('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pm').addEventListener('change',()=>{if($('pm').value)$('pwd').open=true;render()});$('pp').addEventListener('change',render);
 $('ppr').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;$('pp').value=$('pp').value===b.dataset.p?'':b.dataset.p;render()});
 $('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('pm').value=$('pm').value===b.dataset.o?'':b.dataset.o;if($('pm').value)$('pwd').open=true;render();$('pwh').scrollIntoView({block:'start'})});
@@ -931,3 +982,22 @@ $('plr').addEventListener('click',liveRefresh);
 </html>
 <script src="community.js"></script>
 <script src="admin.js"></script>
+<script>
+{ // Tabs: Services, Help and guides, Faculty publications. Old links (#ask, #faq-scopus, #pubs …) open the right tab.
+const alias={'#services':'services','#help':'help','#publications':'pubs','#pubs':'pubs'};
+const nav=document.querySelector('nav'),mb=nav.querySelector('.mnu');
+const setView=v=>{document.body.dataset.view=v;
+  nav.querySelectorAll('.tab').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  nav.querySelectorAll('.subl a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))};
+const route=scroll=>{let h='';try{h=decodeURIComponent(location.hash||'')}catch{h=location.hash||''}
+  let v='services',el=null;
+  if(alias[h])v=alias[h];
+  else if(h.length>1){el=document.getElementById(h.slice(1));const t=el&&el.closest('[data-tab]');if(t)v=t.dataset.tab;else if(/^#faq-/.test(h))v='help'}
+  setView(v);
+  if(scroll)requestAnimationFrame(()=>{if(el&&!alias[h])el.scrollIntoView({block:'start'});else scrollTo(0,0)})};
+addEventListener('hashchange',()=>route(true));
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+route(!!location.hash);
+}
+</script>

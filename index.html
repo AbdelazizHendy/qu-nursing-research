@@ -30,7 +30,8 @@
    COLOUR white ground, Qassim University teal #0b6c77 and navy #13324a bands, gold #f2b544 for the main action, red #b4232c only for Q1 and warnings, ink #10131a
    TYPE Literata display + Inter text
    LAYOUT title band then full-width route; below: journal checker, ask form, FAQ, guides, resources */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1418);--ink:light-dark(#10131a,#e6eef0);--mute:light-dark(#4a5866,#a3b4ba);--pru:light-dark(#0b6c77,#4fc3c9);--pruBg:light-dark(#0b5a64,#0c2830);--heroBg:light-dark(linear-gradient(135deg,#0e7f88 0%,#0b5a64 48%,#13324a 100%),linear-gradient(135deg,#0d3a42 0%,#0c2830 55%,#0e1a26 100%));--car:light-dark(#b4232c,#ff7a82);--acc:light-dark(#0e8a92,#4fc3c9);--gold:#f2b544;--line:light-dark(#d6e2e5,#25343a);--panel:light-dark(#f2f8f9,#131d22)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1418);--ink:light-dark(#10131a,#e6eef0);--mute:light-dark(#4a5866,#a3b4ba);--pru:light-dark(#0b6c77,#4fc3c9);--pruBg:light-dark(#0b5a64,#0c2830);--heroBg:linear-gradient(135deg,#0e7f88 0%,#0b5a64 48%,#13324a 100%);--car:light-dark(#b4232c,#ff7a82);--acc:light-dark(#0e8a92,#4fc3c9);--gold:#f2b544;--line:light-dark(#d6e2e5,#25343a);--panel:light-dark(#f2f8f9,#131d22)}
+@media(prefers-color-scheme:dark){:root{--heroBg:linear-gradient(135deg,#0d3a42 0%,#0c2830 55%,#0e1a26 100%)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -70,7 +71,7 @@ body[data-view=services] [data-tab=services],body[data-view=help] [data-tab=help
 @media(max-width:600px){.navl{flex-direction:column}.unit{display:none}.plate img{height:40px}.mnu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.navl{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:6px 0 4px}nav.open .navl{display:flex}nav .wrap{flex-wrap:wrap}.mnu{order:0}.langb{order:1;margin-inline-start:auto}.navl{order:2;flex-basis:100%}.tabs{flex-direction:column;background:none;border:0;padding:0}.tabs a.tab{padding:12px 10px;font-size:16px}.subl{flex-direction:column;gap:0;padding-inline-start:12px;border-inline-start:3px solid var(--line);margin:4px 0 8px}.subl a{padding:10px 4px;font-size:15px}}
 nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 0}
 nav a:hover{color:var(--acc)}
-.hero{background:var(--heroBg);color:#fff}
+.hero{background:#0b5a64;background:var(--heroBg);color:#fff}
 .hero p{color:#dff1f2;max-width:62ch;font-size:17px;margin:14px 0 0}
 .hero .meta{font-size:14px;color:#a9dadd;margin-bottom:12px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--pru);color:#fff;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}

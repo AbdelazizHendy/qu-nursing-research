@@ -4,17 +4,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Unit Hub</title>
+<title>Scientific Research Unit | College of Nursing, Qassim University</title>
+<meta name="description" content="Research support for College of Nursing faculty at Qassim University: journal checker, research and statistics consultations, iThenticate checks, guides and the faculty publications dashboard.">
+<meta name="theme-color" content="#0b6c77">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scientific Research Unit, College of Nursing, Qassim University">
+<meta property="og:title" content="College of Nursing Research Platform · Qassim University">
+<meta property="og:description" content="Journal checker, research and statistics consultations, iThenticate checks and faculty publications, from the Scientific Research Unit.">
+<meta property="og:url" content="https://abdelazizhendy.github.io/qu-nursing-research/">
+<meta property="og:image" content="https://abdelazizhendy.github.io/qu-nursing-research/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday-academic: calm, trustworthy, a service faculty return to
    IDEA a printed research pathway chart pinned in a nursing faculty office
    PICTURE the route from idea to publication, stations you click to get help
-   COLOUR white ground, prussian #0b4f8a dominant band, carmine #c1121f accent, ink #10131a
+   COLOUR white ground, Qassim University teal #0b6c77 and navy #13324a bands, gold #f2b544 for the main action, red #b4232c only for Q1 and warnings, ink #10131a
    TYPE Literata display + Inter text
    LAYOUT title band then full-width route; below: journal checker, ask form, FAQ, guides, resources */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mute:light-dark(#4a5263,#a3abba);--pru:light-dark(#0b4f8a,#5aa2e6);--pruBg:light-dark(#0b4f8a,#0d2a47);--car:light-dark(#c1121f,#ff6b74);--line:light-dark(#d9dee7,#2a313d);--panel:light-dark(#f3f6fa,#161b23)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1418);--ink:light-dark(#10131a,#e6eef0);--mute:light-dark(#4a5866,#a3b4ba);--pru:light-dark(#0b6c77,#4fc3c9);--pruBg:light-dark(#0b5a64,#0c2830);--heroBg:light-dark(linear-gradient(135deg,#0e7f88 0%,#0b5a64 48%,#13324a 100%),linear-gradient(135deg,#0d3a42 0%,#0c2830 55%,#0e1a26 100%));--car:light-dark(#b4232c,#ff7a82);--acc:light-dark(#0e8a92,#4fc3c9);--gold:#f2b544;--line:light-dark(#d6e2e5,#25343a);--panel:light-dark(#f2f8f9,#131d22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -32,30 +47,36 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10
 .logos .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
 .plate{background:#fff;border-radius:8px;padding:4px 8px;display:inline-flex;flex:none}
 .plate img{height:clamp(44px,6vw,64px);width:auto;display:block}
-.unit{font-family:Literata,serif;font-size:clamp(16px,2vw,20px);text-align:center;color:var(--pru)}
-@media(max-width:600px){.unit{display:none}.plate img{height:40px}nav .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}nav a{flex:none}}
+.unit{font-family:Literata,serif;font-size:clamp(16px,2vw,21px);text-align:center;color:var(--pru);line-height:1.25}
+.unit .ar{display:block;font:600 clamp(14px,1.6vw,17px)/1.4 "Noto Kufi Arabic",Tahoma,sans-serif;color:var(--mute);margin-bottom:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--pru);color:#fff;padding:10px 14px;border-radius:6px}.skip:focus{left:8px}
+.navl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.mnu{display:none}
+@media(max-width:600px){.unit{display:none}.plate img{height:40px}.mnu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.navl{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:6px 0 4px}nav.open .navl{display:flex}.navl a{padding:12px 4px;border-top:1px solid var(--line);font-size:16px}}
 nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 0}
-nav a:hover{color:var(--car)}
-.hero{background:var(--pruBg);color:#fff}
-.hero p{color:#dce8f5;max-width:62ch;font-size:17px;margin:14px 0 0}
-.hero .meta{font-size:14px;color:#b9cde3;margin-bottom:12px}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--car);color:#fff;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+nav a:hover{color:var(--acc)}
+.hero{background:var(--heroBg);color:#fff}
+.hero p{color:#dff1f2;max-width:62ch;font-size:17px;margin:14px 0 0}
+.hero .meta{font-size:14px;color:#a9dadd;margin-bottom:12px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:var(--pru);color:#fff;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
 .cta.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+.hero .cta:not(.ghost),.stop .cta:not(.ghost){background:var(--gold);color:#13324a}
+.cta:hover{filter:brightness(1.08)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .route{margin-top:clamp(28px,4vw,44px);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
-.route::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:6px;border-radius:3px;background:linear-gradient(90deg,#5aa2e6,#ff6b74)}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:21px;height:6px;border-radius:3px;background:linear-gradient(90deg,#9fd8db,#f2b544)}
 .st{position:relative;align-self:start;background:none;border:0;color:#fff;text-align:center;cursor:pointer;padding:0 4px 4px;font:inherit}
-.st i{display:block;width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#fff;border:6px solid var(--pruBg);box-shadow:0 0 0 3px #5aa2e6;font:700 15px/36px Literata,serif;color:#0b4f8a;transition:transform .2s}
-.st[aria-selected=true] i{background:#ff6b74;color:#fff;box-shadow:0 0 0 3px #ff6b74}
+.st i{display:block;width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:#fff;border:6px solid var(--pruBg);box-shadow:0 0 0 3px #9fd8db;font:700 15px/36px Literata,serif;color:#0b5a64;transition:transform .2s}
+.st[aria-selected=true] i{background:#f2b544;color:#13324a;box-shadow:0 0 0 3px #f2b544}
 .st b{display:block;font-size:14px;line-height:1.25}
-.st span{display:block;font-size:12.5px;color:#b9cde3;line-height:1.3;margin-top:4px}
+.st span{display:block;font-size:12.5px;color:#a9dadd;line-height:1.3;margin-top:4px}
 .st:hover i,.st:focus-visible i{transform:scale(1.08)}
 .st:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
 .stop{margin-top:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center}
-.stop h3{color:#fff}.stop p{margin:6px 0 0;font-size:15px;color:#dce8f5}
-.stop ul{margin:8px 0 0;padding-left:18px;color:#dce8f5;font-size:15px}
+.stop h3{color:#fff}.stop p{margin:6px 0 0;font-size:15px;color:#dff1f2}
+.stop ul{margin:8px 0 0;padding-left:18px;color:#dff1f2;font-size:15px}
 .stop .acts{display:flex;flex-direction:column;gap:10px}
-@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route::before{left:22px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,#5aa2e6,#ff6b74)}.st{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center;padding:2px 0}.st i{margin:0;grid-row:span 2;text-align:center}.st span{margin-top:0}.stop{grid-template-columns:minmax(0,1fr)}.stop .acts{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:820px){.route{grid-template-columns:minmax(0,1fr);gap:6px}.route::before{left:22px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,#9fd8db,#f2b544)}.st{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 14px;text-align:left;align-items:center;padding:2px 0}.st i{margin:0;grid-row:span 2;text-align:center}.st span{margin-top:0}.stop{grid-template-columns:minmax(0,1fr)}.stop .acts{flex-direction:row;flex-wrap:wrap}}
 /* checker */
 .chk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
 .big{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -65,11 +86,11 @@ nav a:hover{color:var(--car)}
 .hit h3{font-size:17px}
 .hit p{margin:0;font-size:14.5px;color:var(--mute);flex:1}
 .hit .look{font-size:14px;color:var(--ink)}
-.hit .look b{color:var(--car)}
+.hit .look b{color:var(--acc)}
 .hit a.go{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:6px;background:var(--pru);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
 .hit a.go[aria-disabled=true]{opacity:.45;pointer-events:none}
 .hit .how{font-size:13px;color:var(--mute)}
-.dbar{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}.dbar i{display:block;height:100%;background:#0b4f8a}
+.dbar{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}.dbar i{display:block;height:100%;background:var(--pru)}
 .rf{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0 4px;background:var(--bg)}.rf ol{margin:6px 0 10px;padding-inline-start:20px}.rf textarea{width:100%;min-height:90px;font:13px/1.4 monospace}.rfp{max-height:220px;overflow:auto;font-size:14px}
 .prio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 14px}
 .prio button{all:unset;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;background:var(--bg)}
@@ -93,7 +114,8 @@ details.lst .sc,details.lst[open] .so{display:none}details.lst[open] .sc{display
 .jc.none{border-left-color:var(--line);color:var(--mute);font-size:14.5px}
 /* ask */
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
-.promise{font-family:Literata,serif;font-size:clamp(64px,9vw,104px);font-weight:700;color:var(--car);line-height:1;margin:18px 0 4px}
+.promise{display:inline-flex;align-items:center;gap:12px;font-family:Literata,serif;font-size:clamp(34px,4.4vw,46px);font-weight:700;color:var(--pru);line-height:1;margin:14px 0 6px;padding:10px 18px 10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.promise svg{width:.85em;height:.85em;flex:none}
 .lead{color:var(--mute);font-size:17px;max-width:62ch}
 .svc{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .svc li{padding:10px 0;border-top:1px solid var(--line)}
@@ -134,13 +156,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--pru);outline-off
 details{border-top:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;list-style:none;display:flex;gap:12px;justify-content:space-between}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--car);font:600 22px/1 Literata,serif;flex:none}
+summary::after{content:"+";color:var(--acc);font:600 22px/1 Literata,serif;flex:none}
 details[open] summary::after{content:"–"}
 .ans{padding:0 0 18px;font-size:15.5px;max-width:860px}
 .ans p{margin:0 0 10px}
 .ans ol,.ans ul{margin:0 0 12px;padding-left:22px}
 .ans li{margin:5px 0}
-.ans li::marker{color:var(--car);font-weight:700}
+.ans li::marker{color:var(--acc);font-weight:700}
 .ans .tip{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--mute)}
 .ans .tip b{color:var(--ink)}
 .tw{overflow-x:auto;margin:0 0 12px}
@@ -155,7 +177,7 @@ details[open] summary::after{content:"–"}
 .g{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--bg)}
 .g ol{margin:12px 0 0;padding-left:22px}
 .g li{margin:6px 0;font-size:15.5px}
-.g li::marker{color:var(--car);font-weight:700}
+.g li::marker{color:var(--acc);font-weight:700}
 .g .sub{color:var(--mute);font-size:14.5px;margin:6px 0 0}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:14px}
 .res h3{margin:18px 0 6px}
@@ -183,7 +205,7 @@ label.chkl[for=prt]{white-space:nowrap;flex:none}
 .pt button.lk{background:none;border:0;color:var(--pru);font:600 14.5px Inter,sans-serif;cursor:pointer;padding:0;text-align:left;min-height:32px}
 .tw2{overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
 .qb{display:inline-block;min-width:34px;text-align:center;border-radius:4px;padding:1px 6px;font-size:13px;font-weight:600;color:#fff;background:#8a93a3}
-.qb.Q1{background:#c1121f}.qb.Q2{background:#0b4f8a}.qb.Q3{background:#3f8fc9}.qb.Q4{background:#7fb3d9;color:#10131a}
+.qb.Q1{background:#b4232c}.qb.Q2{background:#0b6c77}.qb.Q3{background:#3f9ea5}.qb.Q4{background:#a7d3d6;color:#10131a}
 .ptools{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 18px}
 .ptools summary{font-size:17px}
 .ptg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;padding:6px 0 18px}
@@ -201,23 +223,46 @@ label.chkl[for=prt]{white-space:nowrap;flex:none}
 .pt th.grp{text-align:center;border-bottom:1px solid var(--line)}
 .qb.NI{background:#9aa3b2}
 .tb{display:inline-block;margin-left:4px;border:1.5px solid var(--car);color:var(--car);border-radius:4px;padding:0 5px;font-size:12px;font-weight:700;white-space:nowrap}
-footer{background:var(--pruBg);color:#dce8f5;font-size:15px}
+footer{background:linear-gradient(135deg,#0b5a64,#13324a);color:#dff1f2;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
 footer b{color:#fff;font-family:Literata,serif;font-size:18px;display:block;margin-bottom:4px}
 footer a{color:#fff}
-footer .credit{flex-basis:100%;margin:8px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:#c6d6e8}
+footer .credit{flex-basis:100%;margin:8px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:#bfe0e2}
 footer .credit span{color:#fff;font-weight:600}
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;margin-top:30px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden}
+.hstats[hidden]{display:none}
+.hstats a{display:block;background:rgba(8,36,46,.38);padding:14px 16px;text-decoration:none;color:#fff;transition:background .15s}
+.hstats a:hover{background:rgba(8,36,46,.55)}
+.hstats b{display:block;font:700 clamp(26px,3vw,36px)/1.1 Literata,serif;font-variant-numeric:tabular-nums}
+.hstats span{display:block;font-size:13px;color:#a9dadd;margin-top:4px;line-height:1.35}
+.ychart{display:flex;align-items:flex-end;gap:clamp(4px,1vw,12px);padding:18px 14px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.ychart button{all:unset;flex:1 0 24px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;border-radius:6px}
+.ychart button:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.ychart .v{font-size:12.5px;font-weight:600;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ychart .bar{width:100%;max-width:58px;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--pru) 32%,var(--bg));display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:filter .15s}
+.ychart .bar i{display:block;background:var(--pru)}
+.ychart button:hover .bar{filter:brightness(.92)}
+.ychart button[aria-pressed=true] .bar{box-shadow:0 0 0 2px var(--gold)}
+.ychart button[aria-pressed=true] .y{color:var(--ink);font-weight:700}
+.ychart .y{font-size:12.5px;color:var(--mute);padding:6px 0 10px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.ychart{gap:4px;padding:16px 8px 0}.ychart .v,.ychart .y{font-size:10.5px}}
+.yleg{display:flex;gap:16px;font-size:13.5px;color:var(--mute);margin:8px 0 0}.yleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.pt .sh{display:none}
+#pmt th:first-child,#pmt td:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}#pmt thead th:first-child{background:var(--panel)}#pmt tr.sel td:first-child{background:color-mix(in srgb,var(--pru) 10%,var(--bg))}
+@media(max-width:700px){.pt .lg{display:none}.pt .sh{display:inline}#pmt tbody td:nth-child(2),#pmt thead tr:first-child th:nth-child(2){display:none}.pt{font-size:13.5px}.pt th,.pt td{padding:7px 8px}#pmt td:first-child{min-width:132px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st i{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="logos"><div class="wrap">
 <span class="plate"><img src="img/qu-nursing.png" alt="Qassim University, College of Nursing" width="242" height="101"></span>
-<b class="unit">Scientific Research Unit</b>
+<b class="unit"><span class="ar" lang="ar" dir="rtl">وحدة البحث العلمي · كلية التمريض</span>Scientific Research Unit</b>
 <span class="plate"><img src="img/vision2030.png" alt="Saudi Vision 2030" width="240" height="112"></span>
 </div></div>
-<nav><div class="wrap">
-<a href="#check">Journal checker</a><a href="#ask">Ask the Unit</a><a href="#ithenticate">iThenticate check</a><a href="#faq">FAQ</a><a href="#guides">Guides</a><a href="#resources">Resources</a><a href="#pubs">Faculty publications</a>
+<nav aria-label="Sections"><div class="wrap">
+<button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Sections</button>
+<div class="navl" id="navl"><a href="#check">Journal checker</a><a href="#ask">Ask the Unit</a><a href="#ithenticate">iThenticate check</a><a href="#faq">FAQ</a><a href="#guides">Guides</a><a href="#resources">Resources</a><a href="#pubs">Faculty publications</a></div>
 </div></nav>
 
 <header class="hero band"><div class="wrap">
@@ -225,10 +270,12 @@ footer .credit span{color:#fff;font-weight:600}
 <h1>Research support, from first idea to published paper</h1>
 <p>Check any journal in one step, find detailed answers to the questions faculty ask most, and reach the Unit's team for research and statistical consultations. We reply within 72 hours on business days (Sunday to Thursday).</p>
 <div class="ctas"><a class="cta" href="#ask">Request a consultation</a><a class="cta ghost" href="#check">Check a journal</a></div>
+<div class="hstats" id="hstats" hidden aria-label="College of Nursing research at a glance"></div>
 <div class="route" id="route" role="tablist" aria-label="Research pathway"></div>
 <div class="stop" id="stop" aria-live="polite"></div>
 </div></header>
 
+<main id="main">
 <section class="band" id="check"><div class="wrap chk">
 <div>
 <h2>Journal checker</h2>
@@ -245,7 +292,7 @@ footer .credit span{color:#fff;font-weight:600}
 <div>
 <h2>Ask the Unit</h2>
 <p class="lead">Send any research or statistical question to the Unit's team. Every inquiry gets a reply within</p>
-<div class="promise">72 h</div>
+<div class="promise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/></svg>72 hours</div>
 <p class="note">on business days (Sunday to Thursday) from receiving it, by email to <b>Nurs.research@qu.edu.sa</b>.</p>
 <ul class="svc">
 <li><b>Journal selection</b><span>Finding a journal whose scope fits your manuscript</span></li>
@@ -368,6 +415,10 @@ footer .credit span{color:#fff;font-weight:600}
 <p class="note" id="pscope" style="margin:0 0 12px"></p>
 <div class="tiles" id="ptiles"></div>
 <div class="qrows" id="pq"></div>
+<h3 style="margin:26px 0 6px">Publications per year</h3>
+<p class="note">Journal articles and reviews per year for the members and priority chosen above; the dark part is Scopus Q1. Click a year to filter the page.</p>
+<div class="ychart" id="pyc" role="group" aria-label="Publications per year"></div>
+<div class="yleg"><span><i style="background:var(--pru)"></i>Scopus Q1</span><span><i style="background:color-mix(in srgb,var(--pru) 32%,var(--bg))"></i>Other papers</span></div>
 <h3 style="margin:26px 0 6px">National research priorities</h3>
 <p class="note">Each paper is matched to one of the four national research, development and innovation priorities from its title. Most nursing research falls under Health and Wellness; papers on climate, environment or food security, on AI, digital health or the economy, and on energy or industry are counted under the other three.</p>
 <div class="prio" id="ppr"></div>
@@ -396,6 +447,7 @@ footer .credit span{color:#fff;font-weight:600}
 </div>
 </details>
 </div></section>
+</main>
 
 <footer class="band"><div class="wrap">
 <div><b>Scientific Research Unit</b>College of Nursing, Qassim University<br>Unit email: <a href="mailto:Nurs.research@qu.edu.sa">Nurs.research@qu.edu.sa</a><br>Reply within 72 hours on business days (Sunday to Thursday)</div>
@@ -689,8 +741,10 @@ document.getElementById('cp').addEventListener('click',async()=>{const n=documen
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const QS=['Q1','Q2','Q3','Q4'];
-const QC={Q1:'#c1121f',Q2:'#0b4f8a',Q3:'#3f8fc9',Q4:'#7fb3d9',NI:'#9aa3b2','':'#dde2ea'};
+const QC={Q1:'#b4232c',Q2:'#0b6c77',Q3:'#3f9ea5',Q4:'#a7d3d6',NI:'#9aa3b2','':'#dde2ea'};
 const MAIN=new Set(['article','review']);
+const SDEPT={'Department of Community, Psychiatric and Mental Health Nursing':'Community & Psychiatric','Department of Medical Surgical Nursing':'Medical Surgical','Department of Maternity and Child Health Nursing':'Maternity & Child Health','Department of Nursing Education':'Nursing Education'};
+const shortD=d=>SDEPT[d]||String(d||'').replace(/^Department of /,'');
 const IDX=[['scopus','Scopus'],['wos','Web of Science']];
 let members=[],journals={};
 const st=$('pst');
@@ -701,7 +755,7 @@ const tb=t=>t?`<span class="tb">${esc(t)}</span>`:'';
 const PRI=[['Sustainable Environment and Supply of Essential Needs','Environment','#2e7d32',t=>/climate change|climate anxiety|climate-|changing climate|climate capab|climate activism|climate (literacy|knowledge|education)|eco-?anxiety|eco-?capab|environmental (literacy|education)|pro-environmental|sustainable environment|green culture|green hospital|global boiling|sustainability consciousness|sustainable transformation|for sustainability|air pollution|heat ?wave|flood|food (security|insecurity|utili[sz]ation)|nutrition security|organic products|leftover|water (supply|security|scarcity)|coral reef|bioerosion/i.test(t)],
  ['Energy and Industrial Leadership','Energy & industry','#b26a00',t=>/\benergy\b|industr(y|ial)|construction (industry|worker|site)|factory|manufactur|\bmining\b|occupational safety|petroleum/i.test(t)],
  ['Economies of the Future','Future economy','#6a1b9a',t=>/\bAI\b|\bAI-/.test(t)||/artificial intelligence|machine learning|deep (neural|learning)|chatgpt|chatbot|large language|digital|metaverse|telehealth|telemedicine|tele-?nursing|e-health|e-learning|virtual|gamification|informatics|electronic health record|predictive analytics|algorithm|econom|financ|cost-effective|entrepreneur|smartphone|social media|cyber|nomophobia|screen time/i.test(t)],
- ['Health and Wellness','Health','#c1121f',null]];
+ ['Health and Wellness','Health','#b4232c',null]];
 const prioOf=w=>{if(w.p)return w.p;const t=w[1]||'';for(const p of PRI)if(!p[3]||p[3](t))return w.p=p[0]};
 const PC=Object.fromEntries(PRI.map(p=>[p[0],p]));
 const keep=w=>{const y=$('py').value,only=$('pt').checked,pr=$('pp').value;return !(y&&String(w[2])!==y)&&!(only&&!MAIN.has(w[5]))&&!(pr&&prioOf(w)!==pr)};
@@ -714,6 +768,15 @@ const rowsAll=()=>{const m=$('pm').value,seen=new Map();
   return [...seen.values()]};
 
 const citesRecv=()=>{const y=$('py').value,m=$('pm').value;return members.filter(x=>(!m||x.orcid===m)&&inD(x)).reduce((a,x)=>a+(y?((x.citesByYear||{})[y]||0):(x.citesTotal||0)),0)};
+const yearChart=()=>{const m=$('pm').value,only=$('pt').checked,pr=$('pp').value,y=$('py').value,seen=new Map();
+  for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(only&&!MAIN.has(w[5]))continue;if(pr&&prioOf(w)!==pr)continue;if(w[2]&&!seen.has(w[0]))seen.set(w[0],w)}}
+  const ws=[...seen.values()],top=Math.max(new Date().getFullYear(),...ws.map(w=>w[2])),ys=[];for(let k=top-9;k<=top;k++)ys.push(k);
+  const D=ys.map(v=>{const l=ws.filter(w=>w[2]===v);return {v,n:l.length,q1:l.filter(w=>qv(w,'scopus')==='Q1').length}}),mx=Math.max(1,...D.map(d=>d.n)),H=170;
+  $('pyc').innerHTML=D.map(d=>`<button type="button" data-y="${d.v}" aria-pressed="${String(d.v)===y}" aria-label="${d.v}: ${d.n} papers, ${d.q1} in Scopus Q1"><span class="v">${d.n}</span><span class="bar" style="height:${Math.max(d.n?3:0,Math.round(d.n/mx*H))}px"><i style="height:${d.n?d.q1/d.n*100:0}%"></i></span><span class="y">${d.v}</span></button>`).join('')};
+const heroStats=()=>{const el=$('hstats');if(!el||!members.length)return;const seen=new Map();members.forEach(mb=>(mb.works||[]).forEach(w=>{if(MAIN.has(w[5])&&!seen.has(w[0]))seen.set(w[0],w)}));
+  const ws=[...seen.values()];if(!ws.length)return;const yr=new Date().getFullYear(),thisY=ws.filter(w=>w[2]===yr).length;
+  const S=[[members.length,'Faculty members'],[ws.length,'Journal articles and reviews'],[ws.filter(w=>qv(w,'scopus')==='Q1').length,'Papers in Scopus Q1 journals'],[ws.reduce((a,w)=>a+(w[4]||0),0),'Citations to these papers'],[thisY,`Papers published in ${yr}`]];
+  el.innerHTML=S.map(x=>`<a href="#pubs"><b>${x[0].toLocaleString()}</b><span>${x[1]}</span></a>`).join('');el.hidden=false};
 const render=()=>{
   const years=new Set();members.forEach(m=>(m.works||[]).forEach(w=>w[2]&&years.add(w[2])));
   const py=$('py'),pv=py.value;py.innerHTML='<option value="">All years</option>'+[...years].sort((a,b)=>b-a).map(y=>`<option${String(y)===pv?' selected':''}>${esc(y)}</option>`).join('');
@@ -727,18 +790,18 @@ const render=()=>{
    const y=$('py').value,cnt=Object.fromEntries(PRI.map(p=>[p[0],0]));base.filter(w=>!y||String(w[2])===y).forEach(w=>cnt[prioOf(w)]++);const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1;
    $('ppr').innerHTML=PRI.map(p=>`<button type="button"${cnt[p[0]]?'':' class="zero"'} style="--c:${p[2]}" data-p="${esc(p[0])}" aria-pressed="${pr===p[0]}"><b>${cnt[p[0]]}</b><span>${esc(p[0])} · ${Math.round(cnt[p[0]]/tot*100)}%</span></button>`).join('');
    const ys=[...new Set(base.map(w=>w[2]).filter(Boolean))].sort((a,b)=>b-a).slice(0,8);
-   $('ppy').innerHTML='<thead><tr><th>Priority</th>'+ys.map(v=>`<th class="n">${esc(v)}</th>`).join('')+'</tr></thead><tbody>'+PRI.map(p=>`<tr><td><span class="pp" style="background:${p[2]}">${esc(p[1])}</span> ${esc(p[0])}</td>`+ys.map(v=>`<td class="n">${base.filter(w=>w[2]===v&&prioOf(w)===p[0]).length}</td>`).join('')+'</tr>').join('')+'</tbody>';}
+   $('ppy').innerHTML='<thead><tr><th>Priority</th>'+ys.map(v=>`<th class="n">${esc(v)}</th>`).join('')+'</tr></thead><tbody>'+PRI.map(p=>`<tr><td><span class="pp" style="background:${p[2]}">${esc(p[1])}</span> <span class="lg">${esc(p[0])}</span></td>`+ys.map(v=>`<td class="n">${base.filter(w=>w[2]===v&&prioOf(w)===p[0]).length}</td>`).join('')+'</tr>').join('')+'</tbody>';}
   {const y=$('py').value,TR={'Top 1%':1,'Top 5%':5,'Top 10%':10};const D=new Map();
    members.forEach(mb=>{const d=mb.dept||'Department not set';const e=D.get(d)||{d,m:0,seen:new Set(),c:blank(),top:0,cr:0};e.m++;e.cr+=y?((mb.citesByYear||{})[y]||0):(mb.citesTotal||0);
      (mb.works||[]).forEach(w=>{if(!keep(w)||e.seen.has(w[0]))return;e.seen.add(w[0]);add(e.c,w);if(Math.min(TR[jf(w,'wosTop')]||99,TR[jf(w,'scopusTop')]||99)<=10)e.top++});D.set(d,e)});
    const L=[...D.values()].sort((a,b)=>b.c.n-a.c.n),mx=Math.max(1,...L.map(e=>e.c.n)),pdv=$('pd').value;
    $('pdt').innerHTML=`<thead><tr><th>Department</th><th class="n">Members</th><th class="n">Papers</th><th class="n">Papers per member</th><th class="n">Scopus Q1</th><th class="n">WoS Q1</th><th class="n">Top 10%</th><th class="n">${y?'Cited in '+esc(y):'Citations (all years)'}</th></tr></thead><tbody>`+
-    L.map(e=>`<tr class="${e.d===pdv?'sel':''}"><td><button class="lk" data-d="${esc(e.d)}">${esc(e.d)}</button><span class="dbar"><i style="width:${e.c.n/mx*100}%"></i></span></td><td class="n">${e.m}</td><td class="n">${e.c.n}</td><td class="n">${(e.c.n/e.m).toFixed(1)}</td><td class="n">${e.c.scopus.Q1}</td><td class="n">${e.c.wos.Q1}</td><td class="n">${e.top}</td><td class="n">${e.cr.toLocaleString()}</td></tr>`).join('')+'</tbody>';}
+    L.map(e=>`<tr class="${e.d===pdv?'sel':''}"><td><button class="lk" data-d="${esc(e.d)}"><span class="lg">${esc(e.d)}</span><span class="sh">${esc(shortD(e.d))}</span></button><span class="dbar"><i style="width:${e.c.n/mx*100}%"></i></span></td><td class="n">${e.m}</td><td class="n">${e.c.n}</td><td class="n">${(e.c.n/e.m).toFixed(1)}</td><td class="n">${e.c.scopus.Q1}</td><td class="n">${e.c.wos.Q1}</td><td class="n">${e.top}</td><td class="n">${e.cr.toLocaleString()}</td></tr>`).join('')+'</tbody>';}
   const mrows=members.filter(inD).map(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});return {m,x}}).sort((a,b)=>b.x.n-a.x.n);
-  const qcells=(x,k)=>QS.map(q=>`<td class="n">${x[k][q]}</td>`).join('');
-  const shortDept=d=>({'Department of Community, Psychiatric and Mental Health Nursing':'Community & Psychiatric','Department of Medical Surgical Nursing':'Medical Surgical','Department of Maternity and Child Health Nursing':'Maternity & Child Health','Department of Nursing Education':'Nursing Education'})[d]||String(d||'').replace(/^Department of /,'');
-  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th><th rowspan="2" class="n">Not indexed</th><th rowspan="2" class="n">Not set</th><th rowspan="2" class="n">${$('py').value?'Cited in '+esc($('py').value):'Cited (all years)'}</th><th rowspan="2" class="n">Citations to<br>listed papers</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
-    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td title="${esc(r.m.dept||'')}" style="white-space:nowrap">${esc(shortDept(r.m.dept))}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}<td class="n">${r.x.none}</td><td class="n">${r.x.unset}</td><td class="n">${$('py').value?((r.m.citesByYear||{})[$('py').value]||0):(r.m.citesTotal||0)}</td><td class="n">${r.x.ci}</td></tr>`).join(''):'<tr><td colspan="15">No members yet.</td></tr>')+'</tbody>';
+  const qcells=(x,k)=>QS.map(q=>`<td class="n">${x[k][q]}</td>`).join('');const hasNone=mrows.some(r=>r.x.none),hasUnset=mrows.some(r=>r.x.unset);
+  const shortDept=shortD;
+  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th>${hasNone?'<th rowspan="2" class="n">Not indexed</th>':''}${hasUnset?'<th rowspan="2" class="n">Not set</th>':''}<th rowspan="2" class="n">${$('py').value?'Cited in '+esc($('py').value):'Cited (all years)'}</th><th rowspan="2" class="n">Citations to<br>listed papers</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
+    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td title="${esc(r.m.dept||'')}" style="white-space:nowrap">${esc(shortDept(r.m.dept))}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}${hasNone?`<td class="n">${r.x.none}</td>`:''}${hasUnset?`<td class="n">${r.x.unset}</td>`:''}<td class="n">${$('py').value?((r.m.citesByYear||{})[$('py').value]||0):(r.m.citesTotal||0)}</td><td class="n">${r.x.ci}</td></tr>`).join(''):'<tr><td colspan="15">No members yet.</td></tr>')+'</tbody>';
   const sorted=rows.sort((a,b)=>(b.w[2]||0)-(a.w[2]||0)||(b.w[4]||0)-(a.w[4]||0)),shown=sorted.slice(0,400);
   const mname=$('pm').value?(members.find(m=>m.orcid===$('pm').value)||{}).name:'';
   $('pwh').textContent=(mname?mname+' · ':'')+'Publications ('+c.n+')';
@@ -751,6 +814,7 @@ const render=()=>{
     shown.map(r=>{const w=r.w,doi=String(w[3]||''),href=/^10\.\S+$/.test(doi)?'https://doi.org/'+encodeURI(doi):'';
       return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td>${window.SRU_ADMIN?`<td><button type="button" class="rmw" data-id="${esc(w[0])}" data-doi="${esc(doi)}" data-o="${esc(r.o.join(' '))}" data-t="${esc(w[1])}">Remove</button></td>`:''}</tr>`}).join('')+'</tbody>';
   $('pwn').textContent=(c.n>shown.length?`Showing the ${shown.length} most recent of ${c.n}. Filter by year or member to see the rest. `:'')+'NI = not indexed. — = not set yet. “Cited in a year” counts citations received that year by all of a member’s papers; “Citations to listed papers” is the all-time count for the papers shown. College totals count a co-authored paper once per author.';
+  yearChart();
   renderRegistry();
 };
 
@@ -769,7 +833,9 @@ const tier=p=>p>=99?'Top 1%':p>=95?'Top 5%':p>=90?'Top 10%':'';
 const journalName=i=>{for(const m of members)for(const w of (m.works||[]))if(w[7]===i)return w[6];return ''};
 
 
-$('py').addEventListener('change',render);$('pd').addEventListener('change',()=>{$('pm').value='';render()});
+$('py').addEventListener('change',render);
+$('pyc').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;$('py').value=$('py').value===b.dataset.y?'':b.dataset.y;render()});
+{const nv=document.querySelector('nav'),mb=nv.querySelector('.mnu');mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)});nv.querySelectorAll('.navl a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}))}$('pd').addEventListener('change',()=>{$('pm').value='';render()});
 $('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pm').addEventListener('change',()=>{if($('pm').value)$('pwd').open=true;render()});$('pp').addEventListener('change',render);
 $('ppr').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;$('pp').value=$('pp').value===b.dataset.p?'':b.dataset.p;render()});
 $('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('pm').value=$('pm').value===b.dataset.o?'':b.dataset.o;if($('pm').value)$('pwd').open=true;render();$('pwh').scrollIntoView({block:'start'})});
@@ -815,7 +881,7 @@ window.SRU={members:()=>members,excl:()=>EXCL,setExcl:e=>{EXCL=e&&typeof e==='ob
 const merge=()=>{members=META.map(m=>{const a=(WORKS.authors||{})[m.orcid]||{};return {...m,works:(a.works||[]).filter(w=>!isEx(m.orcid,w)),citesTotal:a.citesTotal||0,citesByYear:a.citesByYear||{},updatedAt:a.works?WORKS.updated:null}});
   const n=members.length,last=WORKS.updated;
   st.textContent=n?`${n} members · Source: OpenAlex · Last updated ${last?String(last).slice(0,16).replace('T',' '):'—'}${WORKS.live?' (live, this browser)':''}`:'No members yet.';
-  render()};
+  render();heroStats()};
 const getJ=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const oa=async u=>{for(let k=0;k<4;k++){try{const r=await fetch(u);if(r.ok)return r.json();if(r.status!==429&&r.status<500)throw new Error('HTTP '+r.status)}catch(e){if(k===3)throw e}await sleep(1500*(k+1))}throw new Error('OpenAlex busy')};

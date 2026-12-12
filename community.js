@@ -5,10 +5,10 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MAIN = new Set(['article', 'review']);
   const T = [
-    ['health', 'Health awareness', 'الأبحاث بالتوعية الصحية', '#c1121f', /awareness|knowledge|literacy|attitude|practices?\b|perception|belief|screening|prevent|health[- ]promot|health behav|self-care|self-management|vaccin|educational (program|programme|intervention|guideline|session)|counsel|misuse|adherence/i],
+    ['health', 'Health awareness', 'الأبحاث بالتوعية الصحية', '#b4232c', /awareness|knowledge|literacy|attitude|practices?\b|perception|belief|screening|prevent|health[- ]promot|health behav|self-care|self-management|vaccin|educational (program|programme|intervention|guideline|session)|counsel|misuse|adherence/i],
     ['env', 'Environmental sustainability', 'الاستدامة البيئية وترشيد استهلاك الموارد', '#2e7d32', /climate|environment|sustainab|green|pollution|food (security|insecurity|utili)|nutrition security|heat ?wave|heat matter|flood|leftover|organic|eco-|global boiling/i],
     ['csr', 'Volunteering and social responsibility', 'التطوع والعمل غير الربحي والمسؤولية الاجتماعية', '#8e44ad', /volunteer|charit|non-?profit|social responsib|donat|altruis|philanthrop|civic|humanitarian|displaced|refugee|armed conflict|social support|stigma/i],
-    ['edu', 'Education, community and skills', 'قضايا التعليم والمجتمع وتنمية المهارات', '#0b4f8a', /student|educat|training|curricul|simulation|competenc|skill|learning|teacher|school|intern\b|interns|novice|academic|mentor/i],
+    ['edu', 'Education, community and skills', 'قضايا التعليم والمجتمع وتنمية المهارات', '#0b6c77', /student|educat|training|curricul|simulation|competenc|skill|learning|teacher|school|intern\b|interns|novice|academic|mentor/i],
     ['econ', 'Economic and social development', 'التنمية الاقتصادية والاجتماعية وريادة الأعمال', '#b26a00', /econom|entrepreneur|employ|income|poverty|cost|financ|labou?r|workforce|turnover|retention|job |work-life|career|empower|migration|absentee|productiv/i],
     ['tech', 'Technology and AI solutions', 'التحديات المجتمعية والحلول بالتقنيات الحديثة والذكاء الاصطناعي', '#00838f', /\bAI\b|\bAI-|artificial intelligence|digital|tele(health|medicine|nursing)|machine learning|deep (neural|learning)|smartphone|online|web-based|e-health|chatbot|whatsapp|social media|metaverse|cyber|nomophobia|internet|robot|electronic health|gamif|virtual|app\b|predictive/i],
     ['part', 'Partnerships across sectors', 'التعاون والشراكات بين الجامعات والقطاعين العام والخاص', '#5d4037', /partnership|collaborat|interprofessional|multi-?(center|centre|site|national|country|regional)|multicent|stakeholder|cross-country|across \d+|seven arab|eight mena|gulf cooperation|health cluster|ministry/i],
@@ -55,7 +55,7 @@
 <p class="note" id="cwhy"></p>
 <div class="cmt" id="cth"></div>
 <div class="scroll"><table class="pt" id="cyt"></table></div>
-<h3 style="margin:18px 0 6px" id="clh">Papers</h3>
+<h3 style="margin:18px 0 6px" id="clh">Community-engaged papers</h3>
 <details class="lst" id="cld"><summary><span class="so">Show the list</span><span class="sc">Hide the list</span></summary>
 <div class="tw2"><table class="pt" id="cl"></table></div>
 <p class="note" id="cln"></p>
@@ -97,7 +97,7 @@
       `<tr><td><b>All community-engaged papers</b> (counted once)</td>${ys.map(v => `<td class="n"><b>${inY(v)}</b></td>`).join('')}</tr></tbody>`;
     const L = R.filter(r => !sel || r.c.th.includes(sel)).sort((a, b) => (b.w[2] || 0) - (a.w[2] || 0) || (b.w[4] || 0) - (a.w[4] || 0));
     const th = T.find(x => x[0] === sel);
-    $('clh').textContent = (th ? th[1] + ' · ' : '') + `Papers (${L.length})`;
+    $('clh').textContent = (th ? th[1] + ' · ' : '') + `Community-engaged papers (${L.length})`;
     const TH = Object.fromEntries(T.map(x => [x[0], x]));
     $('cl').innerHTML = '<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Themes</th><th>Why it counts</th><th>Faculty authors</th></tr></thead><tbody>' +
       L.slice(0, 300).map(({ w, c, by }) => {

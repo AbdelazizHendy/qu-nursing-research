@@ -265,7 +265,7 @@ footer .credit span{color:#fff;font-weight:600}
 <label for="em"><span>University email <span class="req">*</span></span><input id="em" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
 </div>
 <div class="row">
-<label for="dp">Department<select id="dp"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Pediatric Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
+<label for="dp">Department<select id="dp"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Child Health Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
 <label for="ty"><span>Consultation type <span class="req">*</span></span>
 <select id="ty" required>
 <option value="">Choose one</option>
@@ -313,7 +313,7 @@ footer .credit span{color:#fff;font-weight:600}
 <label for="iem"><span>University email <span class="req">*</span></span><input id="iem" name="email" type="email" required autocomplete="email" placeholder="name@qu.edu.sa"></label>
 </div>
 <div class="row">
-<label for="idp">Department<select id="idp" name="Department"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Pediatric Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
+<label for="idp">Department<select id="idp" name="Department"><option value="">Choose one</option><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Child Health Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
 <label for="ist">Stage<select id="ist" name="Stage"><option>Before submission</option><option>Revision after peer review</option><option>Thesis or proposal</option><option>Other</option></select></label>
 </div>
 <label for="iti"><span>Manuscript title <span class="req">*</span></span><input id="iti" name="Manuscript title" required></label>
@@ -736,7 +736,7 @@ const render=()=>{
     L.map(e=>`<tr class="${e.d===pdv?'sel':''}"><td><button class="lk" data-d="${esc(e.d)}">${esc(e.d)}</button><span class="dbar"><i style="width:${e.c.n/mx*100}%"></i></span></td><td class="n">${e.m}</td><td class="n">${e.c.n}</td><td class="n">${(e.c.n/e.m).toFixed(1)}</td><td class="n">${e.c.scopus.Q1}</td><td class="n">${e.c.wos.Q1}</td><td class="n">${e.top}</td><td class="n">${e.cr.toLocaleString()}</td></tr>`).join('')+'</tbody>';}
   const mrows=members.filter(inD).map(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});return {m,x}}).sort((a,b)=>b.x.n-a.x.n);
   const qcells=(x,k)=>QS.map(q=>`<td class="n">${x[k][q]}</td>`).join('');
-  const shortDept=d=>({'Department of Community, Psychiatric and Mental Health Nursing':'Community & Psychiatric','Department of Medical Surgical Nursing':'Medical Surgical','Department of Maternity and Pediatric Nursing':'Maternity & Pediatric','Department of Nursing Education':'Nursing Education'})[d]||String(d||'').replace(/^Department of /,'');
+  const shortDept=d=>({'Department of Community, Psychiatric and Mental Health Nursing':'Community & Psychiatric','Department of Medical Surgical Nursing':'Medical Surgical','Department of Maternity and Child Health Nursing':'Maternity & Child Health','Department of Nursing Education':'Nursing Education'})[d]||String(d||'').replace(/^Department of /,'');
   $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th><th rowspan="2" class="n">Not indexed</th><th rowspan="2" class="n">Not set</th><th rowspan="2" class="n">${$('py').value?'Cited in '+esc($('py').value):'Cited (all years)'}</th><th rowspan="2" class="n">Citations to<br>listed papers</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
     (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td title="${esc(r.m.dept||'')}" style="white-space:nowrap">${esc(shortDept(r.m.dept))}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}<td class="n">${r.x.none}</td><td class="n">${r.x.unset}</td><td class="n">${$('py').value?((r.m.citesByYear||{})[$('py').value]||0):(r.m.citesTotal||0)}</td><td class="n">${r.x.ci}</td></tr>`).join(''):'<tr><td colspan="15">No members yet.</td></tr>')+'</tbody>';
   const sorted=rows.sort((a,b)=>(b.w[2]||0)-(a.w[2]||0)||(b.w[4]||0)-(a.w[4]||0)),shown=sorted.slice(0,400);

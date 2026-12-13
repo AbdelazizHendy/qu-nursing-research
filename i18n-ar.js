@@ -9,6 +9,7 @@ const T = {
 "Journal checker": "فاحص المجلات",
 "Ask the Unit": "اسأل الوحدة",
 "iThenticate check": "فحص iThenticate",
+"Sample size": "حجم العينة",
 "FAQ": "الأسئلة الشائعة",
 "Guides": "الأدلة",
 "Resources": "المصادر",
@@ -519,6 +520,7 @@ const T = {
 "Community research could not be loaded. Reload the page.": "تعذّر تحميل الأبحاث المجتمعية. أعد تحميل الصفحة."
 };
 const E = {
+"Or work it out in seconds with the Unit's <a href=\"#samplesize\">sample size calculator</a>.": "أو احسبه في ثوانٍ باستخدام <a href=\"#samplesize\">حاسبة حجم العينة</a> في الوحدة.",
 "<span class=\"ar\" lang=\"ar\" dir=\"rtl\">وحدة البحث العلمي · كلية التمريض</span>Scientific Research Unit": "<span class=\"ar\" lang=\"ar\" dir=\"rtl\">وحدة البحث العلمي · كلية التمريض</span>وحدة البحث العلمي",
 "Not found in the Unit's journal lists. Use the buttons to check it, or <a href=\"#ask\">ask the Unit</a> to classify it.": "غير موجودة في قوائم المجلات لدى الوحدة. استخدم الأزرار للتحقق منها، أو <a href=\"#ask\">اسأل الوحدة</a> لتصنيفها.",
 "Not sure what the results mean? Read <a href=\"#faq-scopus\">Scopus</a>, <a href=\"#faq-wos\">Web of Science</a> and <a href=\"#faq-predatory\">predatory journals</a> in the FAQ, or <a href=\"#ask\">ask the Unit</a>.": "لست متأكدًا من معنى النتائج؟ اقرأ عن <a href=\"#faq-scopus\">Scopus</a> و<a href=\"#faq-wos\">Web of Science</a> و<a href=\"#faq-predatory\">المجلات المفترسة</a> في الأسئلة الشائعة، أو <a href=\"#ask\">اسأل الوحدة</a>.",

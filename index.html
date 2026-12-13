@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <script src="gate.js"></script>
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -303,7 +303,7 @@ html.i18n-wait body{visibility:hidden}
 <button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 <div class="navl" id="navl">
 <div class="tabs"><a class="tab" href="#services" data-v="services">Services</a><a class="tab" href="#help" data-v="help">Help and guides</a><a class="tab" href="#publications" data-v="pubs">Faculty publications</a></div>
-<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a></div>
+<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a></div>
 </div>
 <button type="button" class="langb" id="langb" lang="ar">العربية</button>
 </div></nav>
@@ -429,6 +429,8 @@ html.i18n-wait body{visibility:hidden}
 </form>
 </div>
 </div></section>
+
+<section data-tab="services" class="band alt" id="samplesize" translate="no"><div class="wrap" id="ssz"></div></section>
 
 <section data-tab="help" class="band" id="faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
@@ -663,7 +665,8 @@ const faqs=[
 <li>Add 10–20% for expected drop-out or incomplete responses.</li>
 </ol>
 <p><b>For descriptive surveys</b> (estimating a percentage), use n = Z² × p(1 − p) / d², with Z = 1.96, p = expected proportion (0.5 if unknown), d = margin of error (e.g. 0.05). This gives about 385; adjust for a small population.</p>
-<p>State in your Methods how the sample size was calculated, with all values used.</p>`],
+<p>State in your Methods how the sample size was calculated, with all values used.</p>
+<p>Or work it out in seconds with the Unit's <a href="#samplesize">sample size calculator</a>.</p>`],
 ['faq-test','Statistics','Which statistical test should I use?',`
 <div class="tw"><table><tr><th>Your aim</th><th>Normal data</th><th>Not normal / ordinal</th></tr>
 <tr><td>Compare 2 independent groups</td><td>Independent t-test</td><td>Mann-Whitney U</td></tr>
@@ -982,6 +985,7 @@ $('plr').addEventListener('click',liveRefresh);
 </body>
 </html>
 <script src="community.js"></script>
+<script src="samplesize.js?v=1"></script>
 <script src="admin.js"></script>
 <script>
 { // Tabs: Services, Help and guides, Faculty publications. Old links (#ask, #faq-scopus, #pubs …) open the right tab.

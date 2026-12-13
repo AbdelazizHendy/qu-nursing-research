@@ -12,6 +12,7 @@ const T = {
 "Sample size": "حجم العينة",
 "Choose a test": "اختيار الاختبار",
 "Find a partner": "ابحث عن شريك بحثي",
+"Journal finder": "اقتراح مجلة",
 "FAQ": "الأسئلة الشائعة",
 "Guides": "الأدلة",
 "Resources": "المصادر",

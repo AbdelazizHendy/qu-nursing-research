@@ -11,6 +11,7 @@ const T = {
 "iThenticate check": "فحص iThenticate",
 "Sample size": "حجم العينة",
 "Choose a test": "اختيار الاختبار",
+"Find a partner": "ابحث عن شريك بحثي",
 "FAQ": "الأسئلة الشائعة",
 "Guides": "الأدلة",
 "Resources": "المصادر",

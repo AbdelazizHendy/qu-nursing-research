@@ -10,6 +10,7 @@ const T = {
 "Ask the Unit": "اسأل الوحدة",
 "iThenticate check": "فحص iThenticate",
 "Sample size": "حجم العينة",
+"Choose a test": "اختيار الاختبار",
 "FAQ": "الأسئلة الشائعة",
 "Guides": "الأدلة",
 "Resources": "المصادر",
@@ -520,6 +521,7 @@ const T = {
 "Community research could not be loaded. Reload the page.": "تعذّر تحميل الأبحاث المجتمعية. أعد تحميل الصفحة."
 };
 const E = {
+"Not sure which row fits? Answer a few questions in the Unit's <a href=\"#stattest\">test chooser</a>.": "لست متأكدًا أي صف يناسبك؟ أجب عن بضعة أسئلة في <a href=\"#stattest\">مساعد اختيار الاختبار</a> في الوحدة.",
 "Or work it out in seconds with the Unit's <a href=\"#samplesize\">sample size calculator</a>.": "أو احسبه في ثوانٍ باستخدام <a href=\"#samplesize\">حاسبة حجم العينة</a> في الوحدة.",
 "<span class=\"ar\" lang=\"ar\" dir=\"rtl\">وحدة البحث العلمي · كلية التمريض</span>Scientific Research Unit": "<span class=\"ar\" lang=\"ar\" dir=\"rtl\">وحدة البحث العلمي · كلية التمريض</span>وحدة البحث العلمي",
 "Not found in the Unit's journal lists. Use the buttons to check it, or <a href=\"#ask\">ask the Unit</a> to classify it.": "غير موجودة في قوائم المجلات لدى الوحدة. استخدم الأزرار للتحقق منها، أو <a href=\"#ask\">اسأل الوحدة</a> لتصنيفها.",

@@ -830,7 +830,7 @@ const yearChart=()=>{const m=$('pm').value,only=$('pt').checked,pr=$('pp').value
   $('pyc').innerHTML=D.map(d=>`<button type="button" data-y="${d.v}" aria-pressed="${String(d.v)===y}" aria-label="${d.v}: ${d.n} papers, ${d.q1} in Scopus Q1"><span class="v">${d.n}</span><span class="bar" style="height:${Math.max(d.n?3:0,Math.round(d.n/mx*H))}px"><i style="height:${d.n?d.q1/d.n*100:0}%"></i></span><span class="y">${d.v}</span></button>`).join('')};
 const heroStats=()=>{const el=$('hstats');if(!el||!members.length)return;const seen=new Map();members.forEach(mb=>(mb.works||[]).forEach(w=>{if(MAIN.has(w[5])&&!seen.has(w[0]))seen.set(w[0],w)}));
   const ws=[...seen.values()];if(!ws.length)return;const yr=new Date().getFullYear(),thisY=ws.filter(w=>w[2]===yr).length;
-  const S=[[members.length,'Faculty members'],[ws.length,'Journal articles and reviews'],[ws.filter(w=>qv(w,'scopus')==='Q1').length,'Papers in Scopus Q1 journals'],[ws.reduce((a,w)=>a+(w[4]||0),0),'Citations to these papers'],[thisY,`Papers published in ${yr}`]];
+  const S=[[ws.length,'Journal articles and reviews'],[ws.filter(w=>qv(w,'scopus')==='Q1').length,'Papers in Scopus Q1 journals'],[ws.reduce((a,w)=>a+(w[4]||0),0),'Citations to these papers'],[thisY,`Papers published in ${yr}`]];
   el.innerHTML=S.map(x=>`<a href="#pubs"><b>${x[0].toLocaleString()}</b><span>${x[1]}</span></a>`).join('');el.hidden=false};
 const render=()=>{
   const years=new Set();members.forEach(m=>(m.works||[]).forEach(w=>w[2]&&years.add(w[2])));

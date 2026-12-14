@@ -87,15 +87,19 @@ for (const m of members) for (const id of oaIds(m)) {
   } catch (e) { console.log(`${m.name}: OpenAlex profile ${id} failed (${e.message})`); }
 }
 
-// Qassim University Medical City (QUMC): any author affiliation (first, second or later), institution or the title.
-const QUMC_RE = [/\bQUMC\b/i, /\bQU\s+Medical\s+City\b/i, /qassim\s+university\s+medical\s+city/i, /university\s+medical\s+city[^;]{0,60}(qassim|qaseem|buraid|buraydah)/i, /(qassim|qaseem|buraid|buraydah)[^;]{0,60}medical\s+city/i, /medical\s+city[^;]{0,60}(qassim|qaseem|buraid|buraydah)/i];
+// Qassim University Medical City (QUMC) counts as a collaboration when it appears in any author affiliation (first, second
+// or later; QUMC, QMC, "Medical City, Qassim University", "Nursing Services Department, Qassim University Medical City"...),
+// or when the title or abstract names it, for example as the study setting.
+const OTHER_MC = /(king|prince|princess|security\s+forces|military|armed\s+forces|hamad|sheikh|shaikh|al[-\s]?noor|al[-\s]?madinah)\b[^,;]{0,40}medical\s+city/i;
+const affQumc = s => String(s || '').split(';').some(seg => /\bQU?MC\b/.test(seg) || /qassim\s+university\s+medical\s+city/i.test(seg) || (/medical\s+city/i.test(seg) && !OTHER_MC.test(seg)));
+const txtQumc = t => /qassim\s+university\s+medical\s+city/i.test(t) || (/\bQU?MC\b/.test(t) && /qassim|buraid|buraydah/i.test(t)) || /medical\s+city[^.]{0,80}(qassim|buraid|buraydah)|(qassim|buraid|buraydah)[^.]{0,80}medical\s+city/i.test(t);
+const absText = inv => { if (!inv) return ''; const a = []; for (const [w, ps] of Object.entries(inv)) for (const p of ps) a[p] = w; return a.join(' '); };
 const isQumc = w => {
-  const txt = [w.display_name || ''];
   for (const au of w.authorships || []) {
-    for (const r of au.raw_affiliation_strings || []) txt.push(r);
-    for (const ins of au.institutions || []) txt.push(ins.display_name || '');
+    if ((au.raw_affiliation_strings || []).some(affQumc)) return 1;
+    if ((au.institutions || []).some(ins => affQumc(ins.display_name))) return 1;
   }
-  return txt.some(t => QUMC_RE.some(re => re.test(t))) ? 1 : 0;
+  return txtQumc(w.display_name || '') || txtQumc(absText(w.abstract_inverted_index)) ? 1 : 0;
 };
 const row = w => {
   const s = (w.primary_location || {}).source || {};
@@ -103,7 +107,7 @@ const row = w => {
   for (const au of w.authorships || []) for (const ins of au.institutions || []) if (PARTNER.has(ins.type) && ins.display_name && !P.has(ins.display_name)) P.set(ins.display_name, ins.type);
   return [sid(w.id), w.display_name || '', w.publication_year || null, String(w.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase(), w.cited_by_count || 0, w.type || '', s.display_name || '', s.issn_l || '', [...P].slice(0, 4).map(([n, t]) => [t, n]), isQumc(w)];
 };
-const SEL = 'id,display_name,publication_year,doi,cited_by_count,type,primary_location,authorships';
+const SEL = 'id,display_name,publication_year,doi,cited_by_count,type,primary_location,authorships,abstract_inverted_index';
 // DOIs the member listed on their ORCID record (catches papers OpenAlex has not linked to the ORCID yet).
 async function orcidDois(o) {
   try {

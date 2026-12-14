@@ -10,7 +10,7 @@
   const UI = {
     en: {
       title: 'Collaboration with Qassim University Medical City (QUMC)',
-      lead: 'Papers by College members where at least one author lists Qassim University Medical City in any of their affiliations (first, second or later), or where the title names it.',
+      lead: 'Papers by College members where at least one author lists Qassim University Medical City (QUMC) in any of their affiliations (first, second or later), or where the title or abstract names it, for example as the study setting.',
       papers: 'Papers with QUMC', share: 'Of all College papers', cites: 'Citations to these papers', members: 'Members involved',
       byYear: 'Papers by year', byMember: 'Members with QUMC papers', list: 'The papers', member: 'Member', dept: 'Department', n: 'Papers', latest: 'Latest',
       all: 'All years', none: 'No papers with a QUMC affiliation were found yet.', pending: 'The QUMC flag is added at the next daily refresh. Run the refresh from GitHub Actions to see the numbers now.',
@@ -18,7 +18,7 @@
     },
     ar: {
       title: 'التعاون مع المدينة الطبية بجامعة القصيم (QUMC)',
-      lead: 'أبحاث أعضاء الكلية التي ذكر فيها مؤلف واحد على الأقل المدينة الطبية بجامعة القصيم في أي من انتماءاته (الأول أو الثاني أو غيرهما)، أو ورد اسمها في العنوان.',
+      lead: 'أبحاث أعضاء الكلية التي ذكر فيها مؤلف واحد على الأقل المدينة الطبية بجامعة القصيم (QUMC) في أي من انتماءاته (الأول أو الثاني أو غيرهما)، أو ورد اسمها في العنوان أو الملخص، مثل مكان إجراء الدراسة.',
       papers: 'أبحاث بالتعاون مع المدينة الطبية', share: 'من إجمالي أبحاث الكلية', cites: 'الاستشهادات بهذه الأبحاث', members: 'الأعضاء المشاركون',
       byYear: 'الأبحاث حسب السنة', byMember: 'الأعضاء أصحاب أبحاث التعاون', list: 'الأبحاث', member: 'العضو', dept: 'القسم', n: 'الأبحاث', latest: 'الأحدث',
       all: 'كل السنوات', none: 'لم يُعثر بعد على أبحاث تذكر المدينة الطبية في الانتماء.', pending: 'تُضاف علامة التعاون مع المدينة الطبية في التحديث اليومي القادم. شغّل التحديث من GitHub Actions لترى الأرقام الآن.',

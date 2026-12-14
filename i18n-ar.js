@@ -13,6 +13,7 @@ const T = {
 "Choose a test": "اختيار الاختبار",
 "Find a partner": "ابحث عن شريك بحثي",
 "Journal finder": "اقتراح مجلة",
+"QUMC collaboration": "التعاون مع المدينة الطبية",
 "FAQ": "الأسئلة الشائعة",
 "Guides": "الأدلة",
 "Resources": "المصادر",

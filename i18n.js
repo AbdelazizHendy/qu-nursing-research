@@ -64,7 +64,7 @@
   const loadDict = () => loading || (loading = new Promise((ok, fail) => {
     if (window.I18N_AR) return ok();
     const s = document.createElement('script');
-    s.src = 'i18n-ar.js?v=6';
+    s.src = 'i18n-ar.js?v=7';
     s.onload = ok;
     s.onerror = () => { loading = null; fail(new Error('dictionary')); };
     document.head.appendChild(s);

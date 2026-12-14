@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <script src="gate.js"></script>
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
+<script>/* numbers always in Western digits, whatever the device language */(()=>{const f=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,o){return f.call(this,l===undefined?"en-US":l,o)}})()</script>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -303,7 +304,7 @@ html.i18n-wait body{visibility:hidden}
 <button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 <div class="navl" id="navl">
 <div class="tabs"><a class="tab" href="#services" data-v="services">Services</a><a class="tab" href="#help" data-v="help">Help and guides</a><a class="tab" href="#publications" data-v="pubs">Faculty publications</a></div>
-<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#jfinder" data-v="services">Journal finder</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#stattest" data-v="services">Choose a test</a><a href="#collab" data-v="pubs">Find a partner</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a></div>
+<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#jfinder" data-v="services">Journal finder</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#stattest" data-v="services">Choose a test</a><a href="#collab" data-v="pubs">Find a partner</a><a href="#qumc" data-v="pubs">QUMC collaboration</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a></div>
 </div>
 <button type="button" class="langb" id="langb" lang="ar">العربية</button>
 </div></nav>
@@ -507,6 +508,8 @@ html.i18n-wait body{visibility:hidden}
 </div></section>
 
 <section data-tab="pubs" class="band" id="collab" translate="no"><div class="wrap" id="clb"></div></section>
+
+<section data-tab="pubs" class="band alt" id="qumc" translate="no"><div class="wrap" id="qmc"></div></section>
 </main>
 
 <footer class="band"><div class="wrap">
@@ -996,6 +999,7 @@ $('plr').addEventListener('click',liveRefresh);
 <script src="stattest.js?v=1"></script>
 <script src="collab.js?v=1"></script>
 <script src="jfinder.js?v=1"></script>
+<script src="qumc.js?v=1"></script>
 <script src="admin.js"></script>
 <script>
 { // Tabs: Services, Help and guides, Faculty publications. Old links (#ask, #faq-scopus, #pubs …) open the right tab.

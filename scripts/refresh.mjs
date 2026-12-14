@@ -87,11 +87,21 @@ for (const m of members) for (const id of oaIds(m)) {
   } catch (e) { console.log(`${m.name}: OpenAlex profile ${id} failed (${e.message})`); }
 }
 
+// Qassim University Medical City (QUMC): any author affiliation (first, second or later), institution or the title.
+const QUMC_RE = [/\bQUMC\b/i, /\bQU\s+Medical\s+City\b/i, /qassim\s+university\s+medical\s+city/i, /university\s+medical\s+city[^;]{0,60}(qassim|qaseem|buraid|buraydah)/i, /(qassim|qaseem|buraid|buraydah)[^;]{0,60}medical\s+city/i, /medical\s+city[^;]{0,60}(qassim|qaseem|buraid|buraydah)/i];
+const isQumc = w => {
+  const txt = [w.display_name || ''];
+  for (const au of w.authorships || []) {
+    for (const r of au.raw_affiliation_strings || []) txt.push(r);
+    for (const ins of au.institutions || []) txt.push(ins.display_name || '');
+  }
+  return txt.some(t => QUMC_RE.some(re => re.test(t))) ? 1 : 0;
+};
 const row = w => {
   const s = (w.primary_location || {}).source || {};
   const P = new Map();
   for (const au of w.authorships || []) for (const ins of au.institutions || []) if (PARTNER.has(ins.type) && ins.display_name && !P.has(ins.display_name)) P.set(ins.display_name, ins.type);
-  return [sid(w.id), w.display_name || '', w.publication_year || null, String(w.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase(), w.cited_by_count || 0, w.type || '', s.display_name || '', s.issn_l || '', [...P].slice(0, 4).map(([n, t]) => [t, n])];
+  return [sid(w.id), w.display_name || '', w.publication_year || null, String(w.doi || '').replace(/^https?:\/\/doi\.org\//i, '').toLowerCase(), w.cited_by_count || 0, w.type || '', s.display_name || '', s.issn_l || '', [...P].slice(0, 4).map(([n, t]) => [t, n]), isQumc(w)];
 };
 const SEL = 'id,display_name,publication_year,doi,cited_by_count,type,primary_location,authorships';
 // DOIs the member listed on their ORCID record (catches papers OpenAlex has not linked to the ORCID yet).
@@ -170,4 +180,7 @@ for (const a of Object.values(out.authors)) for (const w of a.works) {
 if (members.length && Object.keys(out.authors).length === 0) { console.log('Nothing fetched; leaving files unchanged.'); process.exit(1); }
 await writeFile('data/site.enc', JSON.stringify(encrypt({ works: out, journals, ref: refObj })));
 for (const f of ['data/works.json', 'data/journals.json', 'refjournals.json', 'data/journal-additions.json']) { try { await unlink(f); } catch {} } // no plain copies in the repository
+{ const seen = new Map(); for (const a of Object.values(out.authors)) for (const r of a.works || []) if (r[9]) seen.set(r[3] || r[0], r[2]);
+  const by = {}; for (const y of seen.values()) by[y || '?'] = (by[y || '?'] || 0) + 1;
+  console.log(`QUMC collaboration papers: ${seen.size} (${Object.entries(by).sort().map(([y, n]) => `${y}: ${n}`).join(', ')})`); }
 console.log(`Done: ${Object.keys(out.authors).length} members, ${failed} failed, ${added} new journals classified.`);

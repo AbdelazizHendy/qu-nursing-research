@@ -66,7 +66,7 @@ nav .wrap{flex-wrap:nowrap;gap:12px}
 .langb:hover{background:var(--pru);color:#fff}
 .mnu{display:none}
 [data-tab]{display:none}
-body[data-view=services] [data-tab=services],body[data-view=help] [data-tab=help],body[data-view=pubs] [data-tab=pubs]{display:block}
+body[data-view=services] [data-tab=services],body[data-view=help] [data-tab=help],body[data-view=pubs] [data-tab=pubs],body[data-view=students] [data-tab=students]{display:block}
 .hero.mini{padding-block:clamp(26px,3.6vw,48px)}
 .hero.mini h1{font-size:clamp(30px,4.4vw,44px)}
 @media(max-width:600px){.navl{flex-direction:column}.unit{display:none}.plate img{height:40px}.mnu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}.navl{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:6px 0 4px}nav.open .navl{display:flex}nav .wrap{flex-wrap:wrap}.mnu{order:0}.langb{order:1;margin-inline-start:auto}.navl{order:2;flex-basis:100%}.tabs{flex-direction:column;background:none;border:0;padding:0}.tabs a.tab{padding:12px 10px;font-size:16px}.subl{flex-direction:column;gap:0;padding-inline-start:12px;border-inline-start:3px solid var(--line);margin:4px 0 8px}.subl a{padding:10px 4px;font-size:15px}}
@@ -305,8 +305,8 @@ html.i18n-wait body{visibility:hidden}
 <nav aria-label="Main"><div class="wrap">
 <button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 <div class="navl" id="navl">
-<div class="tabs"><a class="tab" href="#services" data-v="services">Services</a><a class="tab" href="#help" data-v="help">Help and guides</a><a class="tab" href="#publications" data-v="pubs">Faculty publications</a></div>
-<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#jfinder" data-v="services">Journal finder</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#grants" data-v="services">Grants</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#stattest" data-v="services">Choose a test</a><a href="#collab" data-v="pubs">Find a partner</a><a href="#qumc" data-v="pubs">QUMC collaboration</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a></div>
+<div class="tabs"><a class="tab" href="#services" data-v="services">Services</a><a class="tab" href="#help" data-v="help">Help and guides</a><a class="tab" href="#publications" data-v="pubs">Faculty publications</a><a class="tab" href="#students" data-v="students">Students</a></div>
+<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#jfinder" data-v="services">Journal finder</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#grants" data-v="services">Grants</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#stattest" data-v="services">Choose a test</a><a href="#collab" data-v="pubs">Find a partner</a><a href="#qumc" data-v="pubs">QUMC collaboration</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a><a href="#stu-path" data-v="students">First project</a><a href="#stu-good" data-v="students">Good practice</a><a href="#stu-help" data-v="students">Get help</a></div>
 </div>
 <button type="button" class="langb" id="langb" lang="ar">العربية</button>
 </div></nav>
@@ -327,6 +327,12 @@ html.i18n-wait body{visibility:hidden}
 <h1>Help and guides</h1>
 <p>Detailed answers to the questions faculty ask most, short checklists for the tasks that slow papers down, and the trusted tools for every step of a study.</p>
 <div class="ctas"><a class="cta ghost" href="#faq">Frequently asked questions</a><a class="cta ghost" href="#guides">Step-by-step guides</a><a class="cta ghost" href="#resources">Resources and tools</a></div>
+</div></header>
+<header class="hero mini band" data-tab="students"><div class="wrap">
+<div class="meta">College of Nursing · Qassim University</div>
+<h1>Students and junior researchers</h1>
+<p>A simple path for your first research project, from the first idea to a poster or a published paper, with the Unit's tools at every step.</p>
+<div class="ctas"><a class="cta ghost" href="#stu-path">Your first project</a><a class="cta ghost" href="#stu-good">Good research practice</a><a class="cta ghost" href="#stu-help">Where to get help</a></div>
 </div></header>
 <header class="hero mini band" data-tab="pubs"><div class="wrap">
 <div class="meta">College of Nursing · Qassim University</div>
@@ -469,6 +475,24 @@ html.i18n-wait body{visibility:hidden}
 <h2>Resources and tools</h2>
 <p class="lead">Trusted tools for choosing and checking journals, finding literature, running reviews and statistics, and reporting studies. Each publisher's finder suggests only that publisher's journals, so try several. Qassim University subscriptions give faculty access to Scopus and ScienceDirect through Elsevier. Templates are available from the Unit on request.</p>
 <div class="res" id="rl"></div>
+</div></section>
+
+<section data-tab="students" class="band" id="stu-path"><div class="wrap">
+<h2>Your first research project</h2>
+<p class="lead">Five steps that most student projects follow. Work through them with your supervisor.</p>
+<div class="guides"><div class="g"><h3>1. From an idea to a research question</h3><p class="sub">Start small: one clear question you can answer in the time you have.</p><ol><li>Pick a problem you have seen in clinical practice or in class</li><li>Read 5 to 10 recent papers on it to see what is already known</li><li>Narrow it to one population, one setting and one outcome</li><li>Write it as a question, for example with PICO (Population, Intervention, Comparison, Outcome)</li><li>Check it with your supervisor before you go further</li></ol></div><div class="g"><h3>2. Write a one-page proposal</h3><p class="sub">Your supervisor and the ethics committee will ask for these parts.</p><ol><li>Title and the research question</li><li>Why it matters: 3 to 5 sentences with references</li><li>Design, setting and who will take part</li><li>Sample size and how you will choose participants</li><li>The tool you will use to collect data, and whether it is validated</li><li>How you will analyse the data</li><li>A simple timeline</li></ol></div><div class="g"><h3>3. Get ethics approval before you start</h3><p class="sub">No data collection, not even a pilot, before approval.</p><ol><li>Prepare the protocol, the data collection tool and the consent form</li><li>Ask permission from the hospital or college where you will collect data</li><li>Submit to the university's research ethics committee with your supervisor</li><li>Keep the approval number: you will need it in your paper</li></ol></div><div class="g"><h3>4. Collect and analyse your data</h3><p class="sub">Plan the analysis before the first questionnaire goes out.</p><ol><li>Work out your sample size with the Unit's calculator</li><li>Enter data in Excel or SPSS with a codebook for every variable</li><li>Keep participants' names out of the data file</li><li>Choose your statistical test with the Unit's test chooser</li><li>Book a statistics consultation if you are unsure</li></ol></div><div class="g"><h3>5. Write it up and share it</h3><p class="sub">Turn your project into a poster, an abstract or a paper.</p><ol><li>Follow the reporting checklist for your design (STROBE, CONSORT or PRISMA)</li><li>Present a poster or abstract at a student or nursing conference</li><li>Choose a journal with your supervisor and check it in the journal checker</li><li>Run a plagiarism and AI check through the Unit before you submit</li></ol></div></div>
+</div></section>
+
+<section data-tab="students" class="band alt" id="stu-good"><div class="wrap">
+<h2>Good research practice</h2>
+<p class="lead">Habits that keep your work honest and save you trouble later.</p>
+<ul class="gck"><li>Write in your own words and cite every source you use.</li><li>If you use an AI tool, use it to help, not to write for you, and say so as the journal asks.</li><li>Never send your paper to a journal that emailed you first or promises fast publication for a fee.</li><li>Protect participants: keep consent forms and data files safe and anonymous.</li><li>Agree on authorship and author order with your supervisor at the start.</li><li>Keep a copy of every version of your proposal, data and manuscript.</li></ul>
+</div></section>
+
+<section data-tab="students" class="band" id="stu-help"><div class="wrap">
+<h2>Where to get help</h2>
+<p class="lead">The Unit's tools work for students too.</p>
+<div class="res"><div><ul><li><a href="#collab">Find a supervisor or partner</a><span>See which faculty members have published on your topic.</span></li><li><a href="#samplesize">Sample size calculator</a><span>Work out how many participants you need.</span></li><li><a href="#stattest">Choose a statistical test</a><span>Answer a few questions to find the right test.</span></li></ul></div><div><ul><li><a href="#check">Journal checker</a><span>Check whether a journal is indexed and its quartile.</span></li><li><a href="#ithenticate">Plagiarism and AI check</a><span>Ask the Unit to check your manuscript before you submit.</span></li><li><a href="#ask">Ask the Unit</a><span>Send any research or statistics question; we reply within 72 hours on business days.</span></li></ul></div></div>
 </div></section>
 
 <section data-tab="pubs" class="band alt" id="pubs"><div class="wrap">
@@ -1014,7 +1038,7 @@ $('plr').addEventListener('click',liveRefresh);
 <script src="admin.js"></script>
 <script>
 { // Tabs: Services, Help and guides, Faculty publications. Old links (#ask, #faq-scopus, #pubs …) open the right tab.
-const alias={'#services':'services','#help':'help','#publications':'pubs','#pubs':'pubs'};
+const alias={'#services':'services','#help':'help','#publications':'pubs','#pubs':'pubs','#students':'students'};
 const nav=document.querySelector('nav'),mb=nav.querySelector('.mnu');
 const setView=v=>{document.body.dataset.view=v;
   nav.querySelectorAll('.tab').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});

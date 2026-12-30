@@ -121,6 +121,7 @@ details.lst>summary::after{display:none!important;content:none!important}
 details.lst[open]>summary{background:var(--pru);color:#fff}
 details.lst .sc,details.lst[open] .so{display:none}details.lst[open] .sc{display:inline}
 @media(max-width:600px){.prio{grid-template-columns:repeat(2,minmax(0,1fr))}.prio b{font-size:22px}.prio span{font-size:13px}}
+#pw .mu{color:var(--mute);font-size:12px}
 .pp{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;color:#fff;white-space:nowrap}
 .jres{display:grid;gap:10px;margin-top:12px}
 .jc{border:1px solid var(--line);border-left:4px solid var(--pru);border-radius:10px;padding:12px 14px;background:var(--bg)}
@@ -202,6 +203,8 @@ details[open] summary::after{content:"–"}
 .res li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .res li a{font-weight:600}
 .res li span{display:block;color:var(--mute);font-size:14px}
+#ack label[hidden]{display:none}
+.ackout{border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--panel);font-size:15px;line-height:1.55;margin-bottom:8px;direction:ltr;text-align:left}
 .gck{list-style:none;padding:0;margin:0;max-width:860px}.gck li{position:relative;padding:7px 0 7px 28px;font-size:15px}.gck li::before{content:"✓";position:absolute;left:4px;top:6px;color:var(--pru);font-weight:700}
 html[dir=rtl] .gck li{padding:7px 28px 7px 0}html[dir=rtl] .gck li::before{left:auto;right:4px}
 .pctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:14px 0 18px}
@@ -306,7 +309,7 @@ html.i18n-wait body{visibility:hidden}
 <button type="button" class="mnu" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
 <div class="navl" id="navl">
 <div class="tabs"><a class="tab" href="#services" data-v="services">Services</a><a class="tab" href="#help" data-v="help">Help and guides</a><a class="tab" href="#publications" data-v="pubs">Faculty publications</a><a class="tab" href="#students" data-v="students">Students</a></div>
-<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#jfinder" data-v="services">Journal finder</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#grants" data-v="services">Grants</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#stattest" data-v="services">Choose a test</a><a href="#collab" data-v="pubs">Find a partner</a><a href="#qumc" data-v="pubs">QUMC collaboration</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#resources" data-v="help">Resources</a><a href="#stu-path" data-v="students">First project</a><a href="#stu-good" data-v="students">Good practice</a><a href="#stu-help" data-v="students">Get help</a></div>
+<div class="subl"><a href="#check" data-v="services">Journal checker</a><a href="#jfinder" data-v="services">Journal finder</a><a href="#ask" data-v="services">Ask the Unit</a><a href="#grants" data-v="services">Grants</a><a href="#ack" data-v="services">Acknowledgement</a><a href="#ithenticate" data-v="services">iThenticate check</a><a href="#samplesize" data-v="services">Sample size</a><a href="#stattest" data-v="services">Choose a test</a><a href="#collab" data-v="pubs">Find a partner</a><a href="#qumc" data-v="pubs">QUMC collaboration</a><a href="#faq" data-v="help">FAQ</a><a href="#guides" data-v="help">Guides</a><a href="#profiles" data-v="help">Profiles</a><a href="#resources" data-v="help">Resources</a><a href="#stu-path" data-v="students">First project</a><a href="#stu-good" data-v="students">Good practice</a><a href="#stu-help" data-v="students">Get help</a></div>
 </div>
 <button type="button" class="langb" id="langb" lang="ar">العربية</button>
 </div></nav>
@@ -408,7 +411,33 @@ html.i18n-wait body{visibility:hidden}
 <p class="note">Questions about a proposal? <a href="#ask">Ask the Unit</a>.</p>
 </div></section>
 
-<section data-tab="services" class="band alt" id="ithenticate"><div class="wrap ith">
+<section data-tab="services" class="band alt" id="ack"><div class="wrap ith">
+<div>
+<h2>Acknowledgement and affiliation writer</h2>
+<p class="lead">Many papers lose Deanship support because the acknowledgement or the affiliation is not written in the required wording. Fill in the form and copy the exact text into your paper.</p>
+<p class="note">The wording follows the formats on the Deanship of Graduate Studies and Scientific Research pages. If your grant contract gives a different wording, use the contract's wording.</p>
+</div>
+<div>
+<div class="row">
+<label for="aty">Support<select id="aty"><option value="grant">Research grant from the Deanship</option><option value="apc">Publication fee support</option></select></label>
+<label for="ano" id="anol"><span>Grant or project number</span><input id="ano" placeholder="e.g. QU-ND95-2025-2026" autocomplete="off" translate="no"></label>
+<label for="ayr" id="ayrl" hidden><span>Year of support</span><input id="ayr" inputmode="numeric" maxlength="4" translate="no"></label>
+</div>
+<div class="row">
+<label for="adp">Department<select id="adp"><option>Department of Community, Psychiatric and Mental Health Nursing</option><option>Department of Medical Surgical Nursing</option><option>Department of Maternity and Child Health Nursing</option><option>Department of Nursing Education</option><option>Other</option></select></label>
+<label for="awho">Authors<select id="awho"><option value="many">More than one author</option><option value="one">One author</option></select></label>
+</div>
+<h3 style="margin:18px 0 6px">Acknowledgement</h3>
+<div class="ackout" id="aack" translate="no"></div>
+<button type="button" class="btn2" data-copy="aack">Copy acknowledgement</button>
+<h3 style="margin:18px 0 6px">Affiliation</h3>
+<div class="ackout" id="aaff" translate="no"></div>
+<button type="button" class="btn2" data-copy="aaff">Copy affiliation</button>
+<p class="note" id="acpn" role="status"></p>
+</div>
+</div></section>
+
+<section data-tab="services" class="band" id="ithenticate"><div class="wrap ith">
 <div>
 <h2>Ask the Unit to check plagiarism and AI writing</h2>
 <p class="lead">The Unit has access to <b>iThenticate</b>. Upload your manuscript here and the Unit runs the similarity check and AI-writing detection for you, then emails you the full report.</p>
@@ -448,11 +477,19 @@ html.i18n-wait body{visibility:hidden}
 </div>
 </div></section>
 
-<section data-tab="services" class="band" id="samplesize" translate="no"><div class="wrap" id="ssz"></div></section>
+<section data-tab="services" class="band alt" id="samplesize" translate="no"><div class="wrap" id="ssz"></div></section>
 
-<section data-tab="services" class="band alt" id="stattest" translate="no"><div class="wrap" id="stc"></div></section>
+<section data-tab="services" class="band" id="stattest" translate="no"><div class="wrap" id="stc"></div></section>
 
-<section data-tab="services" class="band" id="jfinder" translate="no"><div class="wrap" id="jfd"></div></section>
+<section data-tab="services" class="band alt" id="jfinder" translate="no"><div class="wrap" id="jfd"></div></section>
+
+<section data-tab="help" class="band alt" id="profiles"><div class="wrap">
+<h2>Set up and link your researcher profiles</h2>
+<p class="lead">Complete, linked profiles make sure every paper you publish is counted for you and for the University, on this platform too.</p>
+<div class="guides"><div class="g"><h3><a href="https://orcid.org/register" target="_blank" rel="noopener">ORCID</a></h3><p class="sub">Your permanent researcher ID, and the source this platform reads your papers from.</p><ol><li>Register at orcid.org with your university email, and make your record public</li><li>Add Employment: Qassim University, College of Nursing, with your department</li><li>Turn on automatic updates from Crossref and Scopus so new papers are added for you</li><li>Add any missing paper with Add works → Search & link, or by its DOI</li><li>Give your ORCID iD every time you submit a paper</li></ol></div><div class="g"><h3><a href="https://www.scopus.com/freelookup/form/author.uri" target="_blank" rel="noopener">Scopus Author ID</a></h3><p class="sub">Created by Scopus when you publish; you cannot register for it, only correct it.</p><ol><li>Search your name in Scopus Author Search and open your profile</li><li>If your papers are split across two profiles, ask Scopus to merge them with the Author Feedback Wizard</li><li>Correct your affiliation to Qassim University in the same wizard</li><li>Connect the profile to ORCID so both stay the same</li></ol></div><div class="g"><h3><a href="https://www.webofscience.com/wos/author/search" target="_blank" rel="noopener">Web of Science ResearcherID</a></h3><p class="sub">Your profile in Web of Science (it replaced Publons).</p><ol><li>Sign in to Web of Science with your university account and open My researcher profile</li><li>Claim your papers and remove any that are not yours</li><li>Link the profile to ORCID and choose to send your papers there</li><li>Add your peer reviews so they appear on your profile</li></ol></div><div class="g"><h3><a href="https://scholar.google.com/citations" target="_blank" rel="noopener">Google Scholar</a></h3><p class="sub">Shows your citations and h-index to anyone who searches your name.</p><ol><li>Create a profile with your @qu.edu.sa email so it shows as verified</li><li>Write your affiliation as Qassim University, College of Nursing</li><li>Add your papers, and remove any that belong to someone else</li><li>Choose to review updates before they are added, so wrong papers do not slip in</li><li>Make the profile public</li></ol></div><div class="g"><h3><a href="https://www.researchgate.net/signup" target="_blank" rel="noopener">ResearchGate</a></h3><p class="sub">A network to share your work and follow other researchers.</p><ol><li>Join with your university email and choose Qassim University as your institution</li><li>Confirm the papers ResearchGate suggests as yours</li><li>Upload the full text only when the journal's licence allows it</li></ol></div></div>
+<h3 style="margin:26px 0 6px">Link them together</h3>
+<ul class="gck"><li>Use the same form of your name on every profile, for example Abdelaziz Hendy.</li><li>Put your ORCID iD on your Scopus, Web of Science and Google Scholar profiles and in your email signature.</li><li>Write your affiliation the same way everywhere: Department, College of Nursing, Qassim University, Saudi Arabia.</li><li>Check your profiles twice a year, and after each new paper.</li></ul>
+</div></section>
 
 <section data-tab="help" class="band" id="faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
@@ -504,7 +541,9 @@ html.i18n-wait body{visibility:hidden}
 <label for="pd">Department<select id="pd"><option value="">All departments</option></select></label>
 <label for="pm">Member<select id="pm"><option value="">All members</option></select></label>
 <label for="pp">National priority<select id="pp"><option value="">All priorities</option><option>Health and Wellness</option><option>Sustainable Environment and Supply of Essential Needs</option><option>Economies of the Future</option><option>Energy and Industrial Leadership</option></select></label>
+<label for="pf">Funding<select id="pf"><option value="">All papers</option><option value="qu">Funded by Qassim University</option><option value="sa">Other Saudi funding</option><option value="intl">International funding</option><option value="any">Any funding</option><option value="none">No funding listed</option></select></label>
 <label class="chkl" for="pt"><input type="checkbox" id="pt" checked> Journal articles and reviews only</label>
+<p class="note" style="flex-basis:100%;margin:0">Funding comes from each paper's funding statement and acknowledgements as indexed by OpenAlex, with the funder's country. A paper with no funder listed may still have been funded, so check the paper itself before reporting.</p>
 </div>
 <p class="note" id="pscope" style="margin:0 0 12px"></p>
 <div class="tiles" id="ptiles"></div>
@@ -858,9 +897,13 @@ const PRI=[['Sustainable Environment and Supply of Essential Needs','Environment
  ['Health and Wellness','Health','#b4232c',null]];
 const prioOf=w=>{if(w.p)return w.p;const t=w[1]||'';for(const p of PRI)if(!p[3]||p[3](t))return w.p=p[0]};
 const PC=Object.fromEntries(PRI.map(p=>[p[0],p]));
-const keep=w=>{const y=$('py').value,only=$('pt').checked,pr=$('pp').value;return !(y&&String(w[2])!==y)&&!(only&&!MAIN.has(w[5]))&&!(pr&&prioOf(w)!==pr)};
-const blank=()=>({scopus:{Q1:0,Q2:0,Q3:0,Q4:0,NI:0,'':0},wos:{Q1:0,Q2:0,Q3:0,Q4:0,NI:0,'':0},none:0,unset:0,n:0,ci:0});
-const add=(c,w)=>{const s=qv(w,'scopus'),o=qv(w,'wos');c.scopus[s]++;c.wos[o]++;c.n++;c.ci+=+w[4]||0;if(s==='NI'&&o==='NI')c.none++;if(!s||!o)c.unset++};
+const FUND=w=>{if(w.f)return w.f;const a=Array.isArray(w[10])?w[10]:[],qu=f=>/qassim/i.test(f[0]||'');return w.f={a,q:a.filter(qu),s:a.filter(f=>!qu(f)&&f[1]==='SA'),i:a.filter(f=>!qu(f)&&f[1]!=='SA')}};
+const fundOk=(w,v)=>{if(!v)return true;const f=FUND(w);return v==='qu'?f.q.length>0:v==='sa'?f.s.length>0:v==='intl'?f.i.length>0:v==='any'?f.a.length>0:f.a.length===0};
+const fundCell=w=>{const f=FUND(w);if(!f.a.length)return '<span class="mu">—</span>';const L=[...f.q.map(x=>`<b>${esc(x[0])}</b>`),...f.s.map(x=>`${esc(x[0])} <span class="mu">(Saudi)</span>`),...f.i.map(x=>`${esc(x[0])}${x[1]?` <span class="mu">(${esc(x[1])})</span>`:''}`)];return L.slice(0,3).join('<br>')+(L.length>3?`<br><span class="mu">+${L.length-3} more</span>`:'')};
+const fundTxt=w=>FUND(w).a.map(f=>f[0]+(f[1]?' ('+f[1]+')':'')+(f[2]?' ['+f[2]+']':'')).join('; ');
+const keep=w=>{const y=$('py').value,only=$('pt').checked,pr=$('pp').value;return !(y&&String(w[2])!==y)&&!(only&&!MAIN.has(w[5]))&&!(pr&&prioOf(w)!==pr)&&fundOk(w,$('pf').value)};
+const blank=()=>({scopus:{Q1:0,Q2:0,Q3:0,Q4:0,NI:0,'':0},wos:{Q1:0,Q2:0,Q3:0,Q4:0,NI:0,'':0},none:0,unset:0,n:0,ci:0,fq:0,fs:0,fi:0});
+const add=(c,w)=>{const s=qv(w,'scopus'),o=qv(w,'wos');c.scopus[s]++;c.wos[o]++;c.n++;c.ci+=+w[4]||0;{const f=FUND(w);if(f.q.length)c.fq++;if(f.s.length)c.fs++;if(f.i.length)c.fi++}if(s==='NI'&&o==='NI')c.none++;if(!s||!o)c.unset++};
 
 const inD=mb=>{const d=$('pd').value;return !d||(mb.dept||'Department not set')===d};
 const rowsAll=()=>{const m=$('pm').value,seen=new Map();
@@ -884,7 +927,7 @@ const render=()=>{
   const pm=$('pm'),mv=pm.value;pm.innerHTML='<option value="">All members</option>'+members.filter(inD).map(m=>`<option value="${esc(m.orcid)}"${m.orcid===mv?' selected':''}>${esc(m.name)}</option>`).join('');
   const rows=rowsAll(),c=blank();rows.forEach(r=>add(c,r.w));
   const inS=c.n-c.scopus.NI-c.scopus[''],inW=c.n-c.wos.NI-c.wos[''];const TR={'Top 1%':1,'Top 5%':5,'Top 10%':10},best=w=>Math.min(TR[jf(w,'wosTop')]||99,TR[jf(w,'scopusTop')]||99),inTop=p=>rows.filter(r=>best(r.w)<=p).length;
-  $('ptiles').innerHTML=[['Publications',c.n,''],['Indexed in Scopus',inS,'q2'],['Indexed in Web of Science',inW,'q2'],['In Top 10% journals (WoS or Scopus)',inTop(10),'q1'],['In Top 5% journals',inTop(5),'q1'],['In Top 1% journals',inTop(1),'q1'],['Not indexed in either',c.none,''],...(c.unset?[['Quartile not set yet',c.unset,'']]:[]),[$('py').value?`Citations to papers published in ${$('py').value}`:'Citations to these papers',c.ci,'']].map(x=>`<div class="tile ${x[2]}"><b>${x[1].toLocaleString()}</b><span>${x[0]}</span></div>`).join('');
+  $('ptiles').innerHTML=[['Publications',c.n,''],['Indexed in Scopus',inS,'q2'],['Indexed in Web of Science',inW,'q2'],['In Top 10% journals (WoS or Scopus)',inTop(10),'q1'],['In Top 5% journals',inTop(5),'q1'],['In Top 1% journals',inTop(1),'q1'],['Funded by Qassim University',c.fq,'q2'],['Other Saudi funding',c.fs,''],['International funding',c.fi,''],['Not indexed in either',c.none,''],...(c.unset?[['Quartile not set yet',c.unset,'']]:[]),[$('py').value?`Citations to papers published in ${$('py').value}`:'Citations to these papers',c.ci,'']].map(x=>`<div class="tile ${x[2]}"><b>${x[1].toLocaleString()}</b><span>${x[0]}</span></div>`).join('');
   $('pq').innerHTML=IDX.map(([k,l])=>{const t=c.n||1;return `<div class="qrow"><b>${l}</b><div class="qbar">${[...QS,'NI',''].filter(q=>c[k][q]).map(q=>`<i style="width:${c[k][q]/t*100}%;background:${QC[q]}"></i>`).join('')}</div><div class="qleg">${QS.map(q=>`<span><i style="background:${QC[q]}"></i>${q} <b>${c[k][q]}</b></span>`).join('')}<span><i style="background:${QC.NI}"></i>Not indexed <b>${c[k].NI}</b></span><span><i style="background:${QC['']}"></i>Not set <b>${c[k]['']}</b></span></div></div>`}).join('');
   {const pr=$('pp').value,base=(()=>{const m=$('pm').value,y=$('py').value,only=$('pt').checked,seen=new Map();for(const mb of members){if(m&&mb.orcid!==m)continue;if(!inD(mb))continue;for(const w of (mb.works||[])){if(only&&!MAIN.has(w[5]))continue;if(!seen.has(w[0]))seen.set(w[0],w)}}return [...seen.values()]})();
    const y=$('py').value,cnt=Object.fromEntries(PRI.map(p=>[p[0],0]));base.filter(w=>!y||String(w[2])===y).forEach(w=>cnt[prioOf(w)]++);const tot=Object.values(cnt).reduce((a,b)=>a+b,0)||1;
@@ -900,8 +943,8 @@ const render=()=>{
   const mrows=members.filter(inD).map(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});return {m,x}}).sort((a,b)=>b.x.n-a.x.n||b.x.ci-a.x.ci||a.m.name.localeCompare(b.m.name));
   const qcells=(x,k)=>QS.map(q=>`<td class="n">${x[k][q]}</td>`).join('');const hasNone=mrows.some(r=>r.x.none),hasUnset=mrows.some(r=>r.x.unset);
   const shortDept=shortD;
-  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th>${hasNone?'<th rowspan="2" class="n">Not indexed</th>':''}${hasUnset?'<th rowspan="2" class="n">Not set</th>':''}<th rowspan="2" class="n">Citations</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
-    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td title="${esc(r.m.dept||'')}" style="white-space:nowrap">${esc(shortDept(r.m.dept))}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}${hasNone?`<td class="n">${r.x.none}</td>`:''}${hasUnset?`<td class="n">${r.x.unset}</td>`:''}<td class="n">${r.x.ci.toLocaleString()}</td></tr>`).join(''):'<tr><td colspan="15">No members yet.</td></tr>')+'</tbody>';
+  $('pmt').innerHTML=`<thead><tr><th rowspan="2">Member</th><th rowspan="2">Department</th><th rowspan="2" class="n">Total</th><th colspan="4" class="grp">Scopus</th><th colspan="4" class="grp">Web of Science</th>${hasNone?'<th rowspan="2" class="n">Not indexed</th>':''}${hasUnset?'<th rowspan="2" class="n">Not set</th>':''}<th rowspan="2" class="n">QU funded</th><th rowspan="2" class="n">Citations</th></tr><tr>`+QS.map(q=>`<th class="n">${q}</th>`).join('')+QS.map(q=>`<th class="n">${q}</th>`).join('')+'</tr></thead><tbody>'+
+    (mrows.length?mrows.map(r=>`<tr class="${r.m.orcid===$('pm').value?'sel':''}"><td><button class="lk" data-o="${esc(r.m.orcid)}">${esc(r.m.name)}</button></td><td title="${esc(r.m.dept||'')}" style="white-space:nowrap">${esc(shortDept(r.m.dept))}</td><td class="n">${r.x.n}</td>${qcells(r.x,'scopus')}${qcells(r.x,'wos')}${hasNone?`<td class="n">${r.x.none}</td>`:''}${hasUnset?`<td class="n">${r.x.unset}</td>`:''}<td class="n">${r.x.fq}</td><td class="n">${r.x.ci.toLocaleString()}</td></tr>`).join(''):'<tr><td colspan="15">No members yet.</td></tr>')+'</tbody>';
   const sorted=rows.sort((a,b)=>(b.w[2]||0)-(a.w[2]||0)||(b.w[4]||0)-(a.w[4]||0)),shown=sorted.slice(0,400);
   const mname=$('pm').value?(members.find(m=>m.orcid===$('pm').value)||{}).name:'';
   $('pwh').textContent=(mname?mname+' · ':'')+'Publications ('+c.n+')';
@@ -910,9 +953,9 @@ const render=()=>{
    const what=only?'journal articles and reviews':'all types of output (journal articles, reviews, conference papers, book chapters, letters, preprints and others)';
    const s=`What “publications” means here: ${c.n.toLocaleString()} ${what} by ${who}, ${y?'published in '+y:'from all years'}${pr?', under '+pr:''}. Co-authored papers count once. Includes papers from before joining Qassim University.`;
    $('pscope').textContent=s;$('pscope2').textContent=`These are the ${c.n.toLocaleString()} papers counted in the totals above, newest first. Click a title to open the paper.`;}
-  $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th class="n">Cited</th><th>Faculty authors</th>'+(window.SRU_ADMIN?'<th>Admin</th>':'')+'</tr></thead><tbody>'+
+  $('pw').innerHTML='<thead><tr><th class="n">Year</th><th>Title</th><th>Journal</th><th>Scopus</th><th>WoS</th><th>Priority</th><th>Funding</th><th class="n">Cited</th><th>Faculty authors</th>'+(window.SRU_ADMIN?'<th>Admin</th>':'')+'</tr></thead><tbody>'+
     shown.map(r=>{const w=r.w,doi=String(w[3]||''),href=/^10\.\S+$/.test(doi)?'https://doi.org/'+encodeURI(doi):'';
-      return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td>${window.SRU_ADMIN?`<td><button type="button" class="rmw" data-id="${esc(w[0])}" data-doi="${esc(doi)}" data-o="${esc(r.o.join(' '))}" data-t="${esc(w[1])}">Remove</button></td>`:''}</tr>`}).join('')+'</tbody>';
+      return `<tr><td class="n">${esc(w[2])}</td><td>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(w[1])}</a>`:esc(w[1])}</td><td>${esc(w[6])}</td><td style="white-space:nowrap">${badge(qv(w,'scopus'))}${tb(jf(w,'scopusTop'))}</td><td style="white-space:nowrap">${badge(qv(w,'wos'))}${tb(jf(w,'wosTop'))}</td><td><span class="pp" style="background:${PC[prioOf(w)][2]}">${esc(PC[prioOf(w)][1])}</span></td><td style="font-size:13px;min-width:150px">${fundCell(w)}</td><td class="n">${esc(w[4])}</td><td>${esc(r.by.join(', '))}</td>${window.SRU_ADMIN?`<td><button type="button" class="rmw" data-id="${esc(w[0])}" data-doi="${esc(doi)}" data-o="${esc(r.o.join(' '))}" data-t="${esc(w[1])}">Remove</button></td>`:''}</tr>`}).join('')+'</tbody>';
   $('pwn').textContent=(c.n>shown.length?`Showing the ${shown.length} most recent of ${c.n}. Filter by year or member to see the rest. `:'')+'NI = not indexed. — = not set yet. Citations are the all-time citations to the papers counted here, with a co-authored paper counted once; the same number appears at the top of the page, in the tiles and in the tables. Members with the same number of papers are ordered by citations.';
   yearChart();
   renderRegistry();
@@ -936,7 +979,7 @@ const journalName=i=>{for(const m of members)for(const w of (m.works||[]))if(w[7
 $('py').addEventListener('change',render);
 $('pyc').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;$('py').value=$('py').value===b.dataset.y?'':b.dataset.y;render()});
 $('pd').addEventListener('change',()=>{$('pm').value='';render()});
-$('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pm').addEventListener('change',()=>{if($('pm').value)$('pwd').open=true;render()});$('pp').addEventListener('change',render);
+$('pdt').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('pd').value=$('pd').value===b.dataset.d?'':b.dataset.d;$('pm').value='';render()});$('pt').addEventListener('change',render);$('pf').addEventListener('change',render);$('pm').addEventListener('change',()=>{if($('pm').value)$('pwd').open=true;render()});$('pp').addEventListener('change',render);
 $('ppr').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;$('pp').value=$('pp').value===b.dataset.p?'':b.dataset.p;render()});
 $('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$('pm').value=$('pm').value===b.dataset.o?'':b.dataset.o;if($('pm').value)$('pwd').open=true;render();$('pwh').scrollIntoView({block:'start'})});
 
@@ -945,10 +988,10 @@ $('pmt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b
 
 const csv=a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',');
 const copy=async t=>{try{await navigator.clipboard.writeText(t);$('pcsvn').textContent='Copied. Paste into Excel.'}catch(err){$('pcsvn').textContent='Copy was blocked by the browser.'}};
-$('pcsv').addEventListener('click',()=>{const L=[csv(['Member','Department','ORCID','Total','Scopus Q1','Scopus Q2','Scopus Q3','Scopus Q4','Scopus not indexed','WoS Q1','WoS Q2','WoS Q3','WoS Q4','WoS not indexed','Not indexed in either','Not set','Citations'])];
-  members.forEach(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});L.push(csv([m.name,m.dept,m.orcid,x.n,...QS.map(q=>x.scopus[q]),x.scopus.NI,...QS.map(q=>x.wos[q]),x.wos.NI,x.none,x.unset,x.ci]))});copy(L.join('\n'))});
-$('pcsv2').addEventListener('click',()=>{const L=[csv(['Year','Title','Journal','ISSN','Scopus','Scopus top','WoS','WoS top','Citations','DOI','Faculty authors'])];
-  rowsAll().forEach(r=>{const w=r.w;L.push(csv([w[2],w[1],w[6],w[7],qv(w,'scopus')||'Not set',jf(w,'scopusTop'),qv(w,'wos')||'Not set',jf(w,'wosTop'),w[4],w[3],r.by.join('; ')]))});copy(L.join('\n'))});
+$('pcsv').addEventListener('click',()=>{const L=[csv(['Member','Department','ORCID','Total','Scopus Q1','Scopus Q2','Scopus Q3','Scopus Q4','Scopus not indexed','WoS Q1','WoS Q2','WoS Q3','WoS Q4','WoS not indexed','Not indexed in either','Not set','Funded by Qassim University','Citations'])];
+  members.forEach(m=>{const x=blank();(m.works||[]).forEach(w=>{if(keep(w))add(x,w)});L.push(csv([m.name,m.dept,m.orcid,x.n,...QS.map(q=>x.scopus[q]),x.scopus.NI,...QS.map(q=>x.wos[q]),x.wos.NI,x.none,x.unset,x.fq,x.ci]))});copy(L.join('\n'))});
+$('pcsv2').addEventListener('click',()=>{const L=[csv(['Year','Title','Journal','ISSN','Scopus','Scopus top','WoS','WoS top','Citations','DOI','Faculty authors','Funding'])];
+  rowsAll().forEach(r=>{const w=r.w;L.push(csv([w[2],w[1],w[6],w[7],qv(w,'scopus')||'Not set',jf(w,'scopusTop'),qv(w,'wos')||'Not set',jf(w,'wosTop'),w[4],w[3],r.by.join('; '),fundTxt(w)]))});copy(L.join('\n'))});
 
 /* instant quartile lookup in the journal checker, from the Unit's journal list */
 const jin=$('jn'),jbox=$('jres');
@@ -1008,7 +1051,7 @@ const liveRefresh=async()=>{const b=$('plr'),n=$('plrn');b.disabled=true;const o
           for(const w of d.results||[]){const r=rowOf(w);if(ids.has(r[0]))continue;ids.add(r[0]);all.push(r);
             if(m.orcidOnly){x.citesTotal+=w.cited_by_count||0;for(const c of w.counts_by_year||[])x.citesByYear[c.year]=(x.citesByYear[c.year]||0)+(c.cited_by_count||0)}}}
         const old=(WORKS.authors||{})[m.orcid];
-        if(!all.length&&old&&old.works&&old.works.length)out.authors[m.orcid]=old;else x.works=all.sort((a,b)=>b[4]-a[4])}
+        if(!all.length&&old&&old.works&&old.works.length)out.authors[m.orcid]=old;else{const pw=new Map(((old&&old.works)||[]).map(w=>[w[0],w]));for(const r of all){const o2=pw.get(r[0]);if(o2)for(let k=8;k<o2.length;k++)r[k]=o2[k]}x.works=all.sort((a,b)=>b[4]-a[4])}}
       catch(e){bad++;const old=(WORKS.authors||{})[m.orcid];if(old)out.authors[m.orcid]=old}
       n.textContent=`Updating… ${++done} of ${META.length}`}
     for(const a of Object.values(out.authors))for(const w of a.works){const i=w[7];if(!i||journals[i]||!MAIN.has(w[5]))continue;const e=refJ(i);if(!e)continue;
@@ -1029,6 +1072,20 @@ $('plr').addEventListener('click',liveRefresh);
 </script>
 </body>
 </html>
+<script>
+{ // Acknowledgement and affiliation writer (formats from the Deanship of Graduate Studies and Scientific Research pages)
+const $a=id=>document.getElementById(id);
+const yr=$a('ayr');yr.value=String(new Date().getFullYear());
+const upd=()=>{const ty=$a('aty').value,one=$a('awho').value==='one',d=($a('adp').value&&$a('adp').value!=='Other')?$a('adp').value:'Department of ...',num=($a('ano').value||'').trim()||'project number',y=(yr.value||'').trim()||'year';
+  $a('anol').hidden=ty!=='grant';$a('ayrl').hidden=ty!=='apc';
+  $a('aack').textContent=ty==='grant'?`The ${one?'author':'authors'} would like to thank Qassim University, represented by the Deanship of Graduate Studies & Scientific Research, for financial support of this research (${num}).`:`The ${one?'Researcher':'Researchers'} would like to thank the Deanship of Graduate Studies and Scientific Research at Qassim University for financial support (QU-APC-${y}).`;
+  $a('aaff').textContent=`${d}, College of Nursing, Qassim University, Saudi Arabia`};
+['aty','awho','adp'].forEach(i=>$a(i).addEventListener('change',upd));['ano','ayr'].forEach(i=>$a(i).addEventListener('input',upd));
+document.querySelectorAll('#ack [data-copy]').forEach(b=>b.addEventListener('click',async()=>{const txt=$a(b.dataset.copy).textContent;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch{}
+  const n=$a('acpn');n.textContent=ok?'Copied.':'Select the text above and copy it.';setTimeout(()=>{n.textContent=''},2500)}));
+upd();
+}
+</script>
 <script src="community.js"></script>
 <script src="samplesize.js?v=1"></script>
 <script src="stattest.js?v=1"></script>
